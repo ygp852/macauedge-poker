@@ -17,19 +17,10 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: macauedge-build-deploy
-  cancel-in-progress: false
-
 jobs:
-  deploy-pages:
-    name: Deploy Static Web (GitHub Pages)
+  build-pages:
+    name: Build Static Web Bundle
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    outputs:
-      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -53,6 +44,19 @@ jobs:
         with:
           path: ./www
 
+  deploy-pages:
+    name: Deploy Static Web (GitHub Pages)
+    needs: build-pages
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
