@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090e1a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MacauEdge" />
+  <title>MacauEdge 50/100 · 澳门线下德州牌理与剥削训练系统</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-logo">♠</span>
+        <div>
+          <h1>MacauEdge <span class="brand-sub">50/100</span></h1>
+          <p>澳门 9人现金桌 · 5% 抽水(Cap 5BB) · 牌理与数学剥削系统</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <nav class="desktop-nav" aria-label="主导航">
+          <button class="nav-btn active" data-tab="board">📚 每日一牌面</button>
+          <button class="nav-btn" data-tab="sandbox">🔬 剥削沙盒</button>
+          <button class="nav-btn" data-tab="trainer">🎯 综合题库</button>
+          <button class="nav-btn" data-tab="mastery">📊 雷达复盘</button>
+        </nav>
+        <div class="pwa-actions">
+          <button class="pwa-btn pwa-install-btn" id="pwaInstallBtn" title="安装为安卓桌面独立 App（自动更新 + 离线可用）">📲 装到桌面</button>
+          <button class="pwa-btn pwa-sync-btn" id="pwaSyncBtn" title="联网强制拉取最新版本并更新离线缓存">🔄</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="updateBanner" class="update-banner" hidden role="region" aria-label="版本更新提示"></div>
+  <main id="appMain" class="app-main"></main>
+  <div id="pwaToast" class="pwa-toast" role="status" aria-live="polite"></div>
+
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <button class="mnav-btn active" data-tab="board">
+      <span class="mnav-ico">📚</span>
+      <span>每日牌面</span>
+    </button>
+    <button class="mnav-btn" data-tab="sandbox">
+      <span class="mnav-ico">🔬</span>
+      <span>剥削沙盒</span>
+    </button>
+    <button class="mnav-btn" data-tab="trainer">
+      <span class="mnav-ico">🎯</span>
+      <span>综合题库</span>
+    </button>
+    <button class="mnav-btn" data-tab="mastery">
+      <span class="mnav-ico">📊</span>
+      <span>雷达复盘</span>
+    </button>
+  </nav>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

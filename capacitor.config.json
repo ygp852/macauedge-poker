@@ -1,0 +1,15 @@
+{
+  "appId": "com.macauedge.pokertrainer",
+  "appName": "MacauEdge",
+  "webDir": "www",
+  "backgroundColor": "#090e1a",
+  "android": {
+    "backgroundColor": "#090e1a",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,13 @@
+# Dependencies & build artifacts
+node_modules/
+www/
+dist/
+release-apks/
+android/
+*.apk
+*.aab
+*.keystore
+*.jks
+.DS_Store
+.env
+.env.*

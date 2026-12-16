@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "MacauEdge 50/100 · 澳门德州牌理与剥削训练",
+  "short_name": "MacauEdge",
+  "description": "面向澳门 50/100 线下 9 人现金桌的 24 天母版牌面储备学习、实时 DCFR 剥削沙盒与半职业魔鬼验收系统",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090e1a",
+  "theme_color": "#090e1a",
+  "lang": "zh-CN",
+  "categories": ["education", "games", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
