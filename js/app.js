@@ -1,5 +1,6 @@
 // MacauEdge 50/100 Main App Bootstrapper, Tab Router & Android PWA Auto-Update Manager
 
+import { createBbDefenseController } from './ui/bbDefenseView.js';
 import { createBoardStudyController } from './ui/boardStudyView.js';
 import { createRiverLabController } from './ui/riverLabView.js';
 
@@ -12,6 +13,7 @@ const syncBtn = document.getElementById('pwaSyncBtn');
 let activeTab = 'board'; // Default home: "One Flop A Day" 24-Board Masterclass
 
 const boardCtrl = createBoardStudyController();
+const bbCtrl = createBbDefenseController();
 const riverCtrl = createRiverLabController();
 
 function switchTab(tab) {
@@ -25,7 +27,9 @@ function switchTab(tab) {
 
 function renderActive() {
   if (!mainEl) return;
-  if (activeTab === 'river') {
+  if (activeTab === 'bb') {
+    bbCtrl.render(mainEl);
+  } else if (activeTab === 'river') {
     riverCtrl.render(mainEl);
   } else {
     boardCtrl.render(mainEl);
