@@ -2,6 +2,7 @@
 
 import { createBoardStudyController } from './ui/boardStudyView.js';
 import { createMasteryController } from './ui/masteryView.js';
+import { createRiverLabController } from './ui/riverLabView.js';
 import { createSandboxController } from './ui/sandboxView.js';
 import { createTrainerController } from './ui/trainerView.js';
 
@@ -14,6 +15,7 @@ const syncBtn = document.getElementById('pwaSyncBtn');
 let activeTab = 'board'; // Default home: "One Flop A Day" 24-Board Masterclass
 
 const sandboxCtrl = createSandboxController();
+const riverCtrl = createRiverLabController();
 const boardCtrl = createBoardStudyController({
   onOpenCustomSandbox: (spotCfg) => {
     sandboxCtrl.loadCustomSpot(spotCfg);
@@ -46,6 +48,8 @@ function renderActive() {
   if (!mainEl) return;
   if (activeTab === 'board') {
     boardCtrl.render(mainEl);
+  } else if (activeTab === 'river') {
+    riverCtrl.render(mainEl);
   } else if (activeTab === 'sandbox') {
     sandboxCtrl.render(mainEl);
   } else if (activeTab === 'trainer') {
