@@ -2,7 +2,7 @@
 // Network-First (with HTTP ETag/Last-Modified revalidation) for HTML/JS/CSS so ANY code update
 // automatically arrives on next App open without needing manual reinstalls, while keeping 100% offline support!
 
-const CACHE_NAME = 'macauedge-offline-v2';
+const CACHE_NAME = 'macauedge-offline-v3';
 
 const CORE_ASSETS = [
   './',
@@ -16,9 +16,6 @@ const CORE_ASSETS = [
   './js/engine/rangeAnalyzer.js',
   './js/engine/solver.js',
   './js/engine/riverSim.js',
-  './js/engine/srs.js',
-  './js/data/scenarios.js',
-  './js/data/sandboxPresets.js',
   './js/data/riverScenarios.js',
   './js/data/boardMasterclasses.js',
   './js/data/boardMasterclassesBatch2.js',
@@ -27,9 +24,6 @@ const CORE_ASSETS = [
   './js/ui/components.js',
   './js/ui/boardStudyView.js',
   './js/ui/riverLabView.js',
-  './js/ui/sandboxView.js',
-  './js/ui/trainerView.js',
-  './js/ui/masteryView.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

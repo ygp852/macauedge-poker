@@ -1,10 +1,7 @@
 // MacauEdge 50/100 Main App Bootstrapper, Tab Router & Android PWA Auto-Update Manager
 
 import { createBoardStudyController } from './ui/boardStudyView.js';
-import { createMasteryController } from './ui/masteryView.js';
 import { createRiverLabController } from './ui/riverLabView.js';
-import { createSandboxController } from './ui/sandboxView.js';
-import { createTrainerController } from './ui/trainerView.js';
 
 const mainEl = document.getElementById('appMain');
 const toastEl = document.getElementById('pwaToast');
@@ -14,26 +11,8 @@ const syncBtn = document.getElementById('pwaSyncBtn');
 
 let activeTab = 'board'; // Default home: "One Flop A Day" 24-Board Masterclass
 
-const sandboxCtrl = createSandboxController();
+const boardCtrl = createBoardStudyController();
 const riverCtrl = createRiverLabController();
-const boardCtrl = createBoardStudyController({
-  onOpenCustomSandbox: (spotCfg) => {
-    sandboxCtrl.loadCustomSpot(spotCfg);
-    switchTab('sandbox');
-  },
-});
-const trainerCtrl = createTrainerController({
-  onOpenSandbox: (presetId) => {
-    sandboxCtrl.loadPreset(presetId);
-    switchTab('sandbox');
-  },
-});
-const masteryCtrl = createMasteryController({
-  onJumpScenario: (scenarioId) => {
-    trainerCtrl.jumpToScenario(scenarioId);
-    switchTab('trainer');
-  },
-});
 
 function switchTab(tab) {
   activeTab = tab;
@@ -46,16 +25,10 @@ function switchTab(tab) {
 
 function renderActive() {
   if (!mainEl) return;
-  if (activeTab === 'board') {
-    boardCtrl.render(mainEl);
-  } else if (activeTab === 'river') {
+  if (activeTab === 'river') {
     riverCtrl.render(mainEl);
-  } else if (activeTab === 'sandbox') {
-    sandboxCtrl.render(mainEl);
-  } else if (activeTab === 'trainer') {
-    trainerCtrl.render(mainEl);
   } else {
-    masteryCtrl.render(mainEl);
+    boardCtrl.render(mainEl);
   }
 }
 
@@ -279,7 +252,7 @@ if (syncBtn) {
 }
 
 window.addEventListener('offline', () => {
-  showToast('📴 已切换至离线模式：24天牌面与 DCFR 沙盒照常可用', 3500);
+  showToast('📴 已切换至离线模式：24天牌面与河牌10万次实验室照常可用', 3500);
 });
 window.addEventListener('online', () => {
   showToast('🌐 网络已恢复：将自动同步最新版本', 2800);

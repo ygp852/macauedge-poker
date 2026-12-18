@@ -45,7 +45,7 @@ function getShuffledOptions(mcId, qIdx, options) {
   return arr;
 }
 
-export function createBoardStudyController({ onOpenCustomSandbox }) {
+export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
   const firstBatch4Idx = BOARD_MASTERCLASSES.findIndex((b) => b.batch === 4);
   const state = {
     batchFilter: 4, // 1 | 2 | 3 | 4 | 'all' — open on Batch 4 so user sees new finale boards immediately!
@@ -343,9 +343,11 @@ export function createBoardStudyController({ onOpenCustomSandbox }) {
                 <span class="muted">牌面动态：${escapeHtml(analysis.texture.textureClass)}（湿润度 ${analysis.texture.wetness}/100）</span>
               </div>
             </div>
-            <button class="btn btn-accent btn-sm" id="launchTurnSandboxBtn">
-              🔬 用这张转牌进剥削沙盒拖滑块 →
-            </button>
+            ${
+              onOpenCustomSandbox
+                ? `<button class="btn btn-accent btn-sm" id="launchTurnSandboxBtn">🔬 用这张转牌进剥削沙盒拖滑块 →</button>`
+                : ''
+            }
           </div>
 
           <div class="turn-impact-banner">
