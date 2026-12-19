@@ -2,19 +2,20 @@
 // MECE (Mutually Exclusive, Collectively Exhaustive) partition with human-readable decision-tree reasons.
 
 import { RANKS, SUITS, cardRank, cardSuit, makeCard, parseCards } from './cards.js';
+import { BOARD_DRAWERS, sortAndLabelBoards } from '../data/boardTaxonomy.js';
 
-// Metadata for all 24 Masterclass Archetypes (aligned 1-to-1 with BOARD_MASTERCLASSES)
-export const FLOP_ARCHETYPES_24 = [
+// Metadata for all 24 Masterclass Archetypes (sorted & labeled from single source boardTaxonomy.js)
+const RAW_ARCHETYPES_24 = [
   // Group: Trips (1)
   {
     id: 'flop_jjj',
-    dayLabel: 'DAY 24',
+    dayLabel: '1-1',
     repFlop: 'JcJdJs',
-    title: '公三条压轴结构面',
+    title: '公三条压轴面',
     group: 'trips',
-    groupLabel: '公三条（1类）',
+    groupLabel: '抽屉1 · 特殊面',
     rule: '三张公共牌点数完全相同（AAA ～ 222）',
-    quickCue: '3 张同点 → 无条件归 DAY 24',
+    quickCue: '3 张同点 → 无条件归 1-1',
   },
   // Group: Paired (5)
   {
@@ -33,15 +34,15 @@ export const FLOP_ARCHETYPES_24 = [
   },
   {
     id: 'flop_774tt',
-    dayLabel: 'DAY 9',
+    dayLabel: '2-4',
     repFlop: '7c7s4s',
-    title: '低公对子双色面',
+    title: '中低公对·双色听花',
     group: 'paired',
-    groupLabel: '公对子（5类）',
+    groupLabel: '抽屉2 · 公对子',
     rule: '双色听花公对，且公对点数 ≤ 8（22x ～ 88x 双色）',
     quickCue: '公对 + 双色听花 + 对子≤8',
     bucketNotes: [
-      { tag: 'A/K 压顶（如 A77/K66 双色）', tip: '顶张 A/K 让加注方从劣势翻为占优 → 借用 DAY 15 思路积极小注压制，仅转牌出花或遇 XR 时收紧。' },
+      { tag: 'A/K 压顶（如 A77/K66 双色）', tip: '顶张 A/K 让加注方从劣势翻为占优 → 借用 2-5 (A88r) 思路积极小注压制，仅转牌出花或遇 XR 时收紧。' },
       { tag: '紧连/中高压顶（如 887/Q77 双色）', tip: '多了顺听或高张碰撞 → 动作更偏两极化，注意保护中等超对并防大盲借听牌反击。' },
     ],
   },
@@ -67,16 +68,16 @@ export const FLOP_ARCHETYPES_24 = [
   },
   {
     id: 'flop_tt4r',
-    dayLabel: 'DAY 22',
+    dayLabel: '2-3',
     repFlop: 'TsTd4c',
-    title: '中公对干燥面',
+    title: '中低公对·彩虹干燥',
     group: 'paired',
-    groupLabel: '公对子（5类）',
+    groupLabel: '抽屉2 · 公对子',
     rule: '其余彩虹公对（对子 ≤ T 且不被 A/K 压低对，如 TT4r / 993r / Q77r）',
     quickCue: '公对 + 彩虹 + 中低对子(非A/K压低对)',
     bucketNotes: [
       { tag: '紧连公对（如 TT9/998/887 虹）', tip: '单牌紧挨公对，顺听牌与强二对激增 → 加注方 C-bet 略收紧 ~12%（少打纯空气），大盲可借顺听提高 XR 频率。' },
-      { tag: '高牌压顶（如 Q77/J66/ATT 虹）', tip: '单张高牌压在公对头上 → 思路向 DAY 15 靠拢，加注方高张与超对优势增强，可更积极小注压制。' },
+      { tag: '高牌压顶（如 Q77/J66/ATT 虹）', tip: '单张高牌压在公对头上 → 思路向 2-5 (A88r) 靠拢，加注方高张与超对优势增强，可更积极小注压制。' },
     ],
   },
   // Group: Monotone (3)
@@ -280,19 +281,23 @@ export const FLOP_ARCHETYPES_24 = [
   },
 ];
 
+export const FLOP_ARCHETYPES_24 = sortAndLabelBoards(RAW_ARCHETYPES_24, 'id');
+
 export const ARCHETYPE_MAP = Object.fromEntries(FLOP_ARCHETYPES_24.map((a) => [a.id, a]));
 
 export const ARCHETYPE_GROUPS = [
-  { id: 'all', label: '全部 1,755 种' },
-  { id: 'twotone', label: '双色听花 (858)' },
-  { id: 'paired', label: '公对子 (312)' },
-  { id: 'rainbow', label: '彩虹非对 (286)' },
-  { id: 'monotone', label: '单色同花 (286)' },
-  { id: 'trips', label: '公三条 (13)' },
+  { id: 'all', label: '全部 24 类 (1,755)' },
+  ...BOARD_DRAWERS.map((d) => ({ id: d.id, label: d.shortLabel })),
+  { id: 'big7', label: '⚡ 7大桶易混变体' },
 ];
 
+function archLabel(id) {
+  const a = ARCHETYPE_MAP[id];
+  return a ? `${a.dayLabel}「${a.title}」` : id;
+}
+
 // Classify ANY 3-card flop (string like "Qh8d3c" or array of 3 card ints) into 1 of the 24 archetypes
-// Returns { archetype, features, steps[] } explaining the exact decision tree path!
+// Returns { archetype, features, steps[], subNote } explaining the exact decision tree path!
 export function classifyFlopTo24(flopInput) {
   const cards = parseCards(flopInput);
   if (cards.length !== 3 || new Set(cards).size !== 3) {
@@ -320,124 +325,122 @@ export function classifyFlopTo24(flopInput) {
 
   if (isTrips) {
     id = 'flop_jjj';
-    steps.push(`① 牌型骨架：三张点数全部相同（${rankNames.join('-')}）→ 公三条`);
-    steps.push('② 结论：所有 13 种公三条统一归入 DAY 24「公三条压轴结构面」');
+    steps.push(`① 进抽屉 1（特殊面）：三张点数相同（${rankNames.join('-')}）→ 公三条`);
+    steps.push(`② 归属：所有 13 种公三条统一归入 ${archLabel(id)}`);
   } else if (isPaired) {
     const pairRank = rHi === rMid ? rHi : rMid;
     const kickerRank = rHi === rMid ? rLo : rHi;
     const pairName = RANKS[pairRank];
     const kickerName = RANKS[kickerRank];
-    steps.push(`① 牌型骨架：公对子（对子 ${pairName}${pairName} + 单张 ${kickerName}），花色为「${suitLabel}」`);
+    steps.push(`① 进抽屉 2（公对子）：对子 ${pairName}${pairName} + 单张 ${kickerName}，花色为「${suitLabel}」`);
 
     if (suitTexture === 'twotone') {
       if (pairRank >= 7) {
-        // 9 is index 7
         id = 'flop_kkjtt';
-        steps.push(`② 对子高度：公对 ${pairName}${pairName} ≥ 9 且带双色听花 → 归入 DAY 20「高公对连接听花面」`);
+        steps.push(`② 高度+花色：高公对 ${pairName}${pairName} (≥9) 双色听花 → 归入 ${archLabel(id)}`);
       } else {
         id = 'flop_774tt';
-        steps.push(`② 对子高度：公对 ${pairName}${pairName} ≤ 8 且带双色听花 → 归入 DAY 9「低公对子双色面」`);
+        steps.push(`② 高度+花色：中低公对 ${pairName}${pairName} (≤8) 双色听花 → 归入 ${archLabel(id)}`);
       }
+    } else if ((kickerRank === 12 || kickerRank === 11) && pairRank <= 7) {
+      id = 'flop_a88r';
+      steps.push(`② 高度+花色：高牌 ${kickerName} 压低公对 ${pairName}${pairName} (≤9) 彩虹 → 归入 ${archLabel(id)}`);
+    } else if (pairRank >= 9) {
+      id = 'flop_qq5r';
+      steps.push(`② 高度+花色：高公对 ${pairName}${pairName} (≥J) 彩虹干燥 → 归入 ${archLabel(id)}`);
     } else {
-      // Rainbow paired
-      if ((kickerRank === 12 || kickerRank === 11) && pairRank <= 7) {
-        id = 'flop_a88r';
-        steps.push(`② 结构特征：高牌 ${kickerName} 压顶 + 低公对 ${pairName}${pairName} (≤9) 彩虹 → 归入 DAY 15「高牌带低公对面」`);
-      } else if (pairRank >= 9) {
-        // J is index 9
-        id = 'flop_qq5r';
-        steps.push(`② 对子高度：高公对 ${pairName}${pairName} (≥J) 干燥彩虹 → 归入 DAY 5「公对子干燥面」`);
-      } else {
-        id = 'flop_tt4r';
-        steps.push(`② 对子高度：中低公对 ${pairName}${pairName} (≤T 且非 A/K 压低对) 彩虹 → 归入 DAY 22「中公对干燥面」`);
-      }
+      id = 'flop_tt4r';
+      steps.push(`② 高度+花色：中低公对 ${pairName}${pairName} (≤T 且非 A/K 压低对) 彩虹 → 归入 ${archLabel(id)}`);
     }
   } else if (suitTexture === 'monotone') {
-    steps.push(`① 牌型骨架：三张同花色「单色同花面」，最高牌为 ${rankNames[0]}，极差跨度 = ${span}`);
+    steps.push(`① 进抽屉 1（特殊面·单色同花）：最高牌为 ${rankNames[0]}，极差跨度 = ${span}`);
     if (rHi >= 10) {
-      // Q(10), K(11), A(12)
       id = 'flop_ak8ccc';
-      steps.push(`② 高度判定：最高牌 ${rankNames[0]} ≥ Q → 归入 DAY 14「双高牌/高牌单色同花面」`);
+      steps.push(`② 高度判定：最高牌 ${rankNames[0]} ≥ Q → 归入 ${archLabel(id)}`);
     } else if (span <= 4) {
       id = 'flop_986ccc';
-      steps.push(`② 连接度判定：最高牌 ${rankNames[0]} ≤ J 且三张紧连（极差 ${span} ≤ 4）→ 归入 DAY 23「中低单色连接极湿面」`);
+      steps.push(`② 连接度判定：最高牌 ${rankNames[0]} ≤ J 且紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
     } else {
       id = 'flop_t73sss';
-      steps.push(`② 连接度判定：最高牌 ${rankNames[0]} ≤ J 且牌面离散（极差 ${span} ≥ 5）→ 归入 DAY 6「单色同花面（中低离散）」`);
+      steps.push(`② 连接度判定：最高牌 ${rankNames[0]} ≤ J 且离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
     }
   } else if (suitTexture === 'rainbow') {
-    steps.push(`① 牌型骨架：非公对「彩虹面」，点数 ${rankNames.join('-')}（极差跨度 = ${span}）`);
     if (rHi === 12 && rMid >= 10) {
-      // AKx / AQx
       id = 'flop_ak9r';
-      steps.push(`② 顶高判定：同时含 ${rankNames[0]}${rankNames[1]} 双顶大牌 → 归入 DAY 19「双顶高牌干燥彩虹面」`);
+      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「彩虹」`);
+      steps.push(`② 数字结构：含 ${rankNames[0]}${rankNames[1]} 双顶大牌 → 归入 ${archLabel(id)}`);
     } else if (rHi === 11 && rMid === 10) {
-      // KQx
       id = 'flop_ak9r';
-      steps.push('② 顶高判定：同时含 KQ 双顶大牌 → 归入 DAY 19「双顶高牌干燥彩虹面」');
+      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「彩虹」`);
+      steps.push(`② 数字结构：含 KQ 双顶大牌 → 归入 ${archLabel(id)}`);
     } else if (rHi === 12) {
       id = 'flop_aj6r';
-      steps.push(`② 顶高判定：A 高彩虹面（次高 ${rankNames[1]} ≤ J）→ 归入 DAY 3「A高大牌封顶面」`);
+      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「彩虹」`);
+      steps.push(`② 数字结构：A 高单高牌（次高 ${rankNames[1]} ≤ J）→ 归入 ${archLabel(id)}`);
     } else if (rHi >= 8) {
-      // K(11), Q(10), J(9), T(8)
       if (span <= 4) {
         id = 'flop_qt8r';
-        steps.push(`② 连接度判定：最高牌 ${rankNames[0]} (K–T) 且紧连（极差 ${span} ≤ 4）→ 归入 DAY 10「中高连接彩虹面」`);
+        steps.push(`① 进抽屉 4（非公对·连接/低牌区）：点数 ${rankNames.join('-')}，花色「彩虹」（极差 ${span}）`);
+        steps.push(`② 数字结构：最高牌 ${rankNames[0]} (K–T) 且紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
       } else {
         id = 'flop_k94r';
-        steps.push(`② 连接度判定：最高牌 ${rankNames[0]} (K–T) 且离散（极差 ${span} ≥ 5）→ 归入 DAY 1「干燥静态高牌面」`);
+        steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「彩虹」（极差 ${span}）`);
+        steps.push(`② 数字结构：最高牌 ${rankNames[0]} (K–T) 且离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
       }
     } else if (span <= 4) {
       id = 'flop_765r';
-      steps.push(`② 低牌连接判定：最高牌 ${rankNames[0]} ≤ 9 且紧连（极差 ${span} ≤ 4）→ 归入 DAY 21「纯低连接彩虹面」`);
+      steps.push(`① 进抽屉 4（非公对·连接/低牌区）：点数 ${rankNames.join('-')}，花色「彩虹」（极差 ${span}）`);
+      steps.push(`② 数字结构：纯低牌（≤9）且紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
     } else {
       id = 'flop_952r';
-      steps.push(`② 低牌离散判定：最高牌 ${rankNames[0]} ≤ 9 且离散（极差 ${span} ≥ 5）→ 归入 DAY 11「低离散干燥彩虹面」`);
+      steps.push(`① 进抽屉 4（非公对·连接/低牌区）：点数 ${rankNames.join('-')}，花色「彩虹」（极差 ${span}）`);
+      steps.push(`② 数字结构：纯低牌（≤9）且离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
     }
   } else {
     // Unpaired Two-Tone
-    steps.push(`① 牌型骨架：非公对「双色听花面」，点数 ${rankNames.join('-')}（高牌 T+ 数量 = ${broadwayCount}，极差 = ${span}）`);
     if (broadwayCount === 3) {
       id = 'flop_kqjtt';
-      steps.push('② 高牌密度：三张全部 ≥ T（全百老汇双色）→ 归入 DAY 7「三张高牌连接双色面」');
+      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「双色听花」`);
+      steps.push(`② 数字结构：三张全部 ≥ T（全百老汇双色）→ 归入 ${archLabel(id)}`);
     } else if (rHi === 11) {
-      // K high (not 3 broadways)
       id = 'flop_kt6tt';
-      steps.push(`② K 高听花判定：最高牌为 K 且非三高牌 → 归入 DAY 12「K高连接双色听花面」`);
+      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「双色听花」`);
+      steps.push(`② 数字结构：K 高非三高牌双色 → 归入 ${archLabel(id)}`);
     } else if (broadwayCount === 2) {
-      // A+high+low, Q+high+low, J+T+low
       id = 'flop_qj4tt';
-      steps.push(`② 高低结构：两高牌(${rankNames[0]}${rankNames[1]})配一低牌(${rankNames[2]})双色 → 归入 DAY 16「两高一低连接听花面」`);
+      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「双色听花」`);
+      steps.push(`② 数字结构：两高牌(${rankNames[0]}${rankNames[1]})配一低牌(${rankNames[2]})双色 → 归入 ${archLabel(id)}`);
     } else if (rHi === 12) {
-      // A high + 2 low cards (rMid <= 7 i.e. <= 9)
+      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「双色听花」`);
       if (rMid <= 4 || rMid - rLo <= 2) {
-        // 6 is index 4
         id = 'flop_a54tt';
-        steps.push(`② 轮子/低连判定：A 高配两低牌(${rankNames[1]}${rankNames[2]})处于轮子区(≤6)或紧连(差≤2) → 归入 DAY 13「A高轮子连接听花面」`);
+        steps.push(`② 数字结构：A 高配轮子(≤6)或紧连两低牌(${rankNames[1]}${rankNames[2]}) → 归入 ${archLabel(id)}`);
       } else {
         id = 'flop_a73tt';
-        steps.push(`② 离散低牌判定：A 高配两离散低牌(${rankNames[1]}-${rankNames[2]} 差=${rMid - rLo}≥3) → 归入 DAY 8「A高两低双色听花面」`);
+        steps.push(`② 数字结构：A 高配离散两低牌(${rankNames[1]}-${rankNames[2]} 差=${rMid - rLo}≥3) → 归入 ${archLabel(id)}`);
       }
     } else if (rHi >= 8) {
-      // Q(10), J(9), T(8) single broadway + 2 low
       if (span <= 4) {
         id = 'flop_j97tt';
-        steps.push(`② 湿润连接判定：单高牌 ${rankNames[0]} (Q–T) 且紧连（极差 ${span} ≤ 4）→ 归入 DAY 2「湿润中低连接双色面」`);
+        steps.push(`① 进抽屉 4（非公对·连接/低牌区）：点数 ${rankNames.join('-')}，花色「双色听花」（极差 ${span}）`);
+        steps.push(`② 数字结构：单高牌 ${rankNames[0]} (Q–T) 且紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
       } else {
         id = 'flop_t62tt';
-        steps.push(`② 离散判定：单高牌 ${rankNames[0]} (Q–T) 且离散（极差 ${span} ≥ 5）→ 归入 DAY 17「中离散双色听花面」`);
+        steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「双色听花」（极差 ${span}）`);
+        steps.push(`② 数字结构：单高牌 ${rankNames[0]} (Q–T) 且离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
       }
     } else if (rHi <= 4) {
-      // 6 high or lower (6=4, 5=3, 4=2)
       id = 'flop_542tt';
-      steps.push(`② 超低轮子判定：最高牌 ${rankNames[0]} ≤ 6 → 归入 DAY 18「超低轮子连接双色面」`);
+      steps.push(`① 进抽屉 4（非公对·连接/低牌区）：点数 ${rankNames.join('-')}，花色「双色听花」`);
+      steps.push(`② 数字结构：超低轮子区（最高牌 ${rankNames[0]} ≤ 6）→ 归入 ${archLabel(id)}`);
     } else if (span <= 4) {
-      // 9 / 8 / 7 high connected
       id = 'flop_876tt';
-      steps.push(`② 纯低连接判定：最高牌 ${rankNames[0]} (9–7) 且紧连（极差 ${span} ≤ 4）→ 归入 DAY 4「纯低连接双色面」`);
+      steps.push(`① 进抽屉 4（非公对·连接/低牌区）：点数 ${rankNames.join('-')}，花色「双色听花」（极差 ${span}）`);
+      steps.push(`② 数字结构：纯低牌 ${rankNames[0]} (9–7) 且紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
     } else {
       id = 'flop_t62tt';
-      steps.push(`② 中低离散判定：最高牌 ${rankNames[0]} (9–7) 且离散（极差 ${span} ≥ 5）→ 归入 DAY 17「中离散双色听花面」`);
+      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「双色听花」（极差 ${span}）`);
+      steps.push(`② 数字结构：9–7 高且离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
     }
   }
 
@@ -583,7 +586,7 @@ function detectBigBucketNuance(id, { rHi, rMid, rLo, broadwayCount, pairRank, ki
         isVariant: true,
         tag: '高牌压顶公对变体（如 Q77/J66/ATT 虹）',
         direction:
-          '单张高牌压在公对头上 → 思路向 DAY 15 (A88r) 靠拢：加注方高张顶对与超对优势明显增强，可更积极用小注压制。',
+          '单张高牌压在公对头上 → 思路向 2-5「A/K压低公对」靠拢：加注方高张顶对与超对优势明显增强，可更积极用小注压制。',
       };
     }
     return {
@@ -600,7 +603,7 @@ function detectBigBucketNuance(id, { rHi, rMid, rLo, broadwayCount, pairRank, ki
         isVariant: true,
         tag: 'A/K 压顶双色低公对（如 A77/K66 双色）',
         direction:
-          '顶张是 A 或 K，加注方范围优势从劣势翻为占优 → 借用 DAY 15 思路积极小注压制，仅因带听花在转牌出花或遇 XR 时收紧。',
+          '顶张是 A 或 K，加注方范围优势从劣势翻为占优 → 借用 2-5「A/K压低公对」思路积极小注压制，仅因带听花在转牌出花或遇 XR 时收紧。',
       };
     }
     if (kickerRank >= 8 || Math.abs(pairRank - kickerRank) <= 2) {
@@ -673,6 +676,8 @@ export function getFull1755Catalog() {
       cards: res.cards,
       archetypeId: res.archetype.id,
       group: res.archetype.group,
+      drawerId: res.archetype.drawerId,
+      isBig7Variant: Boolean(res.subNote?.isVariant),
       rawWeight,
     };
     bucket.strategicCount += 1;
@@ -734,7 +739,9 @@ export function dealRandomFlop({ groupFilter = 'all' } = {}) {
   const pool =
     groupFilter === 'all'
       ? cat.allStrategic
-      : cat.allStrategic.filter((e) => e.group === groupFilter);
+      : groupFilter === 'big7'
+        ? cat.allStrategic.filter((e) => e.isBig7Variant)
+        : cat.allStrategic.filter((e) => e.drawerId === groupFilter);
 
   const totalW = pool.reduce((s, e) => s + e.rawWeight, 0);
   let r = Math.random() * totalW;
@@ -757,13 +764,16 @@ export function dealRandomFlop({ groupFilter = 'all' } = {}) {
   return classifyFlopTo24(remapped);
 }
 
-// Pick 4 smart multiple-choice options: 1 correct + 3 most-confusable distractors from the SAME or adjacent skeleton group!
+// Pick 4 smart multiple-choice options: prioritize same subGroup -> same drawer -> other drawers!
 export function buildSmartChoices(correctArchetypeId) {
   const correct = ARCHETYPE_MAP[correctArchetypeId];
-  const sameGroup = FLOP_ARCHETYPES_24.filter(
-    (a) => a.group === correct.group && a.id !== correct.id
+  const sameSub = FLOP_ARCHETYPES_24.filter(
+    (a) => a.subGroup === correct.subGroup && a.id !== correct.id
   );
-  const otherGroups = FLOP_ARCHETYPES_24.filter((a) => a.group !== correct.group);
+  const sameDrawer = FLOP_ARCHETYPES_24.filter(
+    (a) => a.drawerId === correct.drawerId && a.subGroup !== correct.subGroup && a.id !== correct.id
+  );
+  const otherDrawers = FLOP_ARCHETYPES_24.filter((a) => a.drawerId !== correct.drawerId);
 
   const shuffle = (arr) => {
     const cp = [...arr];
@@ -775,10 +785,13 @@ export function buildSmartChoices(correctArchetypeId) {
   };
 
   const distractors = [];
-  for (const a of shuffle(sameGroup)) {
+  for (const a of shuffle(sameSub)) {
     if (distractors.length < 3) distractors.push(a);
   }
-  for (const a of shuffle(otherGroups)) {
+  for (const a of shuffle(sameDrawer)) {
+    if (distractors.length < 3) distractors.push(a);
+  }
+  for (const a of shuffle(otherDrawers)) {
     if (distractors.length < 3) distractors.push(a);
   }
 

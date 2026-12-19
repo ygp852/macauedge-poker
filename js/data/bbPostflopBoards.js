@@ -3,8 +3,12 @@
 
 import { BB_POSTFLOP_BOARDS_1_12 } from './bbPostflopBoards1.js';
 import { BB_POSTFLOP_BOARDS_13_24 } from './bbPostflopBoards2.js';
+import { sortAndLabelBoards } from './boardTaxonomy.js';
 
-export const BB_POSTFLOP_BOARDS = [...BB_POSTFLOP_BOARDS_1_12, ...BB_POSTFLOP_BOARDS_13_24];
+export const BB_POSTFLOP_BOARDS = sortAndLabelBoards(
+  [...BB_POSTFLOP_BOARDS_1_12, ...BB_POSTFLOP_BOARDS_13_24],
+  'boardId'
+);
 
 // Authentic Macau 50/100 9-max ranges plugged into live analyzeMultiwaySpot() on every board!
 export const BB_CONTEXT_META = [

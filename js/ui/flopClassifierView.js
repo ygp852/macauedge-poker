@@ -1,6 +1,7 @@
 // MacauEdge 50/100 — Temporary Phase-Training Module: 1,755 Flops -> 24 Archetypes Classifier & Drill
 // Self-contained module (easily removable later once the player masters instant board recognition).
 
+import { BOARD_DRAWERS } from '../data/boardTaxonomy.js';
 import {
   ARCHETYPE_GROUPS,
   ARCHETYPE_MAP,
@@ -125,34 +126,110 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
     const visibleArchs =
       state.mapGroup === 'all'
         ? FLOP_ARCHETYPES_24
-        : FLOP_ARCHETYPES_24.filter((a) => a.group === state.mapGroup);
+        : state.mapGroup === 'big7'
+          ? FLOP_ARCHETYPES_24.filter((a) => a.isBigBucket)
+          : FLOP_ARCHETYPES_24.filter((a) => a.drawerId === state.mapGroup);
 
-    // Group visible archetypes by skeleton group
-    const groupOrder = [
-      { id: 'trips', title: '骨架 1 · 公三条（1 类 · 13 种战略牌面 · 占实战 0.24%）' },
-      { id: 'paired', title: '骨架 2 · 公对子（5 类 · 312 种战略牌面 · 占实战 16.94%）' },
-      { id: 'monotone', title: '骨架 3 · 单色同花（3 类 · 286 种战略牌面 · 占实战 5.18%）' },
-      { id: 'rainbow', title: '骨架 4 · 非公对彩虹（6 类 · 286 种战略牌面 · 占实战 31.06%）' },
-      { id: 'twotone', title: '骨架 5 · 非公对双色听花（9 类 · 858 种战略牌面 · 占实战 46.59%）' },
-    ];
+    const renderArchCard = (arch) => {
+      const b = catalog.byArchetype[arch.id];
+      const samples = sampleFlopsForArchetype(arch.id, 4);
+      return `
+        <div class="fc-arch-card">
+          <div class="fc-ac-head">
+            <div class="fc-ac-title-wrap">
+              <span class="dc-day">${escapeHtml(arch.dayLabel)}</span>
+              <span class="fc-ac-name">${escapeHtml(arch.title)}</span>
+              ${arch.bucketNotes ? '<span class="fc-big-badge">大桶·含微调</span>' : ''}
+            </div>
+            <span class="fc-ac-stat">
+              <b>${b.strategicCount}</b> 种 · <b>${b.pctOfAllFlops.toFixed(1)}%</b>
+            </span>
+          </div>
+          <div class="fc-ac-rep">
+            <span class="muted">母版：</span>
+            ${renderCards(arch.repFlop, 'xs')}
+            <span class="fc-cue-pill">${escapeHtml(arch.quickCue)}</span>
+          </div>
+          <p class="fc-ac-rule">${escapeHtml(arch.rule)}</p>
+          <div class="fc-ac-samples">
+            <span class="muted">同家族随机牌面：</span>
+            <div class="fc-sample-chips">
+              ${samples
+                .map((cards) => `<span class="fc-s-chip">${renderCards(cards, 'xs')}</span>`)
+                .join('')}
+            </div>
+          </div>
+          ${
+            arch.bucketNotes
+              ? `
+                <div class="fc-nuance-box">
+                  <div class="fc-nb-title">🔧 桶内微调方向（保持 24 类不拆，刷到下列变体时略调）：</div>
+                  ${arch.bucketNotes
+                    .map(
+                      (n) =>
+                        `<div class="fc-nb-item"><b>${escapeHtml(n.tag)}</b>：${escapeHtml(n.tip)}</div>`
+                    )
+                    .join('')}
+                </div>
+              `
+              : ''
+          }
+          <div class="fc-ac-links">
+            <button class="btn-sm" data-jump-board="${arch.id}">📚 每日牌面</button>
+            <button class="btn-sm" data-jump-bb="${arch.id}">🛡️ 大盲视角</button>
+          </div>
+        </div>
+      `;
+    };
+
+    const renderDrawerSection = (drawer) => {
+      const list = visibleArchs.filter((a) => a.drawerId === drawer.id);
+      if (list.length === 0) return '';
+      // Group cards inside this drawer by subGroup (so Rainbow <-> Two-tone sit side-by-side!)
+      const subOrder = [];
+      for (const a of list) {
+        if (!subOrder.includes(a.subGroup)) subOrder.push(a.subGroup);
+      }
+      return `
+        <div class="fc-group-block">
+          <div class="fc-drawer-head">
+            <h4 class="fc-group-title">${escapeHtml(drawer.fullTitle)}</h4>
+            <div class="muted" style="font-size:12px">${escapeHtml(drawer.subtitle)}</div>
+          </div>
+          ${subOrder
+            .map((sg) => {
+              const subList = list.filter((a) => a.subGroup === sg);
+              return `
+                <div class="fc-sub-block">
+                  <div class="fc-subgroup-lbl">${escapeHtml(sg)}</div>
+                  <div class="fc-arch-grid">
+                    ${subList.map(renderArchCard).join('')}
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+    };
 
     container.innerHTML = `
       ${renderHero()}
 
       <section class="bb-card">
-        <div class="bb-pr-title">🧭 3 步秒判决策树（上桌 2 秒把任意 1,755 种翻牌归进 24 类！）</div>
+        <div class="bb-pr-title">🧭 4 大记忆抽屉（上桌 2 秒把任意 1,755 种翻牌放进脑子里的抽屉！）</div>
         <div class="dna-points" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px">
           <div class="dna-point">
-            <span class="dp-num">第1步</span>
-            <p><b>先看骨架（定大区）</b>：公三条(1类) / 公对子(5类) / 单色同花(3类) / 彩虹无花(6类) / 双色听花(9类) —— 1 秒砍掉 80% 干扰项！</p>
+            <span class="dp-num">抽屉1</span>
+            <p><b>先挑特殊规则面（5.4%）</b>：公三条(1-1) 或 三张同色单色面(1-2～1-4) —— 换了游戏规则，最先单独拎出来！</p>
           </div>
           <div class="dna-point">
-            <span class="dp-num">第2步</span>
-            <p><b>再看最高牌高度</b>：A高、K高、双高(T+)、中高(Q/J/T)、低牌(9/8/7) 或 超低轮子(≤6)，立刻锁死范围优势在谁手里。</p>
+            <span class="dp-num">抽屉2</span>
+            <p><b>再看有没有公对（17.0%）</b>：公对子主轴是数字高度（高对 / 中低对 / A·K压低对），听花只是小滤镜，虹/双紧挨对照。</p>
           </div>
           <div class="dna-point">
-            <span class="dp-num">第3步</span>
-            <p><b>最后看连接极差（最高−最低）</b>：<b>极差 ≤ 4 = 紧连顺面</b>（大盲反击/湿润面）；<b>极差 ≥ 5 = 离散干燥面</b>（加注方小注压制）。</p>
+            <span class="dp-num">抽屉3&4</span>
+            <p><b>剩下 77.7% 全是非公对常规面</b>：先看纯数字结构（高牌区 3-1～3-9 / 连接低牌区 4-1～4-6），再按「彩虹 ↔ 双色」成对记！</p>
           </div>
         </div>
 
@@ -217,74 +294,21 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
           ).join('')}
         </div>
 
-        ${groupOrder
-          .filter((grp) => visibleArchs.some((a) => a.group === grp.id))
-          .map((grp) => {
-            const list = visibleArchs.filter((a) => a.group === grp.id);
-            return `
-              <div class="fc-group-block">
-                <h4 class="fc-group-title">${escapeHtml(grp.title)}</h4>
-                <div class="fc-arch-grid">
-                  ${list
-                    .map((arch) => {
-                      const b = catalog.byArchetype[arch.id];
-                      const samples = sampleFlopsForArchetype(arch.id, 4);
-                      return `
-                        <div class="fc-arch-card">
-                          <div class="fc-ac-head">
-                            <div class="fc-ac-title-wrap">
-                              <span class="dc-day">${escapeHtml(arch.dayLabel)}</span>
-                              <span class="fc-ac-name">${escapeHtml(arch.title)}</span>
-                              ${arch.bucketNotes ? '<span class="fc-big-badge">大桶·含微调</span>' : ''}
-                            </div>
-                            <span class="fc-ac-stat">
-                              <b>${b.strategicCount}</b> 种 · <b>${b.pctOfAllFlops.toFixed(1)}%</b>
-                            </span>
-                          </div>
-                          <div class="fc-ac-rep">
-                            <span class="muted">母版：</span>
-                            ${renderCards(arch.repFlop, 'xs')}
-                            <span class="fc-cue-pill">${escapeHtml(arch.quickCue)}</span>
-                          </div>
-                          <p class="fc-ac-rule">${escapeHtml(arch.rule)}</p>
-                          <div class="fc-ac-samples">
-                            <span class="muted">同家族随机牌面：</span>
-                            <div class="fc-sample-chips">
-                              ${samples
-                                .map(
-                                  (cards) => `<span class="fc-s-chip">${renderCards(cards, 'xs')}</span>`
-                                )
-                                .join('')}
-                            </div>
-                          </div>
-                          ${
-                            arch.bucketNotes
-                              ? `
-                                <div class="fc-nuance-box">
-                                  <div class="fc-nb-title">🔧 桶内微调方向（保持 24 类不拆，刷到下列变体时略调）：</div>
-                                  ${arch.bucketNotes
-                                    .map(
-                                      (n) =>
-                                        `<div class="fc-nb-item"><b>${escapeHtml(n.tag)}</b>：${escapeHtml(n.tip)}</div>`
-                                    )
-                                    .join('')}
-                                </div>
-                              `
-                              : ''
-                          }
-                          <div class="fc-ac-links">
-                            <button class="btn-sm" data-jump-board="${arch.id}">📚 每日牌面</button>
-                            <button class="btn-sm" data-jump-bb="${arch.id}">🛡️ 大盲视角</button>
-                          </div>
-                        </div>
-                      `;
-                    })
-                    .join('')}
+        ${
+          state.mapGroup === 'big7'
+            ? `
+              <div class="fc-nuance-live" style="margin-bottom:12px">
+                <div class="fc-nl-head">
+                  <span class="fc-big-badge">⚡ 7 大桶记忆备忘</span>
+                  <b>这 7 个类合计占实战 62.1%，也是全套 24 类里仅有的需要记住「桶内微调方向」的 7 个大桶</b>
                 </div>
+                <div class="fc-nl-body">其余 17 个纯净桶结构高度一致，直接按母版打即可；只要记熟下面这 7 张卡片的金色微调框，就能用 24 类的脑力打出近 50 类的精度！</div>
               </div>
-            `;
-          })
-          .join('')}
+            `
+            : ''
+        }
+
+        ${BOARD_DRAWERS.map(renderDrawerSection).join('')}
       </section>
     `;
 
@@ -298,14 +322,6 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
     const acc = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
     const bucketInfo = catalog.byArchetype[deal.archetype.id];
 
-    const groupDefs = [
-      { id: 'trips', label: '公三条 (1)' },
-      { id: 'paired', label: '公对子 (5)' },
-      { id: 'monotone', label: '单色同花 (3)' },
-      { id: 'rainbow', label: '彩虹非对 (6)' },
-      { id: 'twotone', label: '双色听花 (9)' },
-    ];
-
     container.innerHTML = `
       ${renderHero()}
 
@@ -317,14 +333,12 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
               <button class="rv-scale-btn ${state.difficulty === 'all24' ? 'active' : ''}" data-diff="all24">🔥 全 24 类盲选</button>
             </div>
             <div class="fc-filter-bar">
-              ${ARCHETYPE_GROUPS.filter((g) => g.id !== 'trips')
-                .map(
-                  (g) => `
+              ${ARCHETYPE_GROUPS.map(
+                (g) => `
                 <button class="batch-tab ${state.drillGroup === g.id ? 'active' : ''}" data-drillgrp="${g.id}">
                   ${escapeHtml(g.label)}
                 </button>`
-                )
-                .join('')}
+              ).join('')}
             </div>
           </div>
 
@@ -337,10 +351,16 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
         </div>
 
         <div class="fc-deal-stage">
-          <div class="fc-ds-label">发牌员刚翻出这 3 张翻牌（按真实 22,100 副牌概率随机发出）—— 请在 3 秒内判断它属于 24 类中的哪一类！</div>
+          <div class="fc-ds-label">
+            ${
+              state.drillGroup === 'big7'
+                ? '⚡ 专练 7 大桶易混变体（只发 EV 差异最大的 613 种变体翻牌）—— 判断它归入哪一类，并记牢金色微调方向！'
+                : '发牌员刚翻出这 3 张翻牌（按真实 22,100 副牌概率随机发出）—— 3 秒内把它放进对应的记忆抽屉！'
+            }
+          </div>
           <div class="fc-ds-cards">${renderCards(deal.cards, 'lg')}</div>
           <div class="fc-ds-hint">
-            提示：先看骨架（${answered ? escapeHtml(deal.features.suitLabel) : '公对 / 单色 / 彩虹 / 双色'}）→ 再看最高牌 → 最后看极差跨度（≤4 紧连 / ≥5 离散）
+            思路：抽屉1 特殊面（三条/单色）→ 抽屉2 公对子 → 抽屉3/4 非公对（先看数字结构，再看彩虹/双色）${answered ? ` · 本手花色：${escapeHtml(deal.features.suitLabel)}` : ''}
           </div>
         </div>
 
@@ -376,35 +396,33 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
             `
             : `
               <div class="fc-all24-wrap">
-                ${groupDefs
-                  .map((g) => {
-                    const items = FLOP_ARCHETYPES_24.filter((a) => a.group === g.id);
-                    return `
-                      <div class="fc-all24-group">
-                        <div class="fc-a24-lbl">${escapeHtml(g.label)}</div>
-                        <div class="fc-a24-btns">
-                          ${items
-                            .map((arch) => {
-                              let cls = 'fc-a24-btn';
-                              if (answered) {
-                                if (arch.id === deal.archetype.id) cls += ' is-correct';
-                                else if (arch.id === state.pickedId) cls += ' is-wrong';
-                                else cls += ' is-dim';
-                              }
-                              return `
-                                <button class="${cls}" data-answer="${arch.id}" ${answered ? 'disabled' : ''}>
-                                  <span class="dc-day">${escapeHtml(arch.dayLabel)}</span>
-                                  <span>${escapeHtml(arch.title)}</span>
-                                  <small class="muted">${escapeHtml(arch.repFlop)}</small>
-                                </button>
-                              `;
-                            })
-                            .join('')}
-                        </div>
+                ${BOARD_DRAWERS.map((d) => {
+                  const items = FLOP_ARCHETYPES_24.filter((a) => a.drawerId === d.id);
+                  return `
+                    <div class="fc-all24-group">
+                      <div class="fc-a24-lbl">${escapeHtml(d.fullTitle)}</div>
+                      <div class="fc-a24-btns">
+                        ${items
+                          .map((arch) => {
+                            let cls = 'fc-a24-btn';
+                            if (answered) {
+                              if (arch.id === deal.archetype.id) cls += ' is-correct';
+                              else if (arch.id === state.pickedId) cls += ' is-wrong';
+                              else cls += ' is-dim';
+                            }
+                            return `
+                              <button class="${cls}" data-answer="${arch.id}" ${answered ? 'disabled' : ''}>
+                                <span class="dc-day">${escapeHtml(arch.dayLabel)}</span>
+                                <span>${escapeHtml(arch.title)}</span>
+                                <small class="muted">${escapeHtml(arch.repFlop)}</small>
+                              </button>
+                            `;
+                          })
+                          .join('')}
                       </div>
-                    `;
-                  })
-                  .join('')}
+                    </div>
+                  `;
+                }).join('')}
               </div>
             `
         }

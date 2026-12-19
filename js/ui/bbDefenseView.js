@@ -4,6 +4,7 @@
 //   2) All 24 Masterclass Boards in BB Postflop Perspective (vs UTG / vs BTN / Macau 3-4 Way Multiway / BB Squeeze 3BP)
 
 import { BB_CONTEXT_META, BB_POSTFLOP_BOARDS } from '../data/bbPostflopBoards.js';
+import { BOARD_DRAWERS } from '../data/boardTaxonomy.js';
 import {
   BB_PREFLOP_ACTIONS,
   BB_PREFLOP_QUIZ,
@@ -90,7 +91,7 @@ export function createBbDefenseController() {
     pfQuizAnswers: {},
     pfQuizSubmitted: false,
     // Postflop 24-board state
-    batch: 'b1', // 'b1' | 'b2' | 'b3' | 'b4' | 'all'
+    batch: 'd1', // 'd1' | 'd2' | 'd3' | 'd4' | 'all'
     boardId: BB_POSTFLOP_BOARDS[0].boardId,
     ctxId: 'multiway', // Default highlight Macau 3-4 way or vs_utg; let user switch freely
     boardQuizAnswers: {}, // { [boardId]: { 0: optIdx, 1: optIdx } }
@@ -313,14 +314,18 @@ export function createBbDefenseController() {
     const analysis = getCachedAnalysis(board, state.ctxId);
 
     const batches = [
-      { id: 'b1', label: '第 1 批（DAY 1–6）', slice: [0, 6] },
-      { id: 'b2', label: '第 2 批（DAY 7–12）', slice: [6, 12] },
-      { id: 'b3', label: '第 3 批（DAY 13–18）', slice: [12, 18] },
-      { id: 'b4', label: '第 4 批（DAY 19–24）', slice: [18, 24] },
-      { id: 'all', label: '全部 24 牌面', slice: [0, 24] },
+      ...BOARD_DRAWERS.map((d) => ({
+        id: `d${d.num}`,
+        drawerNum: d.num,
+        label: d.tabLabel,
+      })),
+      { id: 'all', drawerNum: null, label: '全部 24 类总览' },
     ];
     const activeBatch = batches.find((b) => b.id === state.batch) || batches[0];
-    const visibleBoards = BB_POSTFLOP_BOARDS.slice(activeBatch.slice[0], activeBatch.slice[1]);
+    const visibleBoards =
+      activeBatch.drawerNum === null
+        ? BB_POSTFLOP_BOARDS
+        : BB_POSTFLOP_BOARDS.filter((b) => b.drawer === activeBatch.drawerNum);
 
     const isSqueezeCtx = state.ctxId === 'squeeze_oop';
     const splitItems = isSqueezeCtx
@@ -600,12 +605,12 @@ export function createBbDefenseController() {
     container.querySelectorAll('[data-bbbatch]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.batch = btn.dataset.bbbatch;
-        const map = { b1: 0, b2: 6, b3: 12, b4: 18, all: 0 };
         if (state.batch !== 'all') {
-          const start = map[state.batch];
-          const curIdx = BB_POSTFLOP_BOARDS.findIndex((b) => b.boardId === state.boardId);
-          if (curIdx < start || curIdx >= start + 6) {
-            state.boardId = BB_POSTFLOP_BOARDS[start].boardId;
+          const drawerNum = Number(state.batch.replace('d', ''));
+          const curBoard = BB_POSTFLOP_BOARDS.find((b) => b.boardId === state.boardId);
+          if (!curBoard || curBoard.drawer !== drawerNum) {
+            const firstInDrawer = BB_POSTFLOP_BOARDS.find((b) => b.drawer === drawerNum);
+            if (firstInDrawer) state.boardId = firstInDrawer.boardId;
           }
         }
         render(container);
@@ -632,16 +637,18 @@ export function createBbDefenseController() {
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
         const nextIdx = (curIdx - 1 + BB_POSTFLOP_BOARDS.length) % BB_POSTFLOP_BOARDS.length;
-        state.boardId = BB_POSTFLOP_BOARDS[nextIdx].boardId;
-        state.batch = nextIdx < 6 ? 'b1' : nextIdx < 12 ? 'b2' : nextIdx < 18 ? 'b3' : 'b4';
+        const nb = BB_POSTFLOP_BOARDS[nextIdx];
+        state.boardId = nb.boardId;
+        if (state.batch !== 'all') state.batch = `d${nb.drawer}`;
         render(container);
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
         const nextIdx = (curIdx + 1) % BB_POSTFLOP_BOARDS.length;
-        state.boardId = BB_POSTFLOP_BOARDS[nextIdx].boardId;
-        state.batch = nextIdx < 6 ? 'b1' : nextIdx < 12 ? 'b2' : nextIdx < 18 ? 'b3' : 'b4';
+        const nb = BB_POSTFLOP_BOARDS[nextIdx];
+        state.boardId = nb.boardId;
+        if (state.batch !== 'all') state.batch = `d${nb.drawer}`;
         render(container);
       });
     }
@@ -688,11 +695,11 @@ export function createBbDefenseController() {
   }
 
   function jumpToBoard(boardId) {
-    const idx = BB_POSTFLOP_BOARDS.findIndex((b) => b.boardId === boardId);
-    if (idx < 0) return;
+    const target = BB_POSTFLOP_BOARDS.find((b) => b.boardId === boardId);
+    if (!target) return;
     state.mode = 'postflop';
     state.boardId = boardId;
-    state.batch = idx < 6 ? 'b1' : idx < 12 ? 'b2' : idx < 18 ? 'b3' : 'b4';
+    state.batch = `d${target.drawer}`;
   }
 
   return { render, jumpToBoard };

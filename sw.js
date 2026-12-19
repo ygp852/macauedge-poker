@@ -2,7 +2,7 @@
 // Network-First (with HTTP ETag/Last-Modified revalidation) for HTML/JS/CSS so ANY code update
 // automatically arrives on next App open without needing manual reinstalls, while keeping 100% offline support!
 
-const CACHE_NAME = 'macauedge-offline-v8';
+const CACHE_NAME = 'macauedge-offline-v9';
 
 const CORE_ASSETS = [
   './',
@@ -22,6 +22,7 @@ const CORE_ASSETS = [
   './js/data/bbPostflopBoards.js',
   './js/data/bbPostflopBoards1.js',
   './js/data/bbPostflopBoards2.js',
+  './js/data/boardTaxonomy.js',
   './js/data/boardMasterclasses.js',
   './js/data/boardMasterclassesBatch2.js',
   './js/data/boardMasterclassesBatch3.js',

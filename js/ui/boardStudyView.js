@@ -3,6 +3,7 @@
 
 import { analyzeBoardTexture, analyzeMultiwaySpot } from '../engine/rangeAnalyzer.js';
 import { BOARD_MASTERCLASSES } from '../data/boardMasterclasses.js';
+import { BOARD_DRAWERS } from '../data/boardTaxonomy.js';
 import { escapeHtml, renderCards, renderRangeBreakdownBars } from './components.js';
 
 const STORAGE_BOARD_PROGRESS = 'macauedge_board_progress_v1';
@@ -511,12 +512,21 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
           </div>
 
           <div class="batch-tabs">
-            <button class="batch-tab ${state.batchFilter === 1 ? 'active' : ''}" data-batch="1">第一辑 · 基础 (DAY 1–6)</button>
-            <button class="batch-tab ${state.batchFilter === 2 ? 'active' : ''}" data-batch="2">第二辑 · 进阶 (DAY 7–12)</button>
-            <button class="batch-tab ${state.batchFilter === 3 ? 'active' : ''}" data-batch="3">第三辑 · 宗师 (DAY 13–18)</button>
-            <button class="batch-tab ${state.batchFilter === 4 ? 'active' : ''}" data-batch="4">第四辑 · 满配收官 (DAY 19–24) <span class="new-badge">NEW</span></button>
-            <button class="batch-tab ${state.batchFilter === 'all' ? 'active' : ''}" data-batch="all">全部 24 天总览</button>
+            ${BOARD_DRAWERS.map(
+              (d) => `
+              <button class="batch-tab ${state.batchFilter === d.num ? 'active' : ''}" data-batch="${d.num}">
+                ${escapeHtml(d.tabLabel)}
+              </button>`
+            ).join('')}
+            <button class="batch-tab ${state.batchFilter === 'all' ? 'active' : ''}" data-batch="all">全部 24 类总览</button>
           </div>
+          ${
+            state.batchFilter !== 'all'
+              ? `<div class="muted" style="font-size:12px;margin:6px 0 8px">${escapeHtml(
+                  BOARD_DRAWERS.find((d) => d.num === state.batchFilter)?.subtitle || ''
+                )}</div>`
+              : ''
+          }
 
           <div class="day-cards-strip ${state.batchFilter === 'all' ? 'strip-all' : ''}">
             ${BOARD_MASTERCLASSES.map((b, idx) => {

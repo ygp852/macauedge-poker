@@ -2315,6 +2315,16 @@ button {
   line-height: 1.45;
 }
 .fc-std-dot { flex-shrink: 0; }
+.fc-drawer-head { margin-bottom: 10px; }
+.fc-sub-block { margin-bottom: 14px; }
+.fc-subgroup-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  color: #34d399;
+  margin-bottom: 7px;
+  padding-left: 8px;
+  border-left: 3px solid var(--emerald);
+}
 
 /* ==================== RESPONSIVE MOBILE ==================== */
 @media (max-width: 900px) {
