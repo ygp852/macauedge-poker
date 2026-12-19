@@ -11,6 +11,22 @@ export function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+export function renderRichText(str) {
+  return escapeHtml(str)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+}
+
+export function formatBoardPretty(flopStr) {
+  try {
+    return parseCards(flopStr)
+      .map((c) => RANKS[cardRank(c)] + SUIT_SYMBOLS[SUITS[cardSuit(c)]])
+      .join('');
+  } catch {
+    return String(flopStr ?? '');
+  }
+}
+
 export function renderCard(cardInput, size = 'md') {
   const c = typeof cardInput === 'number' ? cardInput : parseCards(cardInput)[0];
   if (c === undefined || c === null) return '';

@@ -13,7 +13,7 @@ import {
   getFull1755Catalog,
   sampleFlopsForArchetype,
 } from '../engine/flopClassifier.js';
-import { escapeHtml, renderCards } from './components.js';
+import { escapeHtml, formatBoardPretty, renderCards } from './components.js';
 
 const STORAGE_STATS_KEY = 'macauedge_flop_classify_stats_v1';
 
@@ -66,7 +66,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
       state.lookupResult = classifyFlopTo24(rawStr);
     } catch (err) {
       state.lookupResult = null;
-      state.lookupError = `格式有误：请输入 3 张互不相同的牌（例如 Qh8d3c、As5s2d、7c7h4d）。${err?.message || ''}`;
+      state.lookupError = `格式有误：请输入 3 张互不相同的牌（支持 Qh8d3c、10s 9h 4d 或 K♠9♥4♦）。${err?.message || ''}`;
     }
   }
 
@@ -247,7 +247,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
             </div>
           </div>
           <div class="fc-lk-row">
-            <input type="text" id="fcLookupInput" class="fc-lk-input" value="${escapeHtml(state.lookupInput)}" placeholder="输入3张牌，如 Qh8d3c 或 Ks 9h 4d" />
+            <input type="text" id="fcLookupInput" class="fc-lk-input" value="${escapeHtml(state.lookupInput)}" placeholder="输入3张牌，如 Qh8d3c、10s 9h 4d 或 K♠9♥4♦" />
             <button class="btn btn-primary btn-sm" id="fcLookupBtn">查归属</button>
           </div>
           ${
@@ -419,7 +419,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                               <button class="${cls}" data-answer="${arch.id}" ${answered ? 'disabled' : ''}>
                                 <span class="dc-day">${escapeHtml(arch.dayLabel)}</span>
                                 <span>${escapeHtml(arch.title)}</span>
-                                <small class="muted">${escapeHtml(arch.repFlop)} · 占 ${escapeHtml(arch.freqText)}</small>
+                                <small class="muted">${escapeHtml(formatBoardPretty(arch.repFlop))} · 占 ${escapeHtml(arch.freqText)}</small>
                               </button>
                             `;
                           })
@@ -490,16 +490,28 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
               </div>
               <div class="fc-mistakes-list">
                 ${stats.mistakes
-                  .map(
-                    (m) => `
+                  .map((m) => {
+                    const pArch = m.pickedId ? ARCHETYPE_MAP[m.pickedId] : null;
+                    let cArch = m.correctId ? ARCHETYPE_MAP[m.correctId] : null;
+                    if (!cArch && m.flop) {
+                      try {
+                        cArch = classifyFlopTo24(m.flop).archetype;
+                      } catch {
+                        cArch = null;
+                      }
+                    }
+                    const pickedTxt = pArch ? `${pArch.dayLabel} ${pArch.title}` : m.pickedLabel;
+                    const correctTxt = cArch ? `${cArch.dayLabel} ${cArch.title}` : m.correctLabel;
+                    const cueTxt = cArch ? cArch.quickCue : m.cue;
+                    return `
                   <div class="fc-m-item">
                     <div class="fc-m-left">
                       ${renderCards(m.flop, 'xs')}
-                      <span>你选：<b class="text-danger">${escapeHtml(m.pickedLabel)}</b> → 正解：<b class="text-ok">${escapeHtml(m.correctLabel)}</b></span>
+                      <span>你选：<b class="text-danger">${escapeHtml(pickedTxt)}</b> → 正解：<b class="text-ok">${escapeHtml(correctTxt)}</b></span>
                     </div>
-                    <span class="muted" style="font-size:11.5px">${escapeHtml(m.cue)}</span>
-                  </div>`
-                  )
+                    <span class="muted" style="font-size:11.5px">${escapeHtml(cueTxt)}</span>
+                  </div>`;
+                  })
                   .join('')}
               </div>
             </section>
@@ -606,6 +618,8 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
           const pArch = ARCHETYPE_MAP[picked];
           stats.mistakes.unshift({
             flop: formatFlopCode(state.currentDeal.cards),
+            pickedId: picked,
+            correctId: correctArch.id,
             pickedLabel: pArch ? `${pArch.dayLabel} ${pArch.title}` : picked,
             correctLabel: `${correctArch.dayLabel} ${correctArch.title}`,
             cue: correctArch.quickCue,

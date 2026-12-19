@@ -1,10 +1,10 @@
 // "One Flop A Day" Reserve-Style Masterclass View
-// 5-Stage Guided Teacher Flow: Board DNA -> 5 Position/Pot Cross-Sections -> 3 Flop Lines -> 4 Turn Runouts -> 4 Mastery Quiz Questions.
+// 5-Stage Guided Teacher Flow: Board DNA -> 6 Position/Pot Cross-Sections -> 3 Flop Lines -> 4 Turn Runouts -> 5 Mastery Quiz Questions.
 
 import { analyzeBoardTexture, analyzeMultiwaySpot } from '../engine/rangeAnalyzer.js';
 import { BOARD_MASTERCLASSES } from '../data/boardMasterclasses.js';
 import { BOARD_DRAWERS } from '../data/boardTaxonomy.js';
-import { escapeHtml, renderCards, renderRangeBreakdownBars } from './components.js';
+import { escapeHtml, formatBoardPretty, renderCards, renderRangeBreakdownBars, renderRichText } from './components.js';
 
 const STORAGE_BOARD_PROGRESS = 'macauedge_board_progress_v1';
 
@@ -46,7 +46,7 @@ function getShuffledOptions(mcId, qIdx, options) {
   return arr;
 }
 
-export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
+export function createBoardStudyController() {
   const firstBatch4Idx = BOARD_MASTERCLASSES.findIndex((b) => b.batch === 4);
   const state = {
     batchFilter: 4, // 1 | 2 | 3 | 4 | 'all' — open on Batch 4 so user sees new finale boards immediately!
@@ -137,18 +137,18 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
           ${mc.dnaLesson.points.map((pt, i) => `
             <div class="dna-point">
               <span class="dp-num">0${i + 1}</span>
-              <p>${escapeHtml(pt)}</p>
+              <p>${renderRichText(pt)}</p>
             </div>
           `).join('')}
         </div>
 
         <div class="takeaway-box">
           <span class="takeaway-label">储备式学习价值</span>
-          <p>${escapeHtml(mc.dnaLesson.transferRule)}</p>
+          <p>${renderRichText(mc.dnaLesson.transferRule)}</p>
         </div>
 
         <div class="stage-footer">
-          <button class="btn btn-primary" data-go-stage="contexts">下一步：把这三张牌放进 5 种不同位置与底池横切对比 →</button>
+          <button class="btn btn-primary" data-go-stage="contexts">下一步：把这三张牌放进 6 种不同位置与底池横切对比 →</button>
         </div>
       </section>
     `;
@@ -165,7 +165,7 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
           <div class="tb-avatar">👨‍🏫</div>
           <div>
             <div class="tb-role">牌理私教 · 第二课：同一个翻牌，换了位置/底池，逻辑怎么剧烈变化？</div>
-            <h3 class="tb-headline">点击下方 5 种澳门 50/100 真实构型，亲眼观察 ${mc.flop} 的范围优势与战略切换</h3>
+            <h3 class="tb-headline">点击下方 6 种澳门 50/100 真实构型，亲眼观察 ${escapeHtml(formatBoardPretty(mc.flop))} 的范围优势与战略切换</h3>
           </div>
         </div>
 
@@ -179,7 +179,7 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
             `).join('')}
           </div>
           <button class="btn btn-ghost btn-xs" id="toggleCtxTableBtn">
-            ${state.showContextMatrixTable ? '▲ 收起 5 构型对照总表' : '📋 展开全 5 种构型对照总表'}
+            ${state.showContextMatrixTable ? '▲ 收起 6 构型对照总表' : '📋 展开全 6 种构型对照总表'}
           </button>
         </div>
 
@@ -246,11 +246,11 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
           <div class="compare-two">
             <div class="cmp-box cmp-gto">
               <div class="cmp-title">👨‍🏫 老师讲牌理（为什么这里这样打？）</div>
-              <p>${escapeHtml(ctx.teacherExplain)}</p>
+              <p>${renderRichText(ctx.teacherExplain)}</p>
             </div>
             <div class="cmp-box cmp-exploit">
               <div class="cmp-title">🎯 澳门 50/100 线下实战剥削提示</div>
-              <p>${escapeHtml(ctx.macauExploit)}</p>
+              <p>${renderRichText(ctx.macauExploit)}</p>
             </div>
           </div>
         </div>
@@ -286,15 +286,15 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
         <div class="line-flow-grid">
           <div class="lf-card">
             <div class="lf-tag">① 范围过滤结果 (Range Filtering)</div>
-            <p>${escapeHtml(line.rangeShift)}</p>
+            <p>${renderRichText(line.rangeShift)}</p>
           </div>
           <div class="lf-card">
             <div class="lf-tag">② 封顶与坚果状态 (Capped vs Uncapped)</div>
-            <p>${escapeHtml(line.capStatus)}</p>
+            <p>${renderRichText(line.capStatus)}</p>
           </div>
           <div class="lf-card lf-card-hi">
             <div class="lf-tag">③ 进入转牌的实战指导原则</div>
-            <p>${escapeHtml(line.turnRule)}</p>
+            <p>${renderRichText(line.turnRule)}</p>
           </div>
         </div>
 
@@ -345,15 +345,10 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
                 <span class="muted">牌面动态：${escapeHtml(analysis.texture.textureClass)}（湿润度 ${analysis.texture.wetness}/100）</span>
               </div>
             </div>
-            ${
-              onOpenCustomSandbox
-                ? `<button class="btn btn-accent btn-sm" id="launchTurnSandboxBtn">🔬 用这张转牌进剥削沙盒拖滑块 →</button>`
-                : ''
-            }
           </div>
 
           <div class="turn-impact-banner">
-            <b>🧭 转牌核心影响：</b>${escapeHtml(turn.impact)}
+            <b>🧭 转牌核心影响：</b>${renderRichText(turn.impact)}
           </div>
 
           <div class="live-engine-box" style="margin-bottom:14px">
@@ -369,17 +364,17 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
           <div class="compare-two">
             <div class="cmp-box cmp-gto">
               <div class="cmp-title">⚔️ 进攻方 (IP) 策略切换</div>
-              <p>${escapeHtml(turn.ipPlan)}</p>
+              <p>${renderRichText(turn.ipPlan)}</p>
             </div>
             <div class="cmp-box">
               <div class="cmp-title">🛡️ 防守方 (OOP) 应对逻辑</div>
-              <p>${escapeHtml(turn.oopPlan)}</p>
+              <p>${renderRichText(turn.oopPlan)}</p>
             </div>
           </div>
 
           <div class="takeaway-box">
             <span class="takeaway-label">澳门 50/100 剥削实战要点</span>
-            <p>${escapeHtml(turn.macauTip)}</p>
+            <p>${renderRichText(turn.macauTip)}</p>
           </div>
         </div>
 
@@ -405,7 +400,7 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
           <div class="tb-avatar">🔥</div>
           <div>
             <div class="tb-role">牌理私教 · 第五课：半职业魔鬼验收（无送分项 · 4 选 1 深度陷阱 + 数学心算）</div>
-            <h3 class="tb-headline">共 ${mc.quiz.length} 道高阶考题（涵盖组合计数、阻断牌对决、5%抽水赔率与剥削陷阱），答对 ≥ ${passBar} 题才算吃透 ${mc.flop}！</h3>
+            <h3 class="tb-headline">共 ${mc.quiz.length} 道高阶考题（涵盖组合计数、阻断牌对决、5%抽水赔率与剥削陷阱），答对 ≥ ${passBar} 题才算吃透 ${escapeHtml(formatBoardPretty(mc.flop))}！</h3>
           </div>
         </div>
 
@@ -443,7 +438,7 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
                   ${q.cards ? `<span class="pro-q-cards"><small class="muted">手牌</small> ${renderCards(q.cards, 'xs')}</span>` : ''}
                   ${q.board ? `<span class="pro-q-cards"><small class="muted">牌面</small> ${renderCards(q.board, 'xs')}</span>` : ''}
                 </div>
-                <div class="diag-q">${escapeHtml(q.question)}</div>
+                <div class="diag-q">${renderRichText(q.question)}</div>
                 <div class="diag-opts">
                   ${opts.map((o, oIdx) => {
                     const isSel = sel === o.id;
@@ -456,14 +451,14 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
                     return `
                       <button class="${cls}" data-q-idx="${qIdx}" data-q-opt="${o.id}" ${state.quizSubmitted ? 'disabled' : ''}>
                         <span class="opt-letter">${letters[oIdx] || '•'}</span>
-                        <span>${escapeHtml(o.text)}</span>
+                        <span>${renderRichText(o.text)}</span>
                       </button>
                     `;
                   }).join('')}
                 </div>
                 ${state.quizSubmitted ? `
                   <div class="quiz-explain ${isRight ? 'qe-ok' : 'qe-bad'}">
-                    <b>${isRight ? '✅ 精准命中牌理：' : '💥 陷阱拆解与数学真相：'}</b>${escapeHtml(q.explain)}
+                    <b>${isRight ? '✅ 精准命中牌理：' : '💥 陷阱拆解与数学真相：'}</b>${renderRichText(q.explain)}
                   </div>
                 ` : ''}
               </div>
@@ -505,7 +500,7 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
           <div class="bs-cur-top">
             <div>
               <h2 class="bs-cur-title">📚 24 类母版精讲：4 大抽屉系统吃透全部翻牌面</h2>
-              <p class="bs-cur-sub">从 1,755 种同构翻牌中提炼 24 大独立结构象限（对标 PioSOLVER 25 子集完备度），串起「牌面基因 → 5种构型横切 → 翻牌线 → 4类转牌 → 半职业魔鬼验收」</p>
+              <p class="bs-cur-sub">从 1,755 种同构翻牌中提炼 24 大独立结构象限（对标 PioSOLVER 25 子集完备度），串起「牌面基因 → 6种构型横切 → 翻牌线 → 4类转牌 → 半职业魔鬼验收」</p>
             </div>
             <div class="bs-progress-pill">
               已吃透牌面 <b>${masteredCount} / ${BOARD_MASTERCLASSES.length}</b>
@@ -618,36 +613,13 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
       });
     });
 
-    // Stage 4: Turn compass & launch sandbox
+    // Stage 4: Turn compass
     container.querySelectorAll('[data-turn-idx]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.turnIdx = Number(btn.dataset.turnIdx);
         render(container);
       });
     });
-    const launchSb = container.querySelector('#launchTurnSandboxBtn');
-    if (launchSb) {
-      launchSb.addEventListener('click', () => {
-        const turn = mc.turnRunouts[state.turnIdx] || mc.turnRunouts[0];
-        if (onOpenCustomSandbox) {
-          onOpenCustomSandbox({
-            name: `${mc.dayLabel} ${mc.title} · ${turn.title}`,
-            board: turn.board4,
-            pot: turn.pot,
-            effStack: turn.effStack,
-            heroRole: turn.heroRole,
-            mode: turn.mode,
-            focusNodeActionIdx: turn.focusNodeActionIdx ?? null,
-            betFractions: [0.33, 0.75, 1.35],
-            oopRange: turn.oopRange,
-            ipRange: turn.ipRange,
-            bluffShift: turn.bluffShift,
-            foldShift: turn.foldShift,
-            story: `来自【${mc.dayLabel} ${mc.title}】转牌分叉推演：${turn.impact} 拖动下方滑块验证对手偏移后的数学变化！`,
-          });
-        }
-      });
-    }
 
     // Stage 5: Quiz
     container.querySelectorAll('[data-q-idx]').forEach((btn) => {

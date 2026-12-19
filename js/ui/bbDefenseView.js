@@ -14,7 +14,7 @@ import {
 } from '../data/bbPreflopSpots.js';
 import { RANKS_DESC } from '../engine/cards.js';
 import { analyzeMultiwaySpot } from '../engine/rangeAnalyzer.js';
-import { escapeHtml, renderCards, renderRangeBreakdownBars } from './components.js';
+import { escapeHtml, renderCards, renderRangeBreakdownBars, renderRichText } from './components.js';
 
 const STORAGE_BB_DONE_KEY = 'macauedge_bb_boards_done_v1';
 
@@ -193,7 +193,7 @@ export function createBbDefenseController() {
                 (p, i) => `
               <div class="dna-point">
                 <span class="dp-num">0${i + 1}</span>
-                <p>${escapeHtml(p)}</p>
+                <p>${renderRichText(p)}</p>
               </div>`
               )
               .join('')}
@@ -260,7 +260,7 @@ export function createBbDefenseController() {
             </div>
 
             <div class="bb-hi-reason">
-              <b>核心逻辑拆解：</b>${escapeHtml(handInfo.reason)}
+              <b>核心逻辑拆解：</b>${renderRichText(handInfo.reason)}
             </div>
 
             <div class="bb-hi-pillars">
@@ -426,7 +426,7 @@ export function createBbDefenseController() {
               (pt, idx) => `
             <div class="dna-point">
               <span class="dp-num">0${idx + 1}</span>
-              <p>${escapeHtml(pt)}</p>
+              <p>${renderRichText(pt)}</p>
             </div>`
             )
             .join('')}
@@ -466,15 +466,15 @@ export function createBbDefenseController() {
         <div class="line-flow-grid">
           <div class="lf-card">
             <div class="lf-tag">📐 为什么这样打（底层逻辑）</div>
-            <p>${escapeHtml(ctxData.why)}</p>
+            <p>${renderRichText(ctxData.why)}</p>
           </div>
           <div class="lf-card lf-card-hi">
             <div class="lf-tag">${secondCardTitle}</div>
-            <p>${escapeHtml(secondCardBody)}</p>
+            <p>${renderRichText(secondCardBody)}</p>
           </div>
           <div class="lf-card bb-pitfall-card">
             <div class="lf-tag">⚠️ 澳门 50/100 踩坑警告</div>
-            <p>${escapeHtml(ctxData.pitfall)}</p>
+            <p>${renderRichText(ctxData.pitfall)}</p>
           </div>
         </div>
       </section>
@@ -515,7 +515,7 @@ export function createBbDefenseController() {
           <span class="pro-q-idx">Q${idx + 1}</span>
           ${q.hand ? `<span class="pro-q-cards">你的手牌：${renderCards(q.hand, 'xs')}</span>` : ''}
         </div>
-        <p class="bb-q-text">${escapeHtml(q.q)}</p>
+        <p class="bb-q-text">${renderRichText(q.q)}</p>
         <div class="bb-q-opts">
           ${q.options
             .map((opt, oi) => {
@@ -528,7 +528,7 @@ export function createBbDefenseController() {
               return `
                 <button class="${cls}" data-${prefix}="${localIdx !== null ? localIdx : q.id}" data-opt="${oi}">
                   <span class="opt-letter">${letters[oi] || oi + 1}</span>
-                  <span>${escapeHtml(opt.replace(/^[A-D]\.\s*/, ''))}</span>
+                  <span>${renderRichText(opt.replace(/^[A-D]\.\s*/, ''))}</span>
                 </button>
               `;
             })
@@ -537,7 +537,7 @@ export function createBbDefenseController() {
         ${
           submitted
             ? `<div class="quiz-explain ${pickedIdx === q.correct ? 'qe-ok' : 'qe-bad'}">
-                <b>${pickedIdx === q.correct ? '✅ 逻辑完全正确！' : '💡 关键逻辑纠偏：'}</b>${escapeHtml(q.explain)}
+                <b>${pickedIdx === q.correct ? '✅ 逻辑完全正确！' : '💡 关键逻辑纠偏：'}</b>${renderRichText(q.explain)}
               </div>`
             : ''
         }

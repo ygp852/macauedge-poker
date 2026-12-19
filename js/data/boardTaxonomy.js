@@ -3,6 +3,8 @@
 // Synchronizes order, drawer grouping, codes (1-1..4-9), and titles across all 3 pages.
 // NOTE: Underlying board IDs (e.g. 'flop_k94r') never change, so all user mastery progress is preserved 100%!
 
+import { SHORT_50BB_BY_BOARD_ID } from './short50bbContexts.js';
+
 export const BOARD_DRAWERS = [
   {
     num: 1,
@@ -295,20 +297,34 @@ export function formatFreqPct(pct) {
   return pct < 1 ? `${pct.toFixed(2)}%` : `${pct.toFixed(1)}%`;
 }
 
-const UNIFORM_CONTEXT_SHORTS = ['UTG vs BB', 'BTN vs BB', '3-Bet 底池', '4-Bet 底池', '多人池'];
+const UNIFORM_CONTEXT_SHORTS = [
+  'UTG vs BB',
+  'BTN vs BB',
+  '3-Bet 底池',
+  '4-Bet 底池',
+  '50BB 短筹',
+  '多人池',
+];
 
-// Apply canonical order, drawer, code (1-1..4-9), freq, uniform 5-context tab names, and unified title
+// Apply canonical order, drawer, code (1-1..4-9), freq, uniform 6-context order/names, and unified title
 export function sortAndLabelBoards(items, idKey = 'id') {
   const byId = new Map(items.map((it) => [it[idKey], it]));
   return BOARD_TAXONOMY_24.map((tax) => {
     const src = byId.get(tax.id);
     if (!src) return null;
-    const normalizedContexts = Array.isArray(src.contexts)
-      ? src.contexts.map((c, ci) => ({
-          ...c,
-          short: UNIFORM_CONTEXT_SHORTS[ci] || c.short,
-        }))
-      : src.contexts;
+    let normalizedContexts = src.contexts;
+    if (Array.isArray(src.contexts)) {
+      const base = src.contexts.filter((c) => c.id !== 'short_50bb' && c.id !== 'short_50bb_spot');
+      const shortCtx = SHORT_50BB_BY_BOARD_ID[tax.id];
+      const combined =
+        shortCtx && base.length >= 5
+          ? [...base.slice(0, 4), shortCtx, base[4]]
+          : base;
+      normalizedContexts = combined.map((c, ci) => ({
+        ...c,
+        short: UNIFORM_CONTEXT_SHORTS[ci] || c.short,
+      }));
+    }
     return {
       ...src,
       contexts: normalizedContexts,

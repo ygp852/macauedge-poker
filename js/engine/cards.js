@@ -20,9 +20,20 @@ export function cardSuit(card) {
   return card & 3; // 0 (c), 1 (d), 2 (h), 3 (s)
 }
 
+function normalizeCardText(raw) {
+  return String(raw ?? '')
+    .trim()
+    .replace(/[\s,，;；]+/g, '')
+    .replace(/♠/g, 's')
+    .replace(/♥/g, 'h')
+    .replace(/♦/g, 'd')
+    .replace(/♣/g, 'c')
+    .replace(/10/g, 'T');
+}
+
 export function parseCard(str) {
   if (typeof str === 'number') return str;
-  const s = str.trim();
+  const s = normalizeCardText(str);
   if (s.length !== 2) throw new Error(`Invalid card: ${str}`);
   const r = RANKS.indexOf(s[0].toUpperCase());
   const su = SUITS.indexOf(s[1].toLowerCase());
@@ -32,7 +43,8 @@ export function parseCard(str) {
 
 export function parseCards(strOrArr) {
   if (Array.isArray(strOrArr)) return strOrArr.map(parseCard);
-  const cleaned = strOrArr.trim().replace(/[\s,]+/g, '');
+  const cleaned = normalizeCardText(strOrArr);
+  if (cleaned.length % 2 !== 0) throw new Error(`Invalid cards: ${strOrArr}`);
   const out = [];
   for (let i = 0; i < cleaned.length; i += 2) {
     out.push(parseCard(cleaned.slice(i, i + 2)));

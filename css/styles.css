@@ -43,6 +43,18 @@ button {
 .text-gold { color: #fbbf24; }
 .text-warn { color: #fb923c; }
 .text-danger { color: #fb7185; }
+.inline-code {
+  display: inline-block;
+  padding: 0 5px;
+  margin: 0 1px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #bae6fd;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
 
 /* Header & Navigation */
 .app-header {
@@ -145,6 +157,8 @@ button {
   font-size: 13.5px;
   font-weight: 600;
   color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.16s ease;
 }
 .nav-btn:hover { color: var(--text); border-color: rgba(148,163,184,0.35); }
@@ -2351,7 +2365,11 @@ button {
   font-weight: 700;
 }
 
-/* ==================== RESPONSIVE MOBILE ==================== */
+/* ==================== RESPONSIVE MOBILE & FOLDABLE ==================== */
+@media (max-width: 1080px) {
+  .brand p { display: none; }
+}
+
 @media (max-width: 900px) {
   .table-felt { grid-template-columns: 1fr; text-align: left; }
   .felt-board-col { text-align: left; }
@@ -2364,10 +2382,13 @@ button {
   .dna-hero-strip { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 860px) {
   .desktop-nav { display: none; }
   .mobile-nav { display: flex; }
-  .brand p { display: none; }
+  .app-main { padding-bottom: 86px; }
+}
+
+@media (max-width: 680px) {
   .app-main { padding: 12px 12px 86px; }
   .spot-card, .step-card, .reveal-card, .sb-control-card, .sb-compare-card,
   .sb-flipped-card, .sb-matrix-section, .sb-range-section,
