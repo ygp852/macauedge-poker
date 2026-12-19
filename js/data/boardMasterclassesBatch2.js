@@ -40,7 +40,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
         sizing: '33%–50% 控池混合，或极化 75%（少打全范围小注）',
         rangeAdvText: 'UTG 总体胜率仍占优（ATs/KK/QQ/JJ/KQ/AK 极密集）',
         nutAdvText: 'UTG 垄断 KK/QQ/JJ + 共享 ATs/T9s，但 BB 也有大量 ATs/T9s/QJs/KTs',
-        teacherExplain: '注意对比 Day 1 的 K94r：同样是 UTG vs BB，在 K94r 上 BB 大量空气只能秒弃；但在 K♥Q♣J♥ 上，BB 16% 防守范围里有海量 QJs/KTs/QTs/JTs/ATs/T9s！你打 33% 几乎打不走任何一对+顺抽，因此 UTG 必须把大量脆弱的 AA/AQ/AJ 放进过牌保护范围。',
+        teacherExplain: '注意对比 3-3 的 K94r：同样是 UTG vs BB，在 K94r 上 BB 大量空气只能秒弃；但在 K♥Q♣J♥ 上，BB 16% 防守范围里有海量 QJs/KTs/QTs/JTs/ATs/T9s！你打 33% 几乎打不走任何一对+顺抽，因此 UTG 必须把大量脆弱的 AA/AQ/AJ 放进过牌保护范围。',
         macauExploit: '澳门线下玩家在 BB 极爱用 ATo/T9o/QJo 平跟前位开池！所以 BB 实际手里的顺子和两对密度比理论更高——深筹拿 AA/AK 在 KQJ 上切忌无脑三条街打光！',
       },
       {
@@ -262,7 +262,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
       },
       {
         type: '🧮 数学对比',
-        question: '同样是转牌掉出 A♠：为什么在 Day 1 的 K♠9♥4♦ 上掉 A♠ 进攻方要高频超池猛打 AK，但在 Day 7 的 K♥Q♣J♥ 上掉 A♠，进攻方的 AK 却必须几乎 100% 过牌？',
+        question: '同样是转牌掉出 A♠：为什么在 3-3 的 K♠9♥4♦ 上掉 A♠ 进攻方要高频超池猛打 AK，但在 4-1 的 K♥Q♣J♥ 上掉 A♠，进攻方的 AK 却必须几乎 100% 过牌？',
         board: 'KhQcJhAs',
         options: [
           { id: 'a', text: '因为 KQJ 掉 A 后形成 A-K-Q-J 四高顺面，任何单张 T 都是绝对坚果，AK 两对既无法从更弱牌拿大价值又会被所有 Tx 顺子碾压', correct: true },
@@ -296,12 +296,12 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
     batch: 2,
     dayLabel: 'DAY 8',
     title: 'A高两低双色听花面',
-    familyName: 'A-低-低听花家族（A73tt / A84tt / A62tt）',
+    familyName: 'A 高两低离散双色家族（A73tt / A84tt / A94tt / A83tt）',
     flop: 'As7s3d',
     difficulty: '高阶双面博弈',
     coreTheme: '别把它当成 AJ6！A-低-低听花面上，防守方暗藏海量「A7/A3/73/77/33」低两对暗三与黑桃反击！',
     dnaLesson: {
-      headline: '为什么 A♠7♠3♦ 跟 Day 3 的 A♦J♣6♠ 看起来都是 A 高面，实战陷阱却完全不同？',
+      headline: '为什么 4-4（A♠7♠3♦）跟 3-2（A♦J♣6♠）看起来都是 A 高面，实战陷阱却完全不同？',
       points: [
         '关键差异在第二、三张低牌（7-3）+ 双色黑桃：前位进攻方（UTG/HJ）有 AA/AK/AQ/AJ，但几乎没有 A7o/A3o/73s/33！而 BB 宽防守范围里塞满 A7s/A7o/A3s/73s/77/33 以及海量黑桃同花听牌 + 54/65/64 顺抽！',
         '这造就了经典的「Range Advantage vs Low-Nut Check-Raise」博弈：进攻方依然拥有整体范围优势（高频小注 25%–33% 依然成立），但防守方在翻牌拥有极高的 Check-Raise 反击频率！',
@@ -529,7 +529,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
           { id: 'c', text: 'A♣K♠ 明显更高！因为 A♠ 锁在公共牌，K♠ 是全牌库第一坚果阻断牌，单张 K♠ 直接移除对手全部 K♠X♠ 顶级同花组合！', correct: true },
           { id: 'd', text: 'A♣K♠ 更好，因为手握 K♠ 代表你自己已经凑齐了黑桃同花', correct: false },
         ],
-        explain: '注意陷阱选项 A！在「听花错过」的牌面（如 Day 1 案例）你不想阻断听花花色（因为那是诈唬）；但在「同花已完成」的牌面，黑桃代表的是对手的【核心价值同花】！A♠ 在桌上时，K♠ 移除对手最顶端的 KsXs 价值同花，是极品正向阻断！',
+        explain: '注意陷阱选项 A！在「听花错过」的牌面（如 3-3 案例）你不想阻断听花花色（因为那是诈唬）；但在「同花已完成」的牌面，黑桃代表的是对手的【核心价值同花】！A♠ 在桌上时，K♠ 移除对手最顶端的 KsXs 价值同花，是极品正向阻断！',
       },
       {
         type: '🎭 位置切换',
@@ -582,7 +582,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
     familyName: '低公对家族（774tt / 663tt / 552tt / 883tt）',
     flop: '7c7s4s',
     difficulty: '高阶反直觉',
-    coreTheme: '彻底颠覆 Day 5（QQ5r）！高公对进攻方强，低公对「BB 明三条 7 数量碾压进攻方」+ 黑桃听花！',
+    coreTheme: '彻底颠覆 2-1（QQ5r）！高公对进攻方强，低公对「BB 明三条 7 数量碾压进攻方」+ 黑桃听花！',
     dnaLesson: {
       headline: '为什么 7♣7♠4♠ 和 Q♣Q♦5♠ 都是公对子面，底层力量对比却几乎完全相反？',
       points: [
@@ -791,7 +791,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
     quiz: [
       {
         type: '⚖️ 高低公对对比',
-        question: '对比 Day 5（Q♣Q♦5♠）与 Day 9（7♣7♠4♠），同样是 UTG vs BB (150BB)，为什么两个公对子面的坚果归属完全相反？',
+        question: '对比 2-1（Q♣Q♦5♠）与 2-4（7♣7♠4♠），同样是 UTG vs BB (150BB)，为什么两个公对子面的坚果归属完全相反？',
         board: '7c7s4s',
         options: [
           { id: 'a', text: 'UTG 紧范围富含 Qx 却几乎不含 7x（除 77）；BB 防守范围则堆满 A7/K7/97/87/76/75 等海量 7x，导致 774ss 上 UTG 有超对厚度但 BB 垄断明三条坚果！', correct: true },
@@ -1154,7 +1154,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
     dnaLesson: {
       headline: '为什么 9♦5♣2♠ 是检验真高手与伪高手的照妖镜？因为「低牌面 ≠ 防守方占优」！',
       points: [
-        '致命认知纠偏：很多半职业玩家学完 Day 4（8♠7♠6♦）后得出错误结论——「只要是 9 以下低牌面，BB 就碾压我，我必须高频过牌！」大错特错！',
+        '致命认知纠偏：很多半职业玩家学完 4-8（8♠7♠6♦）后得出错误结论——「只要是 9 以下低牌面，BB 就碾压我，我必须高频过牌！」大错特错！',
         '876tt 之所以属于 BB，不是因为它「低」，而是因为它「极度连接 + 双色听花」，给 BB 塞满了 T9/54 顺子、两对和海量组合听牌！',
         '而 9♦5♣2♠ **完全离散、零同花听牌、几乎零顺子（连 43/64 都只是孤零零的卡顺）**！BB 虽然有 95/52/22，但两对和暗三的绝对组合数极少，其余 80% 都是毫无反超能力的弱 5x/2x/高牌空气！',
         '此时翻前进攻方的 **AA/KK/QQ/JJ/TT 五组大超对（整整 30 组近乎无敌的强牌！）+ 海量 A高/K高** 拥有压倒性优势！因此进攻方在 9♦5♣2♠ 上可以重拾 **高频 C-bet（65%–80%）**！',
@@ -1177,7 +1177,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
         sizing: '33% 小注高频，或 66%–75% 极化重击',
         rangeAdvText: 'UTG 显著领先！（AA–TT 超对占 UTG 范围近 20%，且在 952r 上几乎无天敌！）',
         nutAdvText: 'UTG 握有 AA/KK/QQ/JJ/TT/99，BB 仅有 55/22（且几乎无顺子！）',
-        teacherExplain: '对比 Day 4（8♠7♠6♦ UTG 胜率仅 49%）与今天实时数据（9♦5♣2♠ UTG 胜率大涨至 ~57%+）：同样的 UTG 11% 范围、同样是低牌面，仅仅因为把「连接双色」换成「离散彩虹」，UTG 瞬间夺回全场统治权！',
+        teacherExplain: '对比 4-8（8♠7♠6♦ UTG 胜率仅 49%）与本类实时数据（9♦5♣2♠ UTG 胜率大涨至 ~57%+）：同样的 UTG 11% 范围、同样是低牌面，仅仅因为把「连接双色」换成「离散彩虹」，UTG 瞬间夺回全场统治权！',
         macauExploit: '澳门线下玩家在 BB 面对 9♦5♣2♠ 没中 9 极其容易弃牌（尤其 Fit-or-Fold 玩家），UTG 用 33% 小注能以极低成本横扫海量底池！',
       },
       {
@@ -1359,7 +1359,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
     quiz: [
       {
         type: '⚖️ 打破误区',
-        question: '同样是 UTG vs BB (150BB) 且最高牌都在 9 以下，为什么在 Day 4 的 8♠7♠6♦ 上 UTG 必须 75%+ 过牌，但在 Day 11 的 9♦5♣2♠ 上 UTG 却可以 65%–75% 高频 C-bet？',
+        question: '同样是 UTG vs BB (150BB) 且最高牌都在 9 以下，为什么在 4-8 的 8♠7♠6♦ 上 UTG 必须 75%+ 过牌，但在 3-5 的 9♦5♣2♠ 上 UTG 却可以 65%–75% 高频 C-bet？',
         board: '9d5c2s',
         options: [
           { id: 'a', text: '因为 9♦5♣2♠ 离散且无听花，BB 几乎没有顺子和组合听牌，两对/暗三极稀疏，UTG 独占的 30 组大超对（AA–TT）几乎无天敌，重夺范围与胜率统治权！', correct: true },
@@ -1432,19 +1432,19 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
     batch: 2,
     dayLabel: 'DAY 12',
     title: 'K高连接双色听花面',
-    familyName: '高牌-中张听花家族（KT6tt / QJ5tt / AJ8tt / KJ7tt）',
+    familyName: '非三高 K 高双色家族（KT6tt / KQ4tt / KJ7tt / K94tt / K72tt）',
     flop: 'KdTd6c',
     difficulty: '澳门高频决战面',
     coreTheme: '澳门 50/100 实战最高频的大底池制造机！综合考验「尺度两极化 + 听牌收税 + 双杀转牌 Q♦」',
     dnaLesson: {
-      headline: '为什么 K♦T♦6♣ 是 12 天压轴大考？因为它把前 11 天所有牌理熔于一炉！',
+      headline: '为什么 K♦T♦6♣（4-3）是双色 K 高面的核心标杆？因为它把尺度抉择与听牌压制熔于一炉！',
       points: [
         '高牌范围优势 + 极高动态听牌并存：进攻方握有 AA/KK/AK/KQ/KJ/KT/TT 压倒性顶端力量，但同时场上存在 QJ 两头顺、Q9/J9/A9/98 卡顺以及全套方块同花听牌！',
-        '尺度抉择的巅峰教材：相比 Day 1 干燥 K94r（无脑 33% 小注），K♦T♦6♣ 动态得多——进攻方如果打太小，免费送给对手 QJ/J9/方块听牌超便宜赔率；因此主尺度显著上移到 **66%–75% 极化大注**（辅以部分控池过牌）！',
+        '尺度抉择的巅峰教材：相比 3-3 干燥 K94r（无脑 33% 小注），K♦T♦6♣ 动态得多——进攻方如果打太小，免费送给对手 QJ/J9/方块听牌超便宜赔率；因此主尺度显著上移到 **66%–75% 极化大注**（辅以部分控池过牌）！',
         '双重死亡阻断：因为 K♦ 和 T♦ 已经在桌上，牌库里顶级方块剩 A♦、Q♦、J♦！手握一张 A♦ 或 Q♦ 既带顶级听花/阻断，又阻断对手的 AK/KQ/QJ！',
         '转牌四维剧变（Q♦ 双杀成花又成顺 / A♣ 补成 QJ 天顺 / 6♥ 低公对 / 2♠ 砖头）：能把 K♦T♦6♣ 的四个转牌分支全推演明白，你就真正具备了在澳门 50/100 游刃有余的牌理体系！',
       ],
-      transferRule: '高牌+中张双色连接面（KT6tt/QJ5tt/AJ8tt）= 进攻方有坚果优势但牌面极动态 → 告别无脑 33% 小注，用 66%–75% 极化大注向海量听牌收费！',
+      transferRule: 'K 高动态双色面（KT6tt / KQ5tt / KJ7tt）= 进攻方有坚果优势但牌面极动态 → 告别无脑 33% 小注，用 66%–75% 极化大注向海量听牌收费（若遇 K72tt 等两低离散 K 高面，则回调至 33% 小注）！',
     },
     contexts: [
       {
@@ -1462,7 +1462,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
         sizing: '66%–75% 极化大注（不再无脑 33%！）',
         rangeAdvText: 'UTG 显著领先（AA/KK/AK/KQ/KT/TT/QJs 极密集）',
         nutAdvText: 'UTG 明显占优（BB 仅有 66/T6s/KTs，缺少 KK/TT/AK）',
-        teacherExplain: '对比 Day 1 的 K94r（UTG 用 33% 全范围小注）：同样是 K 高面，把 9-4 彩虹换成 T♦-6♣ 双色后，BB 的继续范围里骤增大量 QJ/J9/AT/QT/JT 与方块同花听牌！UTG 用 66%–75% 大注既能保护强顶对/超对，又能把大量方块听牌和卡顺逼进痛苦赔率区！',
+        teacherExplain: '对比 3-3 的 K94r（UTG 用 33% 全范围小注）：同样是 K 高面，把 9-4 彩虹换成 T♦-6♣ 双色后，BB 的继续范围里骤增大量 QJ/J9/AT/QT/JT 与方块同花听牌！UTG 用 66%–75% 大注既能保护强顶对/超对，又能把大量方块听牌和卡顺逼进痛苦赔率区！',
         macauExploit: '对抗澳门松弱跟注站老板，你拿 AK/KQ/AA/KT/TT/66 在 K♦T♦6♣ 上直接打 75%–85% 重注，他们手里的任何 Tx、弱 Kx、方块听牌和 QJ 顺抽都会照单全收！',
       },
       {
@@ -1620,7 +1620,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
         impact: '2♠ 避开所有方块、A、Q、J、9！方块听花与 QJ/J9 顺抽全部只剩河牌最后 1 次机会（胜率腰斩），进攻方的顶对/超对/两对/暗三迎来黄金重枪窗口！',
         ipPlan: '打 75%–110% 重注！向海量方块听牌、QJ 顺抽、以及弱 Kx/Tx 收取最厚重的转牌价值！',
         oopPlan: 'OOP 面对重注，无听牌弱 Tx 和纯卡顺开始弃牌，强方块听花与 Kx 硬顶一街。',
-        macauTip: '这就是 Day 12 最能赚大钱的转牌：在澳门 50/100，老板拿着任何方块听牌或 KJ/K9/QT 在 2♠ 绝不会弃牌，你的 AK/AA/KT/TT 往大里打就是暴利！',
+        macauTip: '这就是 4-3（KT6tt）最能赚大钱的转牌：在澳门 50/100，老板拿着任何方块听牌或 KJ/K9/QT 在 2♠ 绝不会弃牌，你的 AK/AA/KT/TT 往大里打就是暴利！',
       },
       {
         id: 'kt6_6h',
@@ -1639,13 +1639,13 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
         impact: '底牌公对 6♥ 让 BB 的 A6s/76s/65s/K6s/T6s 升级为三条或葫芦，同时削弱了翻牌底两对；进攻方的 AA/KK/AK/KQ 依然强劲，但需要把尺度从超池回调到 50%–75%！',
         ipPlan: '保持中大尺度（50%–70%）继续向对手海量方块听牌、QJ 顺抽和弱 Kx 拿价值，但放弃无听牌盲目超池！',
         oopPlan: 'BB 的 6x 组合获得了强大伏击力，面对贪心二枪可 Check-Raise 或埋伏河牌。',
-        macauTip: '综合运用整套 12 天牌理：6♥ 虽然给了 BB 更多 6x，但因为牌面还有海量方块与 QJ 听牌，你不能完全停火免费发河牌——用「60% 中大尺度价值 + 敬畏对手加注」完美平衡！',
+        macauTip: '综合运用整套牌理：6♥ 虽然给了 BB 更多 6x，但因为牌面还有海量方块与 QJ 听牌，你不能完全停火免费发河牌——用「60% 中大尺度价值 + 敬畏对手加注」完美平衡！',
       },
     ],
     quiz: [
       {
         type: '⚖️ 尺度精髓',
-        question: '对比 Day 1（K♠9♥4♦）与 Day 12（K♦T♦6♣），同样是 UTG vs BB (150BB) 且顶牌都是 K，为什么 K♦T♦6♣ 的主下注尺度必须从 33% 上移到 66%–75%？',
+        question: '对比 3-3（K♠9♥4♦）与 4-3（K♦T♦6♣），同样是 UTG vs BB (150BB) 且顶牌都是 K，为什么 K♦T♦6♣ 的主下注尺度必须从 33% 上移到 66%–75%？',
         board: 'KdTd6c',
         options: [
           { id: 'a', text: '因为 K♦T♦6♣ 上防守方范围里有海量方块听花 + QJ/J9/Q9 顺抽 + Tx 强中对，33% 小注几乎无法拒绝听牌权益，大尺度极化才能向听牌收取高额门票并挤压赔率', correct: true },
@@ -1653,7 +1653,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
           { id: 'c', text: '因为 33% 小注在 K♦T♦6♣ 上永远是负 EV，任何牌都不能使用', correct: false },
           { id: 'd', text: '因为 K♦T♦6♣ 上 BB 范围里绝对不可能有暗三 66 和两对 KT', correct: false },
         ],
-        explain: '这是把 Day 1 和 Day 12 串起来的压轴领悟：顶牌同样是 K，但「动态听牌密度」直接决定了你是该用 33% 高频轻推，还是用 70% 两极化重击！',
+        explain: '这是把 3-3（K94r）和 4-3（KT6tt）串起来的核心领悟：顶牌同样是 K，但「动态听牌密度」直接决定了你是该用 33% 高频轻推，还是用 70% 两极化重击！',
       },
       {
         type: '🧩 阻断牌巅峰',
@@ -1694,15 +1694,15 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
         explain: '超赞的澳门 5BB 封顶抽水红利数学！底池超过 100BB 后，**超出部分 0% 抽水（因为已经触达 5BB 封顶）**！并且增量 EV 公式是 `(2 × Equity - 1) × ΔBet` = `(1.52 - 1) × 7.5` = **+3.9 BB**（选项 D 忘了还有 24% 概率被对手反超或已经落后！）。',
       },
       {
-        type: '⚖️ 12天终极融会贯通',
-        question: '把你这 12 天的核心牌理串成一句话——当我们在澳门 50/100 面对任意一个陌生翻牌面时，决定「进攻频率 + 下注尺度 + 剥削偏移」的正确推导顺序是？',
+        type: '⚖️ 核心牌理融会贯通',
+        question: '把整套翻后核心牌理串成一句话——当我们在澳门 50/100 面对任意一个陌生翻牌面时，决定「进攻频率 + 下注尺度 + 剥削偏移」的正确推导顺序是？',
         options: [
           { id: 'a', text: '先死记 GTO Wizard 对这手具体手牌的精确百分比，然后无视对手画像和人数严格照抄', correct: false },
           { id: 'b', text: '先看自己两张手牌有多强（顶对/两对），再决定打大注还是小注，不需要管对手范围', correct: false },
           { id: 'c', text: '① 看底池人数与 SPR（单挑/多人/50BB/200BB）→ ② 看牌面静态/动态度与双方范围/坚果归属（定基准频率与尺度）→ ③ 识别澳门对手偏移（诈唬不足/跟注站/Fit-or-Fold/封顶）→ ④ 结合阻断牌与 5% Cap 5BB 抽水做最大 EV 剥削！', correct: true },
           { id: 'd', text: '永远只在翻牌打 33% 小注，遇到加注就弃牌，转牌只用暗三以上下注', correct: false },
         ],
-        explain: '恭喜打通全部 12 天母版牌面！你现在拥有的不再是零碎的「某手牌怎么打」，而是一套可以推导任意陌生牌面的完整数学牌理引擎！',
+        explain: '完全打通这套核心推导公式！你现在拥有的不再是零碎的「某手牌怎么打」，而是一套可以推导任意陌生牌面的完整数学牌理引擎！',
       },
     ],
   },

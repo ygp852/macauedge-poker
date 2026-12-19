@@ -19,7 +19,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
       points: [
         '轮子牌面（Wheel Board）的独特共享结构：在澳门 9 人桌，即便 UTG 11% 的极紧范围也会开池 **A5s 和 A4s**（因为它们有绝佳坚果听花 + 轮子顺潜力）！所以进攻方不仅独占 AA/AK/AQ/AJ，还自带顶级两对 A5s/A4s！',
         '但防守方（BB）也有致命武器：BB 独享 **32s 翻牌轮子天顺 + 54s 两对 + 55/44 暗三 + 海量 63/76/65/3x/2x 轮子顺抽与红桃听花**！',
-        'A♥ 锁在公共牌上：和 Day 8（A♠7♠3♦）一样，牌库里最大的红桃变成了 **K♥ 和 Q♥**！手握一张 K♥ 直接阻断对手所有顶同花听牌与成花！',
+        'A♥ 锁在公共牌上：和 4-4（A♠7♠3♦）一样，牌库里最大的红桃变成了 **K♥ 和 Q♥**！手握一张 K♥ 直接阻断对手所有顶同花听牌与成花！',
         '翻牌架构精髓：单挑中进攻方依然靠强 Ax + A5s/A4s 保持整体范围优势（高频小注 33% 依然有效，或两极化 66%），但转牌掉 **2/3/6/红桃** 时必须极度敏锐地重算坚果归属！',
       ],
       transferRule: '遇到 A54tt / A43tt / A53tt 轮子听花面：① 记住进攻方自带 A5s/A4s 两对，不像 A73 那么缺两对；② 时刻盯防 2/3/6 三张轮子顺子转牌！',
@@ -40,7 +40,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
         sizing: '33% 小注高频，或 66% 极化（保护 AK/A5/A4）',
         rangeAdvText: 'UTG 显著领先（AA/AK/AQ/AJ + A5s/A4s 两对全在手！）',
         nutAdvText: '双方高度接近（UTG 有 AA/A5s/A4s，BB 有 55/44/54s/A5s/A4s）',
-        teacherExplain: '注意对比 Day 8（A♠7♠3♦）：UTG 根本不开池 A7s/A3s，但在 A♥5♣4♥ 上 UTG 恰好开池了 **A5s 和 A4s**！这让 UTG 的顶两对厚度大增，面对 BB 的 Check-Raise 底气比在 A73 上足得多！',
+        teacherExplain: '注意对比 4-4（A♠7♠3♦）：UTG 根本不开池 A7s/A3s，但在 A♥5♣4♥ 上 UTG 恰好开池了 **A5s 和 A4s**！这让 UTG 的顶两对厚度大增，面对 BB 的 Check-Raise 底气比在 A73 上足得多！',
         macauExploit: '对抗澳门老板，他看到 A♥5♣4♥ 拿着任意弱 A（A9/A8/A7/A6/A3/A2）、红桃听牌或单卡顺（3x/2x/6x）都绝不弃牌，你拿 AK/AQ/A5/A4/AA 直接打 60%–75% 提前做大底池！',
       },
       {
@@ -180,7 +180,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
         impact: '终极轮子双杀张！2♥ 同时补成红桃同花（A♥ 在桌上 → K♥X♥ 为第一坚果！）与单张 3 顺子（63 成顶顺，3x 成轮子顺）！',
         ipPlan: '无红桃的单对 Ax 与两对全面刹车控池；成花牌 + 单张 K♥/Q♥ 阻断组合主导进攻！',
         oopPlan: '面对稳健对手在 2♥ 继续砸大注，无红桃的裸 AK/AQ 直接收紧弃牌。',
-        macauTip: '和 Day 12 的 Q♦ 一样，看到这种「同时成花又成四张顺」的双杀转牌，立刻抛弃翻牌所有单对幻想！',
+        macauTip: '和 4-3（KT6tt）的 Q♦ 一样，看到这种「同时成花又成四张顺」的双杀转牌，立刻抛弃翻牌所有单对幻想！',
       },
       {
         id: 'a54_ks',
@@ -249,7 +249,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
       },
       {
         type: '🎭 UTG 范围精微对比',
-        question: '同样是 UTG vs BB (150BB)，为什么 UTG 在 A♥5♣4♥ 上遭遇 BB Check-Raise 时的抗压能力，明显强于在 Day 8 的 A♠7♠3♦ 上？',
+        question: '同样是 UTG vs BB (150BB)，为什么 UTG 在 4-5（A♥5♣4♥）上遭遇 BB Check-Raise 时的抗压能力，明显强于在 4-4（A♠7♠3♦）上？',
         board: 'Ah5c4h',
         options: [
           { id: 'a', text: '因为 UTG 9 人桌 11% 紧范围通常自带 A5s 和 A4s（直接命中两对！），而在 A♠7♠3♦ 上 UTG 几乎不开池 A7s/A3s/33，导致 A54 上 UTG 的两对防御厚度远高于 A73！', correct: true },
@@ -298,7 +298,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     familyName: '高大牌单色家族（AK8ccc / AQ7ccc / KQ6ccc / AJ5ccc）',
     flop: 'AcKc8c',
     difficulty: '单色进阶精微课',
-    coreTheme: '颠覆 Day 6（T73sss）！A♣K♣ 双双锁在桌上 → 同花组合暴跌 50%，Q♣ 称王，进攻方重夺压倒性范围优势！',
+    coreTheme: '颠覆 1-3（T73sss）！A♣K♣ 双双锁在桌上 → 同花组合暴跌 50%，Q♣ 称王，进攻方重夺压倒性范围优势！',
     dnaLesson: {
       headline: '为什么 A♣K♣8♣ 和 T♠7♠3♠ 同为单色面，双方力量对比却截然不同？',
       points: [
@@ -325,7 +325,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
         sizing: '严格 25%–33% 小尺度',
         rangeAdvText: 'UTG 压倒性范围优势（AA/KK/AK/AQ/KQ 密度全面碾压 BB！）',
         nutAdvText: 'UTG 强握 AA/KK/AK + Q♣J♣/Q♣T♣ 顶级草花；BB 同花虽多但偏小草花',
-        teacherExplain: '对比 Day 6（T73sss UTG 胜率仅 55% 且坚果落后）与今天实时数据：在 A♣K♣8♣ 上，因为 A♣/K♣ 锁在桌上，UTG 整体胜率暴涨到 **65%+**！BB 范围里大量中小对子（TT–66，除了 88）与弱同花连张（没草花的 98s/87s/76s）完全无法抵抗 UTG 的 25%–33% 高频小注！',
+        teacherExplain: '对比 1-3（T73sss UTG 胜率仅 55% 且坚果落后）与本类实时数据：在 A♣K♣8♣ 上，因为 A♣/K♣ 锁在桌上，UTG 整体胜率暴涨到 **65%+**！BB 范围里大量中小对子（TT–66，除了 88）与弱同花连张（没草花的 98s/87s/76s）完全无法抵抗 UTG 的 25%–33% 高频小注！',
         macauExploit: '澳门线下玩家在 BB 看到 A♣K♣8♣ 单色双高面，只要没草花又没 A/K 几乎 100% 弃给 30% 小注——UTG 闭眼高频小注收割！但一旦被加注，立刻评估自己手里有没有 Q♣/J♣！',
       },
       {
@@ -520,7 +520,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
       },
       {
         type: '⚖️ 高低单色对比',
-        question: '对比 Day 6（T♠7♠3♠）与 Day 14（A♣K♣8♣），同样是 UTG vs BB (150BB) 的单色同花面，为什么 UTG 在 A♣K♣8♣ 上的 C-bet 频率（~65%–75%）远高于 T♠7♠3♠（~35%–45%）？',
+        question: '对比 1-3（T♠7♠3♠）与 1-2（A♣K♣8♣），同样是 UTG vs BB (150BB) 的单色同花面，为什么 UTG 在 A♣K♣8♣ 上的 C-bet 频率（~65%–75%）远高于 T♠7♠3♠（~35%–45%）？',
         board: 'AcKc8c',
         options: [
           { id: 'a', text: '因为 A♣K♣ 锁在桌上削掉了双方超过一半的草花同花组合，且 A-K 双高牌极大偏向 UTG 的 AA/KK/AK/AQ/KQ 范围（UTG 胜率飙升至 ~65%），BB 大量无草花弱牌无法对抗 25%–33% 小注', correct: true },
@@ -579,7 +579,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     batch: 3,
     dayLabel: 'DAY 15',
     title: '高牌带低公对面',
-    familyName: 'A/K 带低公对家族（A88 / K77 / Q66 / A55）',
+    familyName: 'A/K 压低公对彩虹家族（A88r / K77r / A55r / K44r）',
     flop: 'Ad8c8s',
     difficulty: '高阶极化拉扯',
     coreTheme: '顶两对（AA88）vs 明三条 8 的终极拉扯！为什么进攻方依然高频 25% 小注，却绝不能拿 AK 打大注？',
@@ -587,11 +587,11 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
       headline: '为什么 A♦8♣8♠ 是最容易让半职业玩家「把 AK 顶对打成 150BB 大亏」的经典公对结构？',
       points: [
         '结构极度分裂（Polar Split）：① 进攻方（UTG/CO）独占海量强 Ax（AK/AQ/AJ/AT = 顶两对 AA88）与 AA 顶葫芦，整体胜率大幅领先；② 但防守方（BB）独占 **3~5 倍于进攻方的明三条 8（A8/K8/Q8/J8/T8/98/87/86）**！',
-        '这和 Day 9（774ss）异曲同工但更隐蔽：在 A♦8♣8♠ 上你手里拿着 AK/AQ 会产生「我是顶对顶踢脚两对」的强大安全幻觉——却忘了对手范围里塞满了明三条 8！',
+        '这和 2-4（774ss）异曲同工但更隐蔽：在 A♦8♣8♠ 上你手里拿着 AK/AQ 会产生「我是顶对顶踢脚两对」的强大安全幻觉——却忘了对手范围里塞满了明三条 8！',
         '正确架构铁律：**翻牌高频极小注（25%–33%，频率 75%+）**！小注能让 BB 全部无 A 无 8 的高张、中口袋对（KK–99、77–22）痛苦弃牌或付小钱，而你的 AK/AQ 永远不会因为打大注而自我孤立撞死在明三条 8 上！',
         '一旦遇到 BB 在 A♦8♣8♠ 上 Check-Raise 或转河牌持续反攻，单对 Ax（哪怕 AK！）瞬间退化为中等抓鸡牌！',
       ],
-      transferRule: '记住「高牌带低公对（A88/K77/Q66）」铁律：整体胜率归进攻方（高频 25% 小注），明三条坚果归防守方（强 Ax 严禁无脑打大注/超池，遇加注立刻清醒！）',
+      transferRule: '记住「A/K 压低公对彩虹（A88r/K77r/A55r）」铁律：整体胜率归进攻方（高频 25% 小注），明三条坚果归防守方（强 Ax 严禁无脑打大注/超池，遇加注立刻清醒！）',
     },
     contexts: [
       {
@@ -863,7 +863,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     batch: 3,
     dayLabel: 'DAY 16',
     title: '两高一低连接听花面',
-    familyName: '两连高+低听花家族（QJ4tt / KQ3tt / KJ5tt / QT4tt）',
+    familyName: 'A/Q/J 两高一低双色家族（QJ4tt / QT5tt / JT4tt / AQ6tt / AJ5tt）',
     flop: 'QsJd4s',
     difficulty: '高频实战中枢',
     coreTheme: '两张相邻大牌（Q-J）+ 黑桃听花：顶两对 QJ + KT/T9 两头顺 + AK/AT/K9 强卡顺的高密度肉搏！',
@@ -872,10 +872,10 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
       points: [
         '相邻两大牌（Q-J）制造海量强顺抽：KT 和 T9 直接变两头顺，AK/AT/K9/98 全是高张卡顺，再叠加全套黑桃同花听牌！几乎双方范围里的每一手高牌都带高权益！',
         '单对顶对（AQ/KQ）不再像干燥面那样绝对安全，因为对手手里既有大量 QJ 两对、JJ/44 暗三、Q4s/J4s，更有海量 35%–55% 胜率的黑桃+顺子组合听牌（如 KsTs/AsTs/Ts9s）！',
-        '但对比 Day 7（K♥Q♣J♥），这里翻牌**没有现成顺子**，且低牌 4 隔离了下游连接——因此进攻方的 **AA/KK/QQ/AQ/KQ/QJ** 依然保住了稳健的范围与坚果优势，非常适合用 **66%–75% 大尺度极化** 向海量听牌狠狠收税！',
+        '但对比 4-1（K♥Q♣J♥），这里翻牌**没有现成顺子**，且低牌 4 隔离了下游连接——因此进攻方的 **AA/KK/QQ/AQ/KQ/QJ** 依然保住了稳健的范围与坚果优势，非常适合用 **66%–75% 大尺度极化** 向海量听牌狠狠收税！',
         '手握黑桃 A（A♠）或黑桃 K（K♠）在此面价值爆表（因为 Q♠ 锁在桌上，A♠ 和 K♠ 掌控了全部顶级同花与高张顺抽）！',
       ],
-      transferRule: '看到 QJ4tt / KQ3tt / KJ5tt 两连高+低听花面：无现成天顺，但听牌密度极高 → 进攻方用 66%–75% 大尺度极化保护并收听牌税，避开 25% 软绵绵小注！',
+      transferRule: '看到 QJ4tt / QT5tt / JT4tt 两高一低听花面：无现成天顺，但听牌密度极高 → 进攻方用 66%–75% 大尺度极化保护并收听牌税，避开 25% 软绵绵小注（若高牌为 A 如 AK4tt/AQ5tt，则更偏高频小/中注压制）！',
     },
     contexts: [
       {
@@ -1076,7 +1076,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     quiz: [
       {
         type: '⚖️ 三高 vs 两高一低',
-        question: '对比 Day 7（K♥Q♣J♥）与 Day 16（Q♠J♦4♠），同样是 UTG vs BB (150BB) 且有两张相邻大牌加听花，为什么 UTG 在 Q♠J♦4♠ 上拿 AA/KK/AQ 打 70% 大注的底气明显强于在 K♥Q♣J♥ 上？',
+        question: '对比 4-1（K♥Q♣J♥）与 4-2（Q♠J♦4♠），同样是 UTG vs BB (150BB) 且有两张相邻大牌加听花，为什么 UTG 在 Q♠J♦4♠ 上拿 AA/KK/AQ 打 70% 大注的底气明显强于在 K♥Q♣J♥ 上？',
         board: 'QsJd4s',
         options: [
           { id: 'a', text: '因为 Q♠J♦4♠ 翻牌不存在现成顺子（而在 KQJ 上双方已有海量 AT/T9 天顺），且 AA/KK 仍是顶级超对，大尺度极化既能向海量 KT/T9/黑桃听牌收重税，又不易直接撞上天顺！', correct: true },
@@ -1154,7 +1154,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     difficulty: '超对收税必修',
     coreTheme: '介于 952r 与 J97tt 之间的黄金中间态：零两头顺 + 纯草花听花 → 大超对与强顶对高效收税！',
     dnaLesson: {
-      headline: '为什么 T♣6♣2♦ 看起来跟 J♥9♥7♣ 都是中牌双色面，打法却更接近 Day 11 的 9♦5♣2♠？',
+      headline: '为什么 4-7（T♣6♣2♦）看起来跟 4-6（J♥9♥7♣）都是中牌双色面，打法却更接近 3-5（9♦5♣2♠）？',
       points: [
         '关键结构洞察：**零自然两头顺听牌！** 10-6-2 之间各隔 3 张牌，牌库里没有任何一手牌在翻牌拿到两头顺（只有极少 98/87/97/54/43 弱卡顺）！唯一的动态威胁就是**草花同花听牌 + 高张补牌**！',
         '这让进攻方的 **AA/KK/QQ/JJ 四组大超对 + AT/KT/QT/JT 强顶对** 依然拥有极高的权益稳定性（绝不像在 J97tt 或 876tt 上那样四面楚歌）！',
@@ -1179,7 +1179,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
         sizing: '50%–66% 中大尺度（或 33% 混合）',
         rangeAdvText: 'UTG 显著领先（AA/KK/QQ/JJ/TT/ATs/KTs/QTs/JTs 全员领跑！）',
         nutAdvText: 'UTG 略占优（拥有 TT/66 + 大超对；BB 仅有 66/22/T6s，且 0 顺子！）',
-        teacherExplain: '对比 Day 2（J97tt UTG 被 BB 坚果反压）与今天实时数据：把连接度去掉变成 T♣6♣2♦ 后，BB 瞬间失去了所有顺子和中低两对，UTG 整体胜率大涨到 **~60%**！UTG 用 50%–66% 中大尺度高效向草花听牌与弱 Tx/6x 收费！',
+        teacherExplain: '对比 4-6（J97tt UTG 被 BB 坚果反压）与本类实时数据：把连接度去掉变成 T♣6♣2♦ 后，BB 瞬间失去了所有顺子和中低两对，UTG 整体胜率大涨到 **~60%**！UTG 用 50%–66% 中大尺度高效向草花听牌与弱 Tx/6x 收费！',
         macauExploit: '对抗澳门玩家，在 T♣6♣2♦ 上你拿 AA/KK/QQ/JJ/AT/KT 直接打 60%–75%，老板拿着任意草花听牌、Tx、6x、77–99 全会跟注送价值！',
       },
       {
@@ -1362,7 +1362,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     quiz: [
       {
         type: '⚖️ 三大中低牌对比',
-        question: '对比 Day 2（J♥9♥7♣）、Day 11（9♦5♣2♠）与 Day 17（T♣6♣2♦），同样是 UTG vs BB (150BB)，为什么 UTG 在 T♣6♣2♦ 上依然拥有 ~60% 的显著范围胜率，远强于在 J♥9♥7♣ 上？',
+        question: '对比 4-6（J♥9♥7♣）、3-5（9♦5♣2♠）与 4-7（T♣6♣2♦），同样是 UTG vs BB (150BB)，为什么 UTG 在 T♣6♣2♦ 上依然拥有 ~60% 的显著范围胜率，远强于在 J♥9♥7♣ 上？',
         board: 'Tc6c2d',
         options: [
           { id: 'a', text: '因为 T♣6♣2♦ 三张牌完全离散、零现成顺子且零两头顺听牌，BB 失去了中低连接面的顺子与密集两对武器，UTG 独占的 AA–JJ 大超对与强 Tx 重夺主导权！', correct: true },
@@ -1435,10 +1435,10 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     title: '超低轮子连接双色面',
     familyName: '超低轮子家族（542tt / 642tt / 532tt / 653tt）',
     flop: '5s4s2d',
-    difficulty: '低牌三部曲压轴',
+    difficulty: '低牌宇宙拼图',
     coreTheme: '终结低牌迷思！同样是低连接听花，为什么「AK/AQ/A5/A4」在 5♠4♠2♦ 上竟比在 8♠7♠6♦ 强得多？',
     dnaLesson: {
-      headline: '为什么 Day 18 用 5♠4♠2♦ 压轴？把 8♠7♠6♦、9♦5♣2♠、5♠4♠2♦ 放一起对比，你就彻底打通低牌宇宙！',
+      headline: '为什么 4-9（5♠4♠2♦）是低牌宇宙的关键拼图？把 8♠7♠6♦、9♦5♣2♠、5♠4♠2♦ 放一起对比，你就彻底打通低牌牌理！',
       points: [
         '三大低牌终极对照：① `8♠7♠6♦`（中低连接）：UTG 的 AK/AQ 0 顺抽、66–77 中低对子有限，BB 全面碾压；② `9♦5♣2♠`（低离散干面）：无顺无花，UTG 大超对称王；③ **`5♠4♠2♦`（超低轮子连接面）**：出现两大神奇变量！',
         '神奇变量 1：**全套 66–AA 整整 9 组口袋对（54 组！）全是超对！** 而且进攻方范围里还自带 **A5s、A4s（顶对顶踢脚+卡顺！）甚至 66（超对+两头顺！）**！',
@@ -1646,7 +1646,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     quiz: [
       {
         type: '⚖️ 低牌三部曲终极对比',
-        question: '同样是 UTG vs BB (150BB) 的低牌连接听花面，为什么 UTG 在 Day 18 的 5♠4♠2♦ 上整体胜率（~57%）与 C-bet 频率（~60%）都明显高于 Day 4 的 8♠7♠6♦（49% / ~20%）？',
+        question: '同样是 UTG vs BB (150BB) 的低牌连接听花面，为什么 UTG 在 4-9（5♠4♠2♦）上整体胜率（~57%）与 C-bet 频率（~60%）都明显高于 4-8（8♠7♠6♦，49% / ~20%）？',
         board: '5s4s2d',
         options: [
           { id: 'a', text: '因为 5♠4♠2♦ 上 UTG 整整 9 组口袋对（AA–66）全是超对、A5s/A4s 直接变顶对+轮子抽、且全部 AK/AQ/AJ/AT 都自带 4 张 3 的轮子卡顺补牌（10 outs！），范围权益大幅回升！', correct: true },

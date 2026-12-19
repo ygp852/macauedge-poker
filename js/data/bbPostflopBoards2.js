@@ -707,7 +707,7 @@ export const BB_POSTFLOP_BOARDS_13_24 = [
           'D. 因为 UTG 绝不会在 T-T-4r 上 C-bet',
         ],
         correct: 0,
-        explain: '对比 DAY 9（774 双色）和 DAY 22（TT4 彩虹）：没有同花听牌威胁 + 对手有更大踢脚三条时，慢打平跟一街的数学期望远胜急躁 XR！',
+        explain: '对比 2-4（774 双色）和 2-3（TT4 彩虹）：没有同花听牌威胁 + 对手有更大踢脚三条时，慢打平跟一街的数学期望远胜急躁 XR！',
       },
     ],
   },
@@ -788,7 +788,7 @@ export const BB_POSTFLOP_BOARDS_13_24 = [
     boardId: 'flop_jjj',
     dayLabel: 'DAY 24',
     flop: 'JcJdJs',
-    title: '公三条压轴结构面',
+    title: '公三条（AAA~222）',
     bbStatus: '劣势止损面',
     bbStatusKind: 'disadv',
     coreLogic: [

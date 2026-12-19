@@ -11,7 +11,7 @@ const RAW_ARCHETYPES_24 = [
     id: 'flop_jjj',
     dayLabel: '1-1',
     repFlop: 'JcJdJs',
-    title: '公三条压轴面',
+    title: '公三条（AAA~222）',
     group: 'trips',
     groupLabel: '抽屉1 · 特殊面',
     rule: '三张公共牌点数完全相同（AAA ～ 222）',

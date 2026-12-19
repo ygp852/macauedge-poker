@@ -107,14 +107,14 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
         <div class="teacher-banner">
           <div class="tb-avatar">👨‍🏫</div>
           <div>
-            <div class="tb-role">牌理私教 · 第一课：先解剖今天这三张牌的底层基因</div>
+            <div class="tb-role">牌理私教 · 第一步：先解剖这一类翻牌的底层基因</div>
             <h3 class="tb-headline">${escapeHtml(mc.dnaLesson.headline)}</h3>
           </div>
         </div>
 
         <div class="dna-hero-strip">
           <div class="dna-cards-box">
-            <div class="felt-label">今日核心翻牌 (Flop)</div>
+            <div class="felt-label">本类母版翻牌 (Flop)</div>
             ${renderCards(mc.flop, 'lg')}
           </div>
           <div class="dna-metrics">
@@ -423,7 +423,7 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn btn-ghost btn-sm" id="retryQuizBtn">🔄 重考本牌面</button>
-              ${state.boardIdx < BOARD_MASTERCLASSES.length - 1 ? `<button class="btn btn-primary btn-sm" id="nextDayBtn">挑战下一天牌面 →</button>` : ''}
+              ${state.boardIdx < BOARD_MASTERCLASSES.length - 1 ? `<button class="btn btn-primary btn-sm" id="nextDayBtn">进入下一类牌面 →</button>` : ''}
             </div>
           </div>
         ` : prevRec?.mastered ? `
@@ -504,7 +504,7 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
         <section class="bs-curriculum-bar">
           <div class="bs-cur-top">
             <div>
-              <h2 class="bs-cur-title">📚 储备式学习：每天吃透一个翻牌面（满配 24 大母版圆环）</h2>
+              <h2 class="bs-cur-title">📚 24 类母版精讲：4 大抽屉系统吃透全部翻牌面</h2>
               <p class="bs-cur-sub">从 1,755 种同构翻牌中提炼 24 大独立结构象限（对标 PioSOLVER 25 子集完备度），串起「牌面基因 → 5种构型横切 → 翻牌线 → 4类转牌 → 半职业魔鬼验收」</p>
             </div>
             <div class="bs-progress-pill">
