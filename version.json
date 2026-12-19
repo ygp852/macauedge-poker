@@ -1,5 +1,5 @@
 {
-  "version": "1.4.5",
+  "version": "1.4.6",
   "updatedAt": "2026-12-19",
-  "notes": "全仓深度文案校对：清零全部旧 DAY 编号与“压轴/收官/先学”过时说法，修正 10 处 familyName/transferRule 跨桶例牌穿帮，全站文案与 4 大抽屉 100% 一致"
+  "notes": "全站24类位置对抗彻底统一为标准5场景及固定顺序：UTG vs BB → BTN vs BB → 3-Bet 底池 → 4-Bet 底池 → 多人池"
 }

@@ -295,14 +295,23 @@ export function formatFreqPct(pct) {
   return pct < 1 ? `${pct.toFixed(2)}%` : `${pct.toFixed(1)}%`;
 }
 
-// Apply canonical order, drawer, code (1-1..4-9), freq, and unified title to any 24-board array
+const UNIFORM_CONTEXT_SHORTS = ['UTG vs BB', 'BTN vs BB', '3-Bet 底池', '4-Bet 底池', '多人池'];
+
+// Apply canonical order, drawer, code (1-1..4-9), freq, uniform 5-context tab names, and unified title
 export function sortAndLabelBoards(items, idKey = 'id') {
   const byId = new Map(items.map((it) => [it[idKey], it]));
   return BOARD_TAXONOMY_24.map((tax) => {
     const src = byId.get(tax.id);
     if (!src) return null;
+    const normalizedContexts = Array.isArray(src.contexts)
+      ? src.contexts.map((c, ci) => ({
+          ...c,
+          short: UNIFORM_CONTEXT_SHORTS[ci] || c.short,
+        }))
+      : src.contexts;
     return {
       ...src,
+      contexts: normalizedContexts,
       batch: tax.drawer,
       drawer: tax.drawer,
       drawerId: tax.drawerId,
