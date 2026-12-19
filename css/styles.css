@@ -2325,23 +2325,24 @@ button {
   padding-left: 8px;
   border-left: 3px solid var(--emerald);
 }
-.dc-cards-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+.day-card .pcard-row,
+.fc-c4-sub .pcard-row,
+.fc-ac-rep .pcard-row {
+  flex-wrap: nowrap;
+  gap: 5px;
 }
 .dc-freq {
   display: inline-flex;
   align-items: center;
-  padding: 2px 6px;
+  padding: 1px 6px;
   border-radius: 999px;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.34);
+  background: rgba(56, 189, 248, 0.13);
+  border: 1px solid rgba(56, 189, 248, 0.3);
   color: #7dd3fc;
   white-space: nowrap;
+  line-height: 1.4;
 }
 .tag-freq {
   background: rgba(56, 189, 248, 0.16);

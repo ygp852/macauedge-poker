@@ -387,11 +387,11 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                           <span class="opt-letter">${letters[idx]}</span>
                           <span class="dc-day">${escapeHtml(arch.dayLabel)}</span>
                           <span class="fc-c4-title">${escapeHtml(arch.title)}</span>
+                          <span class="dc-freq" style="margin-left:auto">${escapeHtml(arch.freqText)}</span>
                         </div>
                         <div class="fc-c4-sub">
                           <span class="muted">母版：</span>
                           ${renderCards(arch.repFlop, 'xs')}
-                          <span class="dc-freq">占 ${escapeHtml(arch.freqText)}</span>
                         </div>
                       </button>
                     `;

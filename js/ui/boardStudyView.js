@@ -537,12 +537,9 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
                 <button class="day-card ${idx === state.boardIdx ? 'active' : ''} ${rec?.mastered ? 'mastered' : ''}" data-day-idx="${idx}">
                   <div class="dc-head">
                     <span class="dc-day">${escapeHtml(b.dayLabel)}</span>
-                    ${rec?.mastered ? '<span class="dc-done">🏆 已吃透</span>' : `<span class="dc-diff">${escapeHtml(b.difficulty)}</span>`}
+                    <span class="dc-freq">${rec?.mastered ? '🏆 ' : ''}${escapeHtml(b.freqText)}</span>
                   </div>
-                  <div class="dc-cards-row">
-                    <div class="dc-cards">${renderCards(b.flop, 'xs')}</div>
-                    <span class="dc-freq">占 ${escapeHtml(b.freqText)}</span>
-                  </div>
+                  <div class="dc-cards">${renderCards(b.flop, 'xs')}</div>
                   <div class="dc-title">${escapeHtml(b.title)}</div>
                 </button>
               `;

@@ -390,13 +390,11 @@ export function createBbDefenseController() {
                 <button class="day-card ${active ? 'active' : ''} ${mastered ? 'mastered' : ''}" data-bbboard="${b.boardId}">
                   <div class="dc-head">
                     <span class="dc-day">${escapeHtml(b.dayLabel)}</span>
-                    <span class="bb-status-dot kind-${b.bbStatusKind}">${escapeHtml(b.bbStatus)}</span>
+                    <span class="dc-freq">${escapeHtml(b.freqText)}</span>
                   </div>
-                  <div class="dc-cards-row">
-                    <div>${renderCards(b.flop, 'xs')}</div>
-                    <span class="dc-freq">占 ${escapeHtml(b.freqText)}</span>
-                  </div>
+                  <div class="dc-cards">${renderCards(b.flop, 'xs')}</div>
                   <div class="dc-title">${mastered ? '✅ ' : ''}${escapeHtml(b.title)}</div>
+                  <div><span class="bb-status-dot kind-${b.bbStatusKind}">${escapeHtml(b.bbStatus)}</span></div>
                 </button>
               `;
             })
