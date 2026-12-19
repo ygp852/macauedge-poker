@@ -22,17 +22,17 @@ export const RIVER_SCENARIOS = [
     category: 'facing_bet',
     spotType: 'facing_bet',
     badge: '抓鸡脱敏 #1 · 补花大注',
-    title: '河牌补黑桃同花遭 80% 重锤：拿 A♠ 阻断牌 vs 拿红桃 A 差多少？',
+    title: '河牌补黑桃同花遭 80% 重锤：顶对无黑桃 vs 捏着 Q♠ 阻断差多少？',
     positions: 'CO (Hero) vs BB (澳门老油条)',
-    stackLine: '160BB 深筹 · 澳门 50/100',
+    stackLine: '200BB 深筹 · 澳门 50/100',
     board: 'Ks 9s 4d 2c 6s',
     pot: 100,
-    effStack: 140,
+    effStack: 150,
     villainBet: 80,
     allowBluffRaise: true,
-    bluffRaiseTo: 140,
+    bluffRaiseTo: 150,
     story:
-      '翻前 CO 开 3BB，BB 跟注。翻牌 Ks 9s 4d 你 C-bet 半池被跟，转牌 2c 你继续打 70% 又被跟（底池已达 100BB，5BB 抽水封顶）。河牌掉下 6s 补齐黑桃同花，BB 突然反客为主直接 Donk 80BB（8,000 HKD）！你脑子里开始打架：“万一他没中花，拿 QJ/JT 错顺在偷我呢？”',
+      '200BB 深筹 3-Bet 底池：翻前 CO 开 3.5BB，BB 3-Bet 到 14BB，CO 跟注（池 28BB）。翻牌 Ks 9s 4d，BB 过牌，你打 12BB 被跟（池 52BB）；转牌 2c，BB 再过牌，你打 24BB 又被跟（入河底池 100BB，双方各投 50BB、各剩 150BB 后手，5BB 抽水已封顶）。河牌掉下 6s 补齐黑桃同花，BB 突然领打 80BB（8,000 HKD）！你脑子里开始打架：“万一他没中花，拿 QJ/JT 错顺在偷我呢？”',
     heroVariants: [
       {
         cards: 'Kh Qc',
@@ -124,7 +124,7 @@ export const RIVER_SCENARIOS = [
     villainBet: 90,
     allowBluffRaise: false,
     story:
-      'UTG 9 人桌前位开 3BB，你 BB 拿 AJ 之外的强顶对跟注。翻牌 Ah Jd 7c 对手打 33%，转牌 4s 打 75%，河牌掉纯砖头 2h，对手直接推出 90BB 满池（9,000 HKD）！你觉得“天呐，这牌面什么听牌都没到，万一他拿 KQ/QT 三枪偷我呢？”',
+      '150BB 深筹对抗：翻前 UTG 开 3.5BB，BB 跟注（池 7.5BB）。翻牌 Ah Jd 7c，UTG 打 5BB，你 Check-Raise 到 16BB，UTG 跟注（池 39.5BB）；转牌 4s 你过牌控池，UTG 反打 25.5BB 你跟注（入河底池 90BB，双方各投 45BB、各剩 105BB 后手）。河牌掉纯砖头 2h，对手直接推出 90BB 满池（9,000 HKD）！你觉得“天呐，什么听牌都没到，万一他拿 KQ/QT 三枪偷我呢？”',
     heroVariants: [
       {
         cards: 'Ac Tc',
@@ -203,26 +203,26 @@ export const RIVER_SCENARIOS = [
     category: 'facing_bet',
     spotType: 'facing_bet',
     badge: '抓鸡脱敏 #3 · 公对河牌满池',
-    title: '河牌掉公对 Q 配满池重锤：手里多一张 9 还是多一张 Q 决定生死',
+    title: '河牌掉公对 Q 配满池重锤：KK 超对惨亏 vs 99 葫芦印钞（牌力结构对比）',
     positions: 'BTN (Hero) vs SB (3-Bet 底池)',
     stackLine: '180BB 深筹 · 3-Bet Pot',
     board: 'Qh 9d 6c 3s Qd',
     pot: 110,
-    effStack: 135,
+    effStack: 125,
     villainBet: 110,
     allowBluffRaise: false,
     story:
-      '3-Bet 底池，SB 翻牌打 33%、转牌打 65% 你都稳稳跟住。河牌掉第二张 Q（公对 Q），SB 没有任何停顿直接打 110BB 满池（11,000 HKD）！你手里的暗三/顶对突然变成纯抓鸡牌，怎么用 10 万次对比破除纠结？',
+      '180BB 深筹 3-Bet 底池：翻前 BTN 开 3BB，SB 3-Bet 到 14BB，BTN 跟注（池 29BB）。翻牌 SB 打 10BB 你跟（池 49BB），转牌 SB 打 30.5BB 你再跟（入河底池 110BB，双方各投 55BB、各剩 125BB 后手）。河牌掉第二张 Q（公对 Q），SB 直接推出 110BB 满池（11,000 HKD）！切换对比 KK 超对 vs 99 葫芦，看 10 万次账单天壤之别。',
     heroVariants: [
       {
         cards: 'Kd Kc',
-        tag: 'KK 超对（完全不阻断对手 Qx 三条！）',
-        hint: '绝对牌力看起来很大，但你手里的 KK 挡住了对手能用来诈唬的 KJ/KT 错顺，却一张 Q 都不挡！',
+        tag: 'KK 超对（不挡对手 Qx，还挡走对手 KJ/KT 诈唬！）',
+        hint: '绝对牌力看似很大，但在公对 Q 面上输给全部 Qx 与 AA，同时手里的 K 反而删掉了对手大量能用来偷鸡的 KJ/KT 组合！',
       },
       {
         cards: '9s 9c',
-        tag: '99 葫芦（直接反杀所有 Qx，只需防 QQ/AQ？）',
-        hint: '等等，把 Hero 换成强两对阻断牌对比：99 已成葫芦碾压全部 Qx，改看 9s9c vs AdJd/KK，这里我们直接让你对比 KK vs KQ 之外的 Q 阻断效应——切换即看 10 万次天壤之别！',
+        tag: '对比组：99 葫芦（直接反杀全部 Qx 与 AA！）',
+        hint: '河牌公对 Q 让你的 99 暗三瞬间升格为 99 葫芦，反杀对手全套 AQ/KQ/QJ 三条与 AA，10 万次抓鸡直接变印钞机！',
       },
     ],
     defaultWhatIf: { lo: 15, hi: 32 },
@@ -292,21 +292,24 @@ export const RIVER_SCENARIOS = [
     category: 'facing_raise',
     spotType: 'facing_raise',
     badge: '面对加注冷血弃 #1 · 赔率陷阱',
-    title: '顶两对河牌打 40BB 遭对手 3x Check-Raise 到 120BB：4:1 好赔率也要秒弃？',
+    title: '顶两对河牌打 40BB 遭对手 3x Check-Raise 到 120BB：好赔率也要秒弃？',
     positions: 'BTN (Hero) vs BB (澳门稳健大叔)',
     stackLine: '180BB 深筹 · 河牌遭加注',
     board: 'Ks Td 6d 2c 8h',
-    pot: 140,
-    effStack: 120,
+    pot: 60,
+    potAtRiverStart: 60,
+    heroInitialBet: 40,
+    villainRaiseTo: 120,
+    effStack: 150,
     villainBet: 80,
     allowBluffRaise: false,
     story:
-      '翻牌 Ks Td 6d、转牌 2c 你连开两枪都被 BB 跟住（进入河牌底池 60BB）。河牌 8h 砖头，你拿顶两对打 40BB 价值（底池变 100BB），没想到一直老老实实 Check-Call 的 BB 突然过牌-加注到 120BB！你只需再补 80BB 就能抢 260BB（赔率只需约 23.5%）。无数玩家看着好赔率想“万一他错失方块同花发疯呢？”然后把 8,000 港币送出去。',
+      '180BB 深筹：翻前 BTN 开 3BB，BB 跟（池 6.5BB）；翻牌 Ks Td 6d 你打 5BB 被跟（池 16.5BB）；转牌 2c 你打 22BB 超池又被跟（入河底池 60BB，双方各投 30BB、各剩 150BB 后手）。河牌 8h 砖头，你拿顶两对打 40BB 价值，一直被动平跟的 BB 突然过牌-加注到 120BB！此时桌面总池已有 220BB（60+40+120），你只需再补 80BB 就能抢 220BB（跟注后总池 300BB，含 5BB 抽水保本胜率 27.1%）。无数玩家看着好赔率想“万一他错失方块同花发疯呢？”然后把 8,000 港币送出去。',
     heroVariants: [
       {
         cards: 'Kh Tc',
         tag: 'K♥T♣ 顶两对（完全不挡对手方块错花）',
-        hint: '最优抓鸡花色（不挡任何方块错花），但即便如此，澳门大叔河牌 XR 凑得够 23.5% 空气吗？',
+        hint: '最优抓鸡花色（不挡任何方块错花），但即便如此，澳门大叔河牌 XR 凑得够 27.1% 空气吗？',
       },
       {
         cards: 'Kd Th',
@@ -328,7 +331,7 @@ export const RIVER_SCENARIOS = [
         id: 'two_pair_calls',
         label: '对手较小的两对（K8/T8）只会平跟，不会加注 3x',
         defaultOn: true,
-        desc: '对手拿 K8/T8 面对你三枪下注通常只敢平跟抓鸡，敢加注的只有 QJ/J9 顺子和暗三。',
+        desc: '对手拿 K8/T8 面对你三枪下注通常只敢平跟抓鸡，敢加注的只有 97 顺子和 66/22/88 暗三。',
         onMult: { worse_twopair: 0.15 },
         offMult: { worse_twopair: 0.8 },
       },
@@ -365,7 +368,7 @@ export const RIVER_SCENARIOS = [
       },
     ],
     antiTiltQuestion:
-      '上桌 10 秒防抖自问：别被“只要 23% 胜率”的好赔率催眠！数一下他加注桶里的顺子+暗三超过 14 组，你必须相信他在 50/100 线下至少敢拿 5 组纯空气对你河牌 XR——他真的敢吗？',
+      '上桌 10 秒防抖自问：别被“补 80BB 抢 220BB（只需 27.1% 胜率）”的好赔率催眠！数一下他加注桶里的 97 顺子 + 暗三超过 18 组，你必须相信他在 50/100 线下至少敢拿 7 组纯空气对你河牌 XR——他真的敢吗？',
   },
 
   {
@@ -377,12 +380,15 @@ export const RIVER_SCENARIOS = [
     positions: 'CO (Hero) vs BTN (澳门深筹常客)',
     stackLine: '200BB 深筹 · 河牌反推',
     board: 'Jh Ts 7s 3d 8s',
-    pot: 165,
+    pot: 130,
+    potAtRiverStart: 130,
+    heroInitialBet: 40,
+    villainRaiseTo: 135,
     effStack: 135,
     villainBet: 95,
     allowBluffRaise: false,
     story:
-      '200BB 深筹对抗，翻牌 Jh Ts 7s、转牌 3d 双方一路做大底池。河牌 8s 同时补齐了黑桃同花和 9x 顺子！你拿暗三 77 犹豫着打了 40BB 薄价值，BTN 思考 15 秒直接推完剩下 135BB（你只需补 95BB 抢 260BB）。“我可是暗三啊，万一他拿单张 A♠ 推我呢？”',
+      '200BB 深筹 3-Bet 对抗：翻前 CO 开 3.5BB，BTN 3-Bet 到 12BB，CO 跟（池 25.5BB）；翻牌 Jh Ts 7s 你过牌跟 14BB（池 53.5BB）；转牌 3d 你再跟 38BB（入河底池 130BB，双方各投 65BB、各剩 135BB 后手）。河牌 8s 同时补齐黑桃同花与 9x 顺子！你拿暗三 77 领打 40BB 薄价值，BTN 思考 15 秒直接推完剩下 135BB 全下！桌面总池达 305BB（130+40+135），你补 95BB 跟注后全池正好 400BB（含 5BB 抽水保本胜率 24.1%）。“我可是暗三啊，万一他拿单张 A♠ 推我呢？”',
     heroVariants: [
       {
         cards: '7h 7c',
@@ -455,18 +461,18 @@ export const RIVER_SCENARIOS = [
     category: 'thin_value',
     spotType: 'thin_value',
     badge: '薄价值印钞 #1 · 抽水已封顶',
-    title: '110BB 封顶底池（0% 边际抽水）：顶对弱踢脚打 40% 薄价值 vs 怂过牌',
+    title: '110BB 封顶底池（0% 边际抽水）：顶对弱踢脚打 36%（40BB）薄价值 vs 怂过牌',
     positions: 'BTN (Hero) vs BB (澳门跟注站老板)',
     stackLine: '160BB 深筹 · 抽水已满 5BB Cap',
     board: 'Ad 8c 5s 2h 4d',
     pot: 110,
-    effStack: 110,
+    effStack: 105,
     heroBets: [
       { id: 'bet_35', label: '极薄价值小注（36% 池 · 40BB）', shortLabel: '36% 薄价值', frac: 0.36, color: '#10b981', callMult: 1.05 },
       { id: 'bet_75', label: '标准大注（75% 池 · 83BB）', shortLabel: '75% 重注', frac: 0.75, color: '#f59e0b', callMult: 0.34 },
     ],
     story:
-      '底池已经滚到 110BB（澳门 5% Cap 5BB 抽水已彻底封顶，河牌多赚的每一港币都是 0 抽水纯利润！）。BB 在干燥 A 高面连续跟注两街，河牌掉砖头 4d 后再次快速过牌。你手里的 A9 顶对怕撞上 AJ/AT/两对，敢不敢打一枪 40BB 的薄价值？',
+      '160BB 深筹 3-Bet 底池：翻前 BTN 开 3.5BB，BB 3-Bet 到 14BB，BTN 跟（池 28.5BB）；翻牌 BB 过牌、你打 12BB 被跟（池 52.5BB）；转牌 BB 再过牌、你打 29BB 又被跟（入河底池 110BB，双方各投 55BB、各剩 105BB 后手，5BB 抽水已封顶，河牌边池 0% 抽水！）。河牌掉砖头 4d，BB 快速过牌。你拿 A9 顶对敢不敢打一枪 40BB 薄价值？',
     heroVariants: [
       {
         cards: 'Ac 9c',
@@ -479,7 +485,7 @@ export const RIVER_SCENARIOS = [
         hint: '把踢脚从 9 降到 6，顺便砍掉对手 63s/76s 顺子——看看极薄的 A6 在 10 万次下还能不能继续收税！',
       },
     ],
-    defaultWhatIf: { lo: 20, hi: 50 },
+    defaultWhatIf: { lo: 55, hi: 85 },
     funnels: [
       {
         id: 'sticky_boss',
@@ -551,13 +557,13 @@ export const RIVER_SCENARIOS = [
     stackLine: '120BB · 浅池未满抽水 Cap',
     board: 'Ks 8d 4c 2h 9s',
     pot: 36,
-    effStack: 100,
+    effStack: 102,
     heroBets: [
       { id: 'bet_35', label: '薄价值小注（36% 池 · 13BB）', shortLabel: '36% 薄价值', frac: 0.36, color: '#10b981', callMult: 1.0 },
       { id: 'bet_70', label: '常规下注（70% 池 · 25BB）', shortLabel: '70% 常规注', frac: 0.7, color: '#f59e0b', callMult: 0.6 },
     ],
     story:
-      '翻牌 Ks 8d 4c 你 C-bet 被跟，转牌 2h 双方过牌，河牌掉 9s（底池仅 36BB，远没满 100BB 抽水 Cap，你河牌多打进去的筹码要实时被赌场抽走 5%！）。面对偏紧的 BB 再次过牌，你拿 KJ 顶对中踢脚该打薄价值还是直接过牌？试试切换上方「澳门 5% 抽水开关」看变化！',
+      '120BB 对局：翻前 CO 开 4BB，BTN 跟，BB 跟（池 12.5BB）；翻牌 Ks 8d 4c 你打 12BB，BTN 弃牌、BB 跟（池 36BB，转牌 2h 双方过牌，入河底池仍 36BB，各剩约 102BB 后手）。由于远未满 100BB 抽水 Cap，你河牌多打进去的边池要实时被抽 5%！面对偏紧 BB 再次过牌，你拿 KJ 顶对中踢脚该打薄价值还是直接过牌？试试切换上方「澳门 5% 抽水开关」看变化！',
     heroVariants: [
       {
         cards: 'Kh Jh',
@@ -570,7 +576,7 @@ export const RIVER_SCENARIOS = [
         hint: '把踢脚降一格到 KT，对比 10 万次账单中「过牌 vs 36% 小注」的胜负翻转！',
       },
     ],
-    defaultWhatIf: { lo: 15, hi: 45 },
+    defaultWhatIf: { lo: 35, hi: 55 },
     funnels: [
       {
         id: 'tight_bb',
@@ -642,13 +648,13 @@ export const RIVER_SCENARIOS = [
     stackLine: '150BB 深筹 · 补花面价值榨取',
     board: 'Qc Jc 7d 4h 3c',
     pot: 96,
-    effStack: 110,
+    effStack: 102,
     heroBets: [
       { id: 'bet_35', label: '阻断薄价值小注（35% 池 · 34BB）', shortLabel: '35% 阻断薄注', frac: 0.35, color: '#10b981', callMult: 1.1 },
       { id: 'bet_75', label: '常规重注（75% 池 · 72BB）', shortLabel: '75% 重注', frac: 0.75, color: '#f59e0b', callMult: 0.36 },
     ],
     story:
-      '翻牌 Qc Jc 7d、转牌 4h 你连打两枪，BB 粘人跟了两街（底池 96BB，基本封顶）。河牌掉 3c 补齐草花同花，BB 过牌！很多玩家看到补花就吓坏了：“万一他慢打草花花怎么办？”于是拿 QJ 顶两对直接跟着过牌——看看 10 万次账单里，胆小过牌让你少赚了多少港币！',
+      '150BB 深筹 3-Bet 底池：翻前 HJ 开 3.5BB，BB 3-Bet 到 13BB，HJ 跟（池 26.5BB）；翻牌 Qc Jc 7d 你打 11BB 被跟（池 48.5BB）；转牌 4h 你打 24BB 又被跟（入河底池 96BB，双方各投 48BB、各剩 102BB 后手）。河牌掉 3c 补齐草花同花，BB 过牌！很多玩家怕“万一他慢打草花花怎么办？”于是拿 QJ 顶两对怂过牌——看看 10 万次账单里胆小过牌少赚了多少港币！',
     heroVariants: [
       {
         cards: 'Qd Js',
@@ -661,7 +667,7 @@ export const RIVER_SCENARIOS = [
         hint: '把顶两对降级成单顶对 QT，立刻看 10 万次账单中「35% 阻断薄注」vs「过牌控池」的真实收益边界！',
       },
     ],
-    defaultWhatIf: { lo: 15, hi: 45 },
+    defaultWhatIf: { lo: 60, hi: 90 },
     funnels: [
       {
         id: 'flush_donks_river',
@@ -734,13 +740,13 @@ export const RIVER_SCENARIOS = [
     stackLine: '200BB 深筹 · 封顶超池',
     board: 'Td 7s 3c 2h 4d',
     pot: 80,
-    effStack: 135,
+    effStack: 160,
     heroBets: [
       { id: 'bet_65', label: '常规舒服注（65% 池 · 52BB）', shortLabel: '65% 常规注', frac: 0.65, color: '#38bdf8', callMult: 1.0 },
       { id: 'bet_150', label: '极化超池重锤（150% 池 · 120BB）', shortLabel: '150% 超池', frac: 1.5, color: '#f59e0b', callMult: 0.62 },
     ],
     story:
-      '干燥低张面 Td 7s 3c 2h 4d，你拿 77 暗三连打两街（底池 80BB，还剩 135BB 后手）。BB 老板两街秒跟、河牌过牌。很多人怕“打 120BB 超池把老板吓跑了，还是打 52BB 稳妥点吧”。我们跑 10 万次看看：**同样是赚钱，胆小打 65% 和果断打 150% 到底差了多少港币？**',
+      '200BB 深筹：翻前 CO 开 3.5BB，BB 跟（池 7.5BB）；翻牌 Td 7s 3c 你打 6BB 被跟（池 19.5BB）；转牌 2h 你打 30BB 超池又被跟（入河底池 80BB，双方各投 40BB、各剩 160BB 后手）。河牌 4d，BB 老板过牌。很多人怕“打 120BB 超池把老板吓跑了，还是打 52BB 稳妥点吧”。我们跑 10 万次看看：同样是赚钱，胆小打 65% 和果断打 150% 到底差了多少港币？',
     heroVariants: [
       {
         cards: '7h 7c',
@@ -753,7 +759,7 @@ export const RIVER_SCENARIOS = [
         hint: '顶两对同样碾压所有 Tx 和 JJ/QQ，不过略微多输给 33/22，一键切换看 10 万次差额！',
       },
     ],
-    defaultWhatIf: { lo: 25, hi: 65 },
+    defaultWhatIf: { lo: 75, hi: 98 },
     funnels: [
       {
         id: 'hero_call_boss',
@@ -820,18 +826,18 @@ export const RIVER_SCENARIOS = [
     category: 'overbet_value',
     spotType: 'overbet_value',
     badge: '封顶超池榨干 #2 · 顺子清台',
-    title: '河牌完美补顺面对「绝不弃两对」老板：打 75% vs 180% 直接推全下',
+    title: '河牌完美补顺面对「绝不弃两对」老板：打 75% vs 172% 直接推全下',
     positions: 'BTN (Hero) vs SB (不信邪深筹老板)',
     stackLine: '200BB 深筹 · 坚果清台尺度',
     board: '9d 8h 4c 2s 7d',
     pot: 90,
-    effStack: 162,
+    effStack: 155,
     heroBets: [
       { id: 'bet_75', label: '常规重注（75% 池 · 68BB）', shortLabel: '75% 重注', frac: 0.75, color: '#38bdf8', callMult: 1.0 },
-      { id: 'bet_180', label: '直接 180% 推全下（162BB）', shortLabel: '180% 推全下', frac: 1.8, color: '#f59e0b', callMult: 0.68 },
+      { id: 'bet_180', label: '直接 172% 推全下（155BB）', shortLabel: '172% 推全下', frac: 1.73, color: '#f59e0b', callMult: 0.68 },
     ],
     story:
-      '9d 8h 4c 2s 你用两头顺听牌跟住转牌，河牌掉下 7d 让你中了天顺（JT 坚果顺）！SB 老板前两街打得极凶，河牌掉 7 突然一怂过牌了——这明摆着他手里是 KK/AA/98 两对/暗三，既怕顺子又舍不得弃！你该打温和的 68BB，还是直接推完 162BB 清台？',
+      '200BB 深筹 3-Bet 底池：翻前 BTN 开 3.5BB，SB 3-Bet 到 13BB，BTN 跟（池 27BB）；翻牌 9d 8h 4c 你跟 11BB（池 49BB）；转牌 2s 你再跟 20.5BB（入河底池 90BB，双方各投 45BB、各剩 155BB 后手）。河牌 7d 让你中了天顺！SB 老板前两街极凶、河牌掉 7 突然过牌——明摆着手里是 AA/KK/98 两对/暗三既怕顺子又舍不得弃！你该打温和的 68BB，还是直接推完 155BB 清台？',
     heroVariants: [
       {
         cards: 'Js Ts',
@@ -840,11 +846,11 @@ export const RIVER_SCENARIOS = [
       },
       {
         cards: '6s 5s',
-        tag: '6♠5♠ 下端顺子（输给 JT/T6，看看还敢不敢 180% 推）',
+        tag: '6♠5♠ 下端顺子（输给 JT/T6，看看还敢不敢 172% 推）',
         hint: '同样是顺子，换成下端 65s 立刻面临被更大顺子反杀的风险，10 万次账单立刻教你区分「绝对坚果」和「次坚果」！',
       },
     ],
-    defaultWhatIf: { lo: 30, hi: 75 },
+    defaultWhatIf: { lo: 80, hi: 99 },
     funnels: [
       {
         id: 'never_fold_overpair',
@@ -903,7 +909,7 @@ export const RIVER_SCENARIOS = [
       },
     ],
     antiTiltQuestion:
-      '上桌 10 秒防抖自问：在澳门 50/100，一个晚上能遇到几次天顺撞上老板 AA/两对？你打 68BB 少赚的那 94BB（9,400 HKD），可能抵得上你辛辛苦苦抠 20 个小时小底池的利润！',
+      '上桌 10 秒防抖自问：在澳门 50/100，一个晚上能遇到几次天顺撞上老板 AA/两对？你打 68BB 少赚的那 87BB（8,700 HKD），可能抵得上你辛辛苦苦抠 20 个小时小底池的利润！',
   },
 
   // ==================== 5. BLUFF JAM & BLOCKER TURN-BLUFF (2) ====================
@@ -912,18 +918,18 @@ export const RIVER_SCENARIOS = [
     category: 'bluff_jam',
     spotType: 'bluff_jam',
     badge: '阻断牌三枪 #1 · 换花色翻转命运',
-    title: '河牌补红桃花，错失听牌手里拿 A♥ vs 拿 A♣：只换一张花色，10 万次从血亏翻暴利！',
+    title: '河牌补红桃花，错失听牌手里拿 A♥ vs 拿 A♠：只换一张花色，10 万次从血亏翻暴利！',
     positions: 'CO (Hero) vs BB (澳门稳健常规玩家)',
     stackLine: '160BB 深筹 · 极化阻断三枪',
     board: 'Kh 8h 4c 2d 5h',
     pot: 84,
-    effStack: 120,
+    effStack: 118,
     heroBets: [
       { id: 'bluff_75', label: '常规三枪偷鸡（75% 池 · 63BB）', shortLabel: '75% 偷鸡', frac: 0.75, color: '#f59e0b', foldMult: 1.0 },
-      { id: 'bluff_140', label: '超池极化重锤（140% 池 · 118BB）', shortLabel: '140% 超池偷', frac: 1.4, color: '#f43f5e', foldMult: 1.28 },
+      { id: 'bluff_140', label: '超池全下重锤（140% 池 · 118BB）', shortLabel: '140% 全下偷', frac: 1.41, color: '#f43f5e', foldMult: 1.28 },
     ],
     story:
-      '翻牌 Kh 8h 4c、转牌 2d 你连开两枪，河牌掉 5h 补齐红桃同花，BB 过牌。你手里是彻底没中的 A 高空气！点击下方「一键换花色」按钮，把 A♥9♣ 换成 A♠9♣，亲眼看**同样的牌力、只差一张红桃 A 阻断牌**，怎么让对手的坚果同花组合骤减，直接把 10 万次账单从亏几亿翻成狂赚！',
+      '160BB 深筹 3-Bet 底池：翻前 CO 开 3.5BB，BB 3-Bet 到 13BB，CO 跟（池 26.5BB）；翻牌 Kh 8h 4c 你打 10BB 被跟（池 46.5BB）；转牌 2d 你再打 19BB 被跟（入河底池 84BB，双方各投 42BB、各剩 118BB 后手）。河牌掉 5h 补齐红桃同花，BB 过牌。你手里是彻底没中的 A 高空气！点击下方「一键换花色」，把 A♥9♣ 换成 A♠9♣，亲眼看同样的牌力只差一张红桃 A 阻断牌，如何让 10 万次账单从亏 1 亿多翻转成狂赚！',
     heroVariants: [
       {
         cards: 'Ah 9c',
@@ -1013,13 +1019,13 @@ export const RIVER_SCENARIOS = [
     stackLine: '160BB 深筹 · 双重顺子阻断转诈',
     board: 'Ks Qs 8d 4c Jh',
     pot: 80,
-    effStack: 105,
+    effStack: 120,
     heroBets: [
       { id: 'bluff_75', label: '常规尺度转诈（75% 池 · 60BB）', shortLabel: '75% 转诈', frac: 0.75, color: '#f59e0b', foldMult: 1.0 },
-      { id: 'bluff_130', label: '极化转诈推全下（130% 池 · 105BB）', shortLabel: '130% 转诈推', frac: 1.31, color: '#f43f5e', foldMult: 1.32 },
+      { id: 'bluff_130', label: '超池转诈推全下（150% 池 · 120BB）', shortLabel: '150% 转诈推', frac: 1.5, color: '#f43f5e', foldMult: 1.35 },
     ],
     story:
-      '翻牌 Ks Qs 8d、转牌 4c 形成中大底池，河牌掉下 Jh 补齐了 AT 天顺与 T9 顺子！BB 过牌后，你手里的 pairs of 8（中对）摊牌胜率已经跌到谷底。但对比 T♥8♥（手里一张 T 双重卡死对手全部 AT 天顺和 T9 顺子！）和 8♥6♥（同为一对 8、一张 T 都不挡）——10 万次模拟直接让你看懂什么叫「把弱摊牌牌转成顶级阻断诈唬」！',
+      '160BB 深筹 3-Bet 底池：翻前 BTN 开 3.5BB，BB 3-Bet 到 13BB，BTN 跟（池 26.5BB）；翻牌 Ks Qs 8d 你打 9BB 被跟（池 44.5BB）；转牌 4c 你打 18BB 被跟（入河底池 80BB，双方各投 40BB、各剩 120BB 后手）。河牌掉下 Jh 补齐 AT 天顺与 T9 顺子！BB 过牌后，你手里的一对 8 摊牌胜率已跌到谷底。对比 T♥8♥（一张 T 双重卡死 AT/T9 顺子）和 8♥6♥（一张 T 都不挡），看 10 万次模拟为什么阻断牌才是转诈核心！',
     heroVariants: [
       {
         cards: 'Th 8h',

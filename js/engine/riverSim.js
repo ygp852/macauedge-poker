@@ -247,11 +247,58 @@ export function compareSuitVariants(scenario, funnelValues) {
   };
 }
 
+// Helper: exact river pot & call accounting for both facing_bet and facing_raise spots
+export function getRiverPotAccounting(scenario, rakeEnabled = true) {
+  if (scenario.spotType === 'facing_raise') {
+    const potStart = scenario.potAtRiverStart ?? scenario.pot;
+    const heroBet = scenario.heroInitialBet ?? 0;
+    const villainRaiseTo = scenario.villainRaiseTo ?? (heroBet + (scenario.villainBet || 0));
+    const callAmt = Math.max(1, Math.min(scenario.effStack - heroBet, villainRaiseTo - heroBet));
+    const potBeforeCall = potStart + heroBet + villainRaiseTo;
+    const finalPotIfCall = potBeforeCall + callAmt;
+    const rakeIfCall = calcMacauRake(finalPotIfCall, rakeEnabled);
+    const winNet = potBeforeCall - rakeIfCall;
+    const breakEvenPct = (callAmt / Math.max(1e-6, winNet + callAmt)) * 100;
+    return {
+      isRaise: true,
+      potAtRiverStart: potStart,
+      heroInitialBet: heroBet,
+      villainRaiseTo,
+      potBeforeCall,
+      callAmt,
+      finalPotIfCall,
+      rakeIfCall,
+      winNet,
+      breakEvenPct,
+    };
+  }
+  const pot = scenario.pot;
+  const bet = scenario.villainBet || 0;
+  const callAmt = Math.min(scenario.effStack, bet);
+  const potBeforeCall = pot + bet;
+  const finalPotIfCall = potBeforeCall + callAmt;
+  const rakeIfCall = calcMacauRake(finalPotIfCall, rakeEnabled);
+  const winNet = potBeforeCall - rakeIfCall;
+  const breakEvenPct = callAmt > 0 ? (callAmt / Math.max(1e-6, winNet + callAmt)) * 100 : 0;
+  return {
+    isRaise: false,
+    potAtRiverStart: pot,
+    heroInitialBet: 0,
+    villainRaiseTo: bet,
+    potBeforeCall,
+    callAmt,
+    finalPotIfCall,
+    rakeIfCall,
+    winNet,
+    breakEvenPct,
+  };
+}
+
 // Build discrete outcome distribution (in BB) for each candidate Hero action in a scenario
 // Each outcome: { prob, deltaBB, tag, label }
 // Baseline reference: Hero's chips already committed before this River decision are sunk (0 BB = Fold).
 export function buildActionDistributions(scenario, funnelResult, funnelValues, rakeEnabled = true) {
-  const pot = scenario.pot;
+  const pot = scenario.potAtRiverStart ?? scenario.pot;
   const effStack = scenario.effStack;
   const bet = scenario.villainBet || 0;
   const total = Math.max(1e-6, funnelResult.totalCombos);
@@ -269,11 +316,12 @@ export function buildActionDistributions(scenario, funnelResult, funnelValues, r
   const actions = [];
 
   if (scenario.spotType === 'facing_bet' || scenario.spotType === 'facing_raise') {
-    const heroCallAmt = Math.min(effStack, bet);
-    const totalPotIfCall = pot + bet + heroCallAmt;
-    const rakeBefore = calcMacauRake(pot, rakeEnabled);
-    const rakeIfCall = calcMacauRake(totalPotIfCall, rakeEnabled);
-    const winNet = pot + bet - rakeIfCall;
+    const acct = getRiverPotAccounting(scenario, rakeEnabled);
+    const heroCallAmt = acct.callAmt;
+    const totalPotIfCall = acct.finalPotIfCall;
+    const rakeBefore = calcMacauRake(acct.potAtRiverStart, rakeEnabled);
+    const rakeIfCall = acct.rakeIfCall;
+    const winNet = acct.winNet;
     const tieNet = (totalPotIfCall - rakeIfCall) / 2 - heroCallAmt;
     const loseNet = -heroCallAmt;
 
@@ -296,13 +344,16 @@ export function buildActionDistributions(scenario, funnelResult, funnelValues, r
       painTag: 'stolen',
       winLabel: '成功避开价值次数',
       winTag: 'saved',
-      extraMeta: { rakeBefore, rakeIfCall },
+      extraMeta: { rakeBefore, rakeIfCall, acct },
     });
 
     // 2. Hero Call
     actions.push({
       id: 'call',
-      label: scenario.spotType === 'facing_raise' ? `看赔率跟注加注（需付 ${heroCallAmt}BB）` : `硬跟抓「万一」（需付 ${heroCallAmt}BB）`,
+      label:
+        scenario.spotType === 'facing_raise'
+          ? `看赔率跟注加注（补 ${heroCallAmt}BB 抢 ${acct.potBeforeCall}BB）`
+          : `硬跟抓「万一」（付 ${heroCallAmt}BB 抢 ${acct.potBeforeCall}BB）`,
       shortLabel: '跟注抓鸡',
       color: '#f43f5e',
       outcomes: [
@@ -423,7 +474,7 @@ export function buildActionDistributions(scenario, funnelResult, funnelValues, r
 
       actions.push({
         id: bs.id,
-        label: `${bs.label}（打 ${betAmt}BB）`,
+        label: bs.label.includes('BB') ? bs.label : `${bs.label}（打 ${betAmt}BB）`,
         shortLabel: bs.shortLabel,
         color: bs.color,
         outcomes: [
@@ -490,7 +541,7 @@ export function buildActionDistributions(scenario, funnelResult, funnelValues, r
 
       actions.push({
         id: bs.id,
-        label: `${bs.label}（打 ${betAmt}BB）`,
+        label: bs.label.includes('BB') ? bs.label : `${bs.label}（打 ${betAmt}BB）`,
         shortLabel: bs.shortLabel,
         color: bs.color,
         outcomes: [
@@ -634,25 +685,34 @@ function normalCdf(z) {
   return z > 0 ? 1 - p : p;
 }
 
-// Analyze Hero's "What-If Worry Interval" (万一区间) for Facing Bet OR Own Bet
+// Analyze Hero's "What-If Worry Interval" (万一区间) with exact EV(Action) - EV(Baseline) math!
+// Modes:
+//   - 'facing_bet'   : sweep Villain bluff % -> EV(Call) vs Fold (0)
+//   - 'facing_raise' : sweep Villain bluff-raise % with exact potBeforeCall & callAmt -> EV(Call) vs Fold (0)
+//   - 'value_bet'    : sweep Hero equity when called % -> EV(Bet) - EV(Check) (shows 50.0% vs ~52.5% Macau rake threshold!)
+//   - 'own_bet'      : sweep Villain fold % -> exact EV(Bet) - EV(Check) (for bluffs & custom calc)
 export function analyzeWhatIfBand({
-  mode = 'facing_bet', // 'facing_bet' | 'own_bet'
+  mode = 'facing_bet',
   potBB = 100,
+  potBeforeCallBB = null, // explicit for facing_raise
   betBB = 80,
   minPct = 10,
   maxPct = 25,
-  eqWhenCalledPct = 55, // used in own_bet
+  eqWhenCalledPct = 0,
+  checkShowdownEqPct = 0,
+  villainCallSharePct = 55, // used in value_bet to estimate marginal BB edge
   rakeEnabled = true,
 }) {
   const lo = Math.min(minPct, maxPct);
   const hi = Math.max(minPct, maxPct);
 
-  if (mode === 'facing_bet') {
-    const rakeCall = calcMacauRake(potBB + betBB * 2, rakeEnabled);
-    const winNet = potBB + betBB - rakeCall;
+  if (mode === 'facing_bet' || mode === 'facing_raise') {
+    const potOnTable = potBeforeCallBB !== null ? potBeforeCallBB : potBB + betBB;
+    const finalPotIfCall = potOnTable + betBB;
+    const rakeCall = calcMacauRake(finalPotIfCall, rakeEnabled);
+    const winNet = potOnTable - rakeCall;
     const loseNet = -betBB;
-    // p * winNet + (1 - p) * loseNet = 0 => p = betBB / (winNet + betBB)
-    const breakEvenPct = (betBB / (winNet + betBB)) * 100;
+    const breakEvenPct = (betBB / Math.max(1e-6, winNet + betBB)) * 100;
     const evAtLo = (lo / 100) * winNet + (1 - lo / 100) * loseNet;
     const evAtHi = (hi / 100) * winNet + (1 - hi / 100) * loseNet;
 
@@ -663,7 +723,7 @@ export function analyzeWhatIfBand({
     if (hi < breakEvenPct - 0.5) {
       zone = 'safe_fold';
       title = '🛡️ 铁血弃牌安全区（你的「万一上限」仍远不够买单）';
-      advice = `哪怕对手真的抽风上头到你担心的上限 ${hi}%，硬跟抓鸡每手依然亏损 ${evAtHi.toFixed(1)} BB（10万手亏 ${formatHKD(evAtHi * 100000 * HKD_PER_BB)}）。他必须疯狂到 ${breakEvenPct.toFixed(1)}% 以上你才刚保本，放心冷血弃牌！`;
+      advice = `哪怕对手真的抽风上头到你担心的上限 ${hi}%，硬跟抓鸡每手依然亏损 ${evAtHi.toFixed(1)} BB（10万手亏 ${formatHKD(Math.abs(evAtHi * 100000 * HKD_PER_BB)).replace(/^\+/, '')}）。他必须疯狂到 ${breakEvenPct.toFixed(1)}% 以上你才刚保本，放心冷血弃牌！`;
     } else if (lo > breakEvenPct + 0.5) {
       zone = 'safe_call';
       title = '💰 铁血抓鸡印钞区（全区间正 EV）';
@@ -675,7 +735,7 @@ export function analyzeWhatIfBand({
     } else {
       zone = 'sensitive';
       title = `⚠️ 临界敏感区（生死翻转点 ${breakEvenPct.toFixed(1)}% 就在你的区间内）`;
-      advice = `区间下限 ${lo}% 时硬跟亏 ${evAtLo.toFixed(1)} BB，上限 ${hi}% 时硬跟赚 +${evAtHi.toFixed(1)} BB。决定胜负的关键是数清对手河牌到底凑不凑得够 ${breakEvenPct.toFixed(1)}% 的空气组合，并优先看手里的阻断牌花色。`;
+      advice = `区间下限 ${lo}% 时硬跟亏 ${Math.abs(evAtLo).toFixed(1)} BB，上限 ${hi}% 时硬跟赚 +${evAtHi.toFixed(1)} BB。决定胜负的关键是数清对手河牌到底凑不凑得够 ${breakEvenPct.toFixed(1)}% 的空气组合，并优先看手里的阻断牌花色。`;
     }
 
     return {
@@ -692,25 +752,87 @@ export function analyzeWhatIfBand({
     };
   }
 
-  // Own Bet mode (Bluff or Thin Value): sweep Villain Fold % from lo..hi
+  if (mode === 'value_bet') {
+    // Thin value / overbet value: when Villain folds, Bet and Check both win pot - rakeCheck (same!).
+    // The marginal gain of betting vs checking comes purely from the portion where Villain CALLS (c):
+    //   EV(Bet | Called) - EV(Check | Called) = eqC * (betBB - marginalRake) - (1 - eqC) * betBB
+    //   => Break-even equity when called = betBB / (2 * betBB - marginalRake)
+    //   (50.0% if pot >= 100BB already capped; ~52.6% if uncapped and 5% marginal rake applies!)
+    const rakeCheck = calcMacauRake(potBB, rakeEnabled);
+    const rakeCall = calcMacauRake(potBB + betBB * 2, rakeEnabled);
+    const marginalRake = Math.max(0, rakeCall - rakeCheck);
+    const breakEvenPct = Math.min(99, (betBB / Math.max(1e-6, 2 * betBB - marginalRake)) * 100);
+    const callShare = Math.max(0.1, Math.min(1, villainCallSharePct / 100));
+
+    const evalMarginalEdge = (eqCalledPct) => {
+      const q = eqCalledPct / 100;
+      const edgeWhenCalled = q * (betBB - marginalRake) - (1 - q) * betBB;
+      return callShare * edgeWhenCalled;
+    };
+    const evAtLo = evalMarginalEdge(lo);
+    const evAtHi = evalMarginalEdge(hi);
+
+    let zone = 'sensitive';
+    let title = '';
+    let advice = '';
+    const rakeNote =
+      marginalRake > 0.01
+        ? `当前底池未满 100BB Cap，边池额外被抽 ${marginalRake.toFixed(2)}BB（5%），把薄价值保本线从 50.0% 抬高到了 ${breakEvenPct.toFixed(1)}%！`
+        : '当前底池已满 100BB 抽水封顶（或已关抽水），河牌边池 0% 抽水，被跟注胜率只要过 50.0% 就纯赚！';
+
+    if (lo > breakEvenPct + 0.5) {
+      zone = 'safe_call';
+      title = '💰 铁血薄价值印钞区（全区间优于过牌）';
+      advice = `${rakeNote} 即使按你最悲观的下限（被跟注胜率 ${lo}%），下注仍比过牌每手多赚 +${evAtLo.toFixed(1)} BB（10万手多赚 ${formatHKD(evAtLo * 100000 * HKD_PER_BB).replace(/^\+/, '')}）！`;
+    } else if (hi < breakEvenPct - 0.5) {
+      zone = 'safe_fold';
+      title = '🛡️ 止损过牌区（被跟注时大多撞更强牌）';
+      advice = `${rakeNote} 即便按最乐观上限 ${hi}% 算，下注依然比过牌每手少赚 ${Math.abs(evAtHi).toFixed(1)} BB。直接过牌摊牌保本！`;
+    } else {
+      zone = 'sensitive';
+      title = `⚠️ 薄价值临界线：${breakEvenPct.toFixed(1)}%（落在你的猜测区间内）`;
+      advice = `${rakeNote} 当对手跟注粘性高（被跟胜率超过 ${breakEvenPct.toFixed(1)}%）时果断下注收税；面对极紧大叔则过牌控池。`;
+    }
+
+    return {
+      mode,
+      breakEvenPct,
+      evAtLo,
+      evAtHi,
+      zone,
+      title,
+      advice,
+      marginalRake,
+      rakeCall,
+    };
+  }
+
+  // Own Bet mode (Bluff / Custom Bet vs Check): sweep Villain Fold % from lo..hi
+  // EXACT comparison: netEdge(f) = EV(Bet) - EV(Check)
   const rakeCheck = calcMacauRake(potBB, rakeEnabled);
   const rakeCall = calcMacauRake(potBB + betBB * 2, rakeEnabled);
   const eqC = eqWhenCalledPct / 100;
-  // EV(bet) - EV(check): here we compare Bet EV vs Check=0 baseline (for pure bluff) or showdown baseline
+  const eqCheck = checkShowdownEqPct / 100;
+  const evCheck = eqCheck * (potBB - rakeCheck);
   const evIfCalled = eqC * (potBB + betBB - rakeCall) - (1 - eqC) * betBB;
   const evIfFold = potBB - rakeCheck;
 
-  const evalBetEv = (foldPct) => {
+  const evalEdge = (foldPct) => {
     const f = foldPct / 100;
-    return f * evIfFold + (1 - f) * evIfCalled;
+    const evBet = f * evIfFold + (1 - f) * evIfCalled;
+    return evBet - evCheck;
   };
-  const evAtLo = evalBetEv(lo);
-  const evAtHi = evalBetEv(hi);
-  // Break-even fold% vs Check = 0 (pure bluff reference)
-  const breakEvenPct =
-    evIfCalled >= 0
-      ? 0
-      : Math.min(100, Math.max(0, (-evIfCalled / (evIfFold - evIfCalled)) * 100));
+  const evAtLo = evalEdge(lo);
+  const evAtHi = evalEdge(hi);
+
+  // Solve f * evIfFold + (1 - f) * evIfCalled = evCheck => f = (evCheck - evIfCalled) / (evIfFold - evIfCalled)
+  const denom = evIfFold - evIfCalled;
+  let breakEvenPct = 100;
+  if (denom > 1e-6) {
+    breakEvenPct = Math.min(100, Math.max(0, ((evCheck - evIfCalled) / denom) * 100));
+  } else if (evIfCalled >= evCheck) {
+    breakEvenPct = 0;
+  }
 
   let zone = 'sensitive';
   let title = '';
@@ -718,16 +840,16 @@ export function analyzeWhatIfBand({
 
   if (evAtLo > 0.5) {
     zone = 'safe_call';
-    title = '💰 铁血下注印钞区（哪怕对手最粘人仍稳赚）';
-    advice = `即便对手只弃牌 ${lo}%（最粘人下限），你这个 ${betBB}BB 下注仍净赚 +${evAtLo.toFixed(1)} BB/手（10万手赚 ${formatHKD(evAtLo * 100000 * HKD_PER_BB)}）。果断扣动扳机！`;
+    title = '💰 铁血下注印钞区（哪怕对手最粘人仍优于过牌）';
+    advice = `对比过牌摊牌（EV ${evCheck.toFixed(1)} BB），即便对手只弃牌 ${lo}%（高于保本线 ${breakEvenPct.toFixed(1)}%），你打 ${betBB}BB 仍比过牌每手多赚 +${evAtLo.toFixed(1)} BB（10万手多赚 ${formatHKD(evAtLo * 100000 * HKD_PER_BB).replace(/^\+/, '')}）！`;
   } else if (evAtHi < -0.5) {
     zone = 'safe_fold';
-    title = '🛡️ 止损过牌区（对手再爱弃也凑不够收益）';
-    advice = `即便对手弃牌率高达 ${hi}%，这一枪依然亏损 ${evAtHi.toFixed(1)} BB/手（需要至少 ${breakEvenPct.toFixed(1)}% 弃牌率才保本）。别强行偷鸡/送价值，老实过牌！`;
+    title = '🛡️ 止损过牌区（下注怎么都跑不赢过牌摊牌）';
+    advice = `对比过牌摊牌（EV ${evCheck.toFixed(1)} BB），即便对手弃牌率高达 ${hi}%，打 ${betBB}BB 仍比过牌每手少赚 ${Math.abs(evAtHi).toFixed(1)} BB（需至少 ${breakEvenPct.toFixed(1)}% 弃牌率才反超过牌）。老实过牌！`;
   } else {
     zone = 'sensitive';
-    title = `⚠️ 弃牌率生死线：${breakEvenPct.toFixed(1)}%（落在你的猜测区间内）`;
-    advice = `对手弃牌率每高过 ${breakEvenPct.toFixed(1)}% 一点，你的下注立刻翻正；低于它则烧钱。重点看对手前两街有没有封顶（是否留了一堆抓鸡弱对）。`;
+    title = `⚠️ 下注反超过牌的弃牌生死线：${breakEvenPct.toFixed(1)}%`;
+    advice = `下限 ${lo}% 时比过牌少赚 ${Math.abs(evAtLo).toFixed(1)} BB，上限 ${hi}% 时比过牌多赚 +${evAtHi.toFixed(1)} BB。重点看你手里有没有阻断对手坚果、以及对手愿不愿意弃掉单对！`;
   }
 
   return {
@@ -738,6 +860,7 @@ export function analyzeWhatIfBand({
     zone,
     title,
     advice,
+    evCheck,
     evIfCalled,
     evIfFold,
     rakeCall,
@@ -861,6 +984,7 @@ export function runCustomRiverCalc({
     minPct: whatIfLo,
     maxPct: whatIfHi,
     eqWhenCalledPct,
+    checkShowdownEqPct,
     rakeEnabled,
   });
 

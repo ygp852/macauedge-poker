@@ -438,7 +438,7 @@ export const BB_POSTFLOP_BOARDS_13_24 = [
     bbStatusKind: 'disadv',
     coreLogic: [
       'A-K-9 彩虹面是全扑克界「加注方范围优势最极端、大盲最被动封顶」的牌面！对手独享 AA/KK/AK/AQ/AJ/KQ 绝对顶层，而大盲翻前已经把 AA/KK/AK/AQs 全部 3-Bet 走了！',
-      '大盲生存铁律只有一个字：**「弃！」** 面对前位 33% 小注都必须冷血超额弃牌 48%–52%，几乎 0% Check-Raise（连你偶尔中了 99/A9/K9 也要小心对面 AA/KK/AK）！',
+      '大盲生存铁律只有一个字：「弃！」面对前位 33% 小注都必须冷血超额弃牌 48%–52%，几乎 0% Check-Raise（连你偶尔中了 99/A9/K9 也要小心对面 AA/KK/AK）！',
       '反过来，一旦大盲翻前挤压 18BB 进入 A-K-9r 3-Bet 池，立刻变成你的超级提款机——满频 25% 小注直接把对手的 QQ/JJ/TT/88 压到绝望！',
     ],
     contexts: {
