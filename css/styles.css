@@ -2365,6 +2365,107 @@ button {
   font-weight: 700;
 }
 
+/* ==================== HAND THRESHOLDS & EV REDLINES ==================== */
+.hand-guide-section {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+}
+.hg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.hg-head-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #fde68a;
+}
+.hg-head-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fcd34d;
+}
+.hg-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.hg-panel {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.hg-panel.hg-ip { border-top: 3px solid var(--gold); }
+.hg-panel.hg-oop { border-top: 3px solid var(--sky); }
+.hg-panel-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+.hg-cut {
+  font-size: 12.6px;
+  line-height: 1.5;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: #f1f5f9;
+}
+.hg-cut-ip {
+  background: rgba(245, 158, 11, 0.11);
+  border: 1px solid rgba(245, 158, 11, 0.34);
+}
+.hg-cut-oop {
+  background: rgba(56, 189, 248, 0.11);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+}
+.hg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hg-item {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.hg-item p {
+  margin: 4px 0 0;
+  font-size: 12.6px;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+.hg-item-red {
+  background: rgba(244, 63, 94, 0.08);
+  border-color: rgba(244, 63, 94, 0.32);
+}
+.hg-chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 6px;
+}
+.hg-chip-fire { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+.hg-chip-bolt { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+.hg-chip-check { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+.hg-chip-xr { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+.hg-chip-call { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+.hg-chip-red { background: rgba(244, 63, 94, 0.22); color: #fb7185; }
+
 /* ==================== RESPONSIVE MOBILE & FOLDABLE ==================== */
 @media (max-width: 1080px) {
   .brand p { display: none; }
@@ -2375,7 +2476,7 @@ button {
   .felt-board-col { text-align: left; }
   .dual-strat-grid, .compare-two, .sliders-grid, .villain-shift-strip,
   .matrices-wrap.view-both, .mastery-top-grid, .ce-ranges,
-  .dna-points, .line-flow-grid, .rv-felt-grid, .rv-funnel-list, .rv-whatif-sliders, .bb-matrix-layout {
+  .dna-points, .line-flow-grid, .rv-felt-grid, .rv-funnel-list, .rv-whatif-sliders, .bb-matrix-layout, .hg-dual-grid {
     grid-template-columns: 1fr !important;
   }
   .turn-compass-grid { grid-template-columns: 1fr 1fr; }

@@ -4,6 +4,7 @@
 import { analyzeBoardTexture, analyzeMultiwaySpot } from '../engine/rangeAnalyzer.js';
 import { BOARD_MASTERCLASSES } from '../data/boardMasterclasses.js';
 import { BOARD_DRAWERS } from '../data/boardTaxonomy.js';
+import { getContextHandGuide } from '../data/handThresholds.js';
 import { escapeHtml, formatBoardPretty, renderCards, renderRangeBreakdownBars, renderRichText } from './components.js';
 
 const STORAGE_BOARD_PROGRESS = 'macauedge_board_progress_v1';
@@ -157,6 +158,7 @@ export function createBoardStudyController() {
   function renderStageContexts(mc) {
     const ctx = mc.contexts[state.contextIdx] || mc.contexts[0];
     const analysis = getContextAnalysis(mc, ctx);
+    const guide = getContextHandGuide(mc, ctx);
     const spr = ctx.potBB > 0 ? ctx.effStackBB / ctx.potBB : 0;
 
     return `
@@ -253,6 +255,70 @@ export function createBoardStudyController() {
               <p>${renderRichText(ctx.macauExploit)}</p>
             </div>
           </div>
+
+          ${
+            guide
+              ? `
+            <div class="hand-guide-section">
+              <div class="hg-head">
+                <div class="hg-head-title">🃏 具体手牌分工、动作临界点与高 EV 损红线</div>
+                <span class="hg-head-pill">不背 169 格 · 盯死纯策略临界线与大亏禁区</span>
+              </div>
+              <div class="hg-dual-grid">
+                <div class="hg-panel hg-ip">
+                  <div class="hg-panel-title">${escapeHtml(guide.ipTitle)}</div>
+                  <div class="hg-cut hg-cut-ip">
+                    <b>✂️ 进攻临界线：</b>${renderRichText(guide.ipThreshold)}
+                  </div>
+                  <div class="hg-list">
+                    <div class="hg-item">
+                      <span class="hg-chip hg-chip-fire">🔥 高 EV 核心下注</span>
+                      <p>${renderRichText(guide.ipCore)}</p>
+                    </div>
+                    <div class="hg-item">
+                      <span class="hg-chip hg-chip-bolt">⚡ 优先半诈唬搭档</span>
+                      <p>${renderRichText(guide.ipBluff)}</p>
+                    </div>
+                    <div class="hg-item">
+                      <span class="hg-chip hg-chip-check">✋ 最优先过牌池</span>
+                      <p>${renderRichText(guide.ipCheck)}</p>
+                    </div>
+                    <div class="hg-item hg-item-red">
+                      <span class="hg-chip hg-chip-red">🚨 高 EV 损红线</span>
+                      <p>${renderRichText(guide.ipRedline)}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hg-panel hg-oop">
+                  <div class="hg-panel-title">${escapeHtml(guide.oopTitle)}</div>
+                  <div class="hg-cut hg-cut-oop">
+                    <b>✂️ 防守切割线：</b>${renderRichText(guide.oopCutLine)}
+                  </div>
+                  <div class="hg-list">
+                    <div class="hg-item">
+                      <span class="hg-chip hg-chip-xr">⚔️ 价值反击 (X/R)</span>
+                      <p>${renderRichText(guide.oopRaiseVal)}</p>
+                    </div>
+                    <div class="hg-item">
+                      <span class="hg-chip hg-chip-bolt">⚡ 阻断半诈唬 (X/R)</span>
+                      <p>${renderRichText(guide.oopRaiseBlf)}</p>
+                    </div>
+                    <div class="hg-item">
+                      <span class="hg-chip hg-chip-call">✅ 稳健跟注抓鸡区</span>
+                      <p>${renderRichText(guide.oopCall)}</p>
+                    </div>
+                    <div class="hg-item hg-item-red">
+                      <span class="hg-chip hg-chip-red">🚨 弃牌临界 & 漏水红线</span>
+                      <p>${renderRichText(guide.oopFoldRedline)}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `
+              : ''
+          }
         </div>
 
         <div class="stage-footer between">
