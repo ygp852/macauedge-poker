@@ -365,82 +365,68 @@ export function classifyFlopTo24(flopInput) {
       steps.push(`② 连接度判定：最高牌 ${rankNames[0]} ≤ J 且离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
     }
   } else if (suitTexture === 'rainbow') {
+    steps.push(`① 进抽屉 3（非公对·彩虹面）：点数 ${rankNames.join('-')}（极差跨度 = ${span}）`);
     if (rHi === 12 && rMid >= 10) {
       id = 'flop_ak9r';
-      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「彩虹」`);
-      steps.push(`② 数字结构：含 ${rankNames[0]}${rankNames[1]} 双顶大牌 → 归入 ${archLabel(id)}`);
+      steps.push(`② 第一层(A/双顶高)：含 ${rankNames[0]}${rankNames[1]} 双顶大牌 → 归入 ${archLabel(id)}`);
     } else if (rHi === 11 && rMid === 10) {
       id = 'flop_ak9r';
-      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「彩虹」`);
-      steps.push(`② 数字结构：含 KQ 双顶大牌 → 归入 ${archLabel(id)}`);
+      steps.push(`② 第一层(A/双顶高)：含 KQ 双顶大牌 → 归入 ${archLabel(id)}`);
     } else if (rHi === 12) {
       id = 'flop_aj6r';
-      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「彩虹」`);
-      steps.push(`② 数字结构：A 高单高牌（次高 ${rankNames[1]} ≤ J）→ 归入 ${archLabel(id)}`);
+      steps.push(`② 第一层(A/双顶高)：其余 A 高（次高 ${rankNames[1]} ≤ J）→ 归入 ${archLabel(id)}`);
     } else if (rHi >= 8) {
       if (span <= 4) {
         id = 'flop_qt8r';
-        steps.push(`① 进抽屉 4（非公对·连接/低牌区）：点数 ${rankNames.join('-')}，花色「彩虹」（极差 ${span}）`);
-        steps.push(`② 数字结构：最高牌 ${rankNames[0]} (K–T) 且紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
+        steps.push(`② 第二层(K~T中高)：紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
       } else {
         id = 'flop_k94r';
-        steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「彩虹」（极差 ${span}）`);
-        steps.push(`② 数字结构：最高牌 ${rankNames[0]} (K–T) 且离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
+        steps.push(`② 第二层(K~T中高)：离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
       }
     } else if (span <= 4) {
       id = 'flop_765r';
-      steps.push(`① 进抽屉 4（非公对·连接/低牌区）：点数 ${rankNames.join('-')}，花色「彩虹」（极差 ${span}）`);
-      steps.push(`② 数字结构：纯低牌（≤9）且紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
+      steps.push(`② 第三层(≤9纯低)：紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
     } else {
       id = 'flop_952r';
-      steps.push(`① 进抽屉 4（非公对·连接/低牌区）：点数 ${rankNames.join('-')}，花色「彩虹」（极差 ${span}）`);
-      steps.push(`② 数字结构：纯低牌（≤9）且离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
+      steps.push(`② 第三层(≤9纯低)：离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
     }
   } else {
     // Unpaired Two-Tone
+    steps.push(`① 进抽屉 4（非公对·双色听花面）：点数 ${rankNames.join('-')}（高牌 T+ 数量 = ${broadwayCount}，极差 = ${span}）`);
     if (broadwayCount === 3) {
       id = 'flop_kqjtt';
-      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「双色听花」`);
-      steps.push(`② 数字结构：三张全部 ≥ T（全百老汇双色）→ 归入 ${archLabel(id)}`);
+      steps.push(`② 多高大牌：三张全部 ≥ T → 归入 ${archLabel(id)}`);
     } else if (rHi === 11) {
       id = 'flop_kt6tt';
-      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「双色听花」`);
-      steps.push(`② 数字结构：K 高非三高牌双色 → 归入 ${archLabel(id)}`);
+      steps.push(`② K 高单列：最高牌为 K 且非三高牌 → 归入 ${archLabel(id)}`);
     } else if (broadwayCount === 2) {
       id = 'flop_qj4tt';
-      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「双色听花」`);
-      steps.push(`② 数字结构：两高牌(${rankNames[0]}${rankNames[1]})配一低牌(${rankNames[2]})双色 → 归入 ${archLabel(id)}`);
+      steps.push(`② 多高大牌：两高牌(${rankNames[0]}${rankNames[1]})配一低牌(${rankNames[2]}) → 归入 ${archLabel(id)}`);
     } else if (rHi === 12) {
-      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「双色听花」`);
       if (rMid <= 4 || rMid - rLo <= 2) {
         id = 'flop_a54tt';
-        steps.push(`② 数字结构：A 高配轮子(≤6)或紧连两低牌(${rankNames[1]}${rankNames[2]}) → 归入 ${archLabel(id)}`);
+        steps.push(`② A 高两低：低牌(${rankNames[1]}${rankNames[2]})落轮子区(≤6)或紧连(差≤2) → 归入 ${archLabel(id)}`);
       } else {
         id = 'flop_a73tt';
-        steps.push(`② 数字结构：A 高配离散两低牌(${rankNames[1]}-${rankNames[2]} 差=${rMid - rLo}≥3) → 归入 ${archLabel(id)}`);
+        steps.push(`② A 高两低：两低牌离散(${rankNames[1]}-${rankNames[2]} 差=${rMid - rLo}≥3) → 归入 ${archLabel(id)}`);
       }
     } else if (rHi >= 8) {
       if (span <= 4) {
         id = 'flop_j97tt';
-        steps.push(`① 进抽屉 4（非公对·连接/低牌区）：点数 ${rankNames.join('-')}，花色「双色听花」（极差 ${span}）`);
-        steps.push(`② 数字结构：单高牌 ${rankNames[0]} (Q–T) 且紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
+        steps.push(`② Q~T 单高：紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
       } else {
         id = 'flop_t62tt';
-        steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「双色听花」（极差 ${span}）`);
-        steps.push(`② 数字结构：单高牌 ${rankNames[0]} (Q–T) 且离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
+        steps.push(`② Q~7 离散：离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
       }
     } else if (rHi <= 4) {
       id = 'flop_542tt';
-      steps.push(`① 进抽屉 4（非公对·连接/低牌区）：点数 ${rankNames.join('-')}，花色「双色听花」`);
-      steps.push(`② 数字结构：超低轮子区（最高牌 ${rankNames[0]} ≤ 6）→ 归入 ${archLabel(id)}`);
+      steps.push(`② ≤9 纯低连接：超低轮子区（最高牌 ${rankNames[0]} ≤ 6）→ 归入 ${archLabel(id)}`);
     } else if (span <= 4) {
       id = 'flop_876tt';
-      steps.push(`① 进抽屉 4（非公对·连接/低牌区）：点数 ${rankNames.join('-')}，花色「双色听花」（极差 ${span}）`);
-      steps.push(`② 数字结构：纯低牌 ${rankNames[0]} (9–7) 且紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
+      steps.push(`② ≤9 纯低连接：9~7 高且紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
     } else {
       id = 'flop_t62tt';
-      steps.push(`① 进抽屉 3（非公对·高牌区）：点数 ${rankNames.join('-')}，花色「双色听花」（极差 ${span}）`);
-      steps.push(`② 数字结构：9–7 高且离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
+      steps.push(`② Q~7 离散：9~7 高且离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
     }
   }
 

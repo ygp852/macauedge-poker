@@ -217,19 +217,23 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
       ${renderHero()}
 
       <section class="bb-card">
-        <div class="bb-pr-title">🧭 4 大记忆抽屉（上桌 2 秒把任意 1,755 种翻牌放进脑子里的抽屉！）</div>
-        <div class="dna-points" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px">
+        <div class="bb-pr-title">🧭 4 大物理抽屉（0.5 秒靠花色/对子零交叉分流，彻底不串台！）</div>
+        <div class="dna-points" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px">
           <div class="dna-point">
             <span class="dp-num">抽屉1</span>
-            <p><b>先挑特殊规则面（5.4%）</b>：公三条(1-1) 或 三张同色单色面(1-2～1-4) —— 换了游戏规则，最先单独拎出来！</p>
+            <p><b>特殊规则面（4类 · 5.4%）</b>：公三条(1-1) + 单色同花(1-2～1-4) —— 换了游戏规则，最先单独拎出！</p>
           </div>
           <div class="dna-point">
             <span class="dp-num">抽屉2</span>
-            <p><b>再看有没有公对（17.0%）</b>：公对子主轴是数字高度（高对 / 中低对 / A·K压低对），听花只是小滤镜，虹/双紧挨对照。</p>
+            <p><b>公对子面（5类 · 17.0%）</b>：高公对(2-1/2-2) / 中低公对(2-3/2-4) / A·K压低对(2-5)，按高度记。</p>
           </div>
           <div class="dna-point">
-            <span class="dp-num">抽屉3&4</span>
-            <p><b>剩下 77.7% 全是非公对常规面</b>：先看纯数字结构（高牌区 3-1～3-9 / 连接低牌区 4-1～4-6），再按「彩虹 ↔ 双色」成对记！</p>
+            <span class="dp-num">抽屉3</span>
+            <p><b>非公对·彩虹面（6类 · 31.1%）</b>：超整齐 <b>3 层 × 2</b>（A/双顶高 → K~T 干/连 → ≤9 干/连），30 秒背死！</p>
+          </div>
+          <div class="dna-point">
+            <span class="dp-num">抽屉4</span>
+            <p><b>非公对·双色听花（9类 · 46.6%）</b>：多高/K高(4-1～4-3) → A高两低(4-4/4-5) → Q~7(4-6/4-7) → ≤9低连(4-8/4-9)。</p>
           </div>
         </div>
 
@@ -360,7 +364,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
           </div>
           <div class="fc-ds-cards">${renderCards(deal.cards, 'lg')}</div>
           <div class="fc-ds-hint">
-            思路：抽屉1 特殊面（三条/单色）→ 抽屉2 公对子 → 抽屉3/4 非公对（先看数字结构，再看彩虹/双色）${answered ? ` · 本手花色：${escapeHtml(deal.features.suitLabel)}` : ''}
+            0.5 秒进抽屉：抽屉1 特殊面（三条/单色）→ 抽屉2 公对子 → 抽屉3 彩虹 3×2（6类）→ 抽屉4 双色听花（9类）${answered ? ` · 本手花色：${escapeHtml(deal.features.suitLabel)}` : ''}
           </div>
         </div>
 
