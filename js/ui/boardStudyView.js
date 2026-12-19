@@ -126,6 +126,7 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
               <div class="wetness-fill" style="width:${tex.wetness}%;background:${tex.wetness >= 65 ? '#f43f5e' : tex.wetness <= 32 ? '#10b981' : '#f59e0b'}"></div>
             </div>
             <div class="texture-tags" style="margin:8px 0 0">
+              <span class="tag-pill tag-freq">📊 实战频率：${escapeHtml(mc.freqText)}</span>
               ${tex.tags.map((t) => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('')}
               <span class="tag-pill">家族：${escapeHtml(mc.familyName)}</span>
             </div>
@@ -538,7 +539,10 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
                     <span class="dc-day">${escapeHtml(b.dayLabel)}</span>
                     ${rec?.mastered ? '<span class="dc-done">🏆 已吃透</span>' : `<span class="dc-diff">${escapeHtml(b.difficulty)}</span>`}
                   </div>
-                  <div class="dc-cards">${renderCards(b.flop, 'xs')}</div>
+                  <div class="dc-cards-row">
+                    <div class="dc-cards">${renderCards(b.flop, 'xs')}</div>
+                    <span class="dc-freq">占 ${escapeHtml(b.freqText)}</span>
+                  </div>
                   <div class="dc-title">${escapeHtml(b.title)}</div>
                 </button>
               `;

@@ -47,6 +47,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '1-1',
     title: '公三条（AAA~222）',
     subGroup: '① 公三条（0.2% · 全部 13 种同点）',
+    freqPct: 0.24,
     isBigBucket: false,
   },
   {
@@ -56,6 +57,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '1-2',
     title: '单色·A/K/Q高（≥Q）',
     subGroup: '② 单色同花（5.2% · 最高牌 ≥Q vs ≤J）',
+    freqPct: 3.00,
     isBigBucket: false,
   },
   {
@@ -65,6 +67,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '1-3',
     title: '单色·≤J离散（跨≥5）',
     subGroup: '② 单色同花（5.2% · 最高牌 ≥Q vs ≤J）',
+    freqPct: 1.45,
     isBigBucket: false,
   },
   {
@@ -74,6 +77,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '1-4',
     title: '单色·≤J紧连（跨≤4）',
     subGroup: '② 单色同花（5.2% · 最高牌 ≥Q vs ≤J）',
+    freqPct: 0.72,
     isBigBucket: false,
   },
 
@@ -85,6 +89,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '2-1',
     title: '高公对≥J·彩虹',
     subGroup: '① 高公对（彩虹≥J ↔ 双色≥9）',
+    freqPct: 2.61,
     isBigBucket: false,
   },
   {
@@ -94,6 +99,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '2-2',
     title: '中高公对≥9·双色',
     subGroup: '① 高公对（彩虹≥J ↔ 双色≥9）',
+    freqPct: 3.91,
     isBigBucket: true,
   },
   {
@@ -103,6 +109,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '2-3',
     title: '中低公对≤T·彩虹',
     subGroup: '② 中低公对（彩虹≤T ↔ 双色≤8）',
+    freqPct: 5.00,
     isBigBucket: true,
   },
   {
@@ -112,6 +119,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '2-4',
     title: '低公对≤8·双色',
     subGroup: '② 中低公对（彩虹≤T ↔ 双色≤8）',
+    freqPct: 4.56,
     isBigBucket: true,
   },
   {
@@ -121,6 +129,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '2-5',
     title: 'A/K压低对≤9·彩虹',
     subGroup: '③ 高牌压低公对（单牌 A/K + 对子 ≤9）',
+    freqPct: 0.87,
     isBigBucket: false,
   },
 
@@ -132,6 +141,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '3-1',
     title: '彩虹·AK/AQ/KQ双顶高',
     subGroup: '第一层 · A / 双顶高（含 AK/AQ/KQ vs 其余 A 高）',
+    freqPct: 3.37,
     isBigBucket: false,
   },
   {
@@ -141,6 +151,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '3-2',
     title: '彩虹·其余A高（非AK/AQ）',
     subGroup: '第一层 · A / 双顶高（含 AK/AQ/KQ vs 其余 A 高）',
+    freqPct: 4.89,
     isBigBucket: false,
   },
   {
@@ -150,6 +161,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '3-3',
     title: '彩虹·K~T离散（跨≥5）',
     subGroup: '第二层 · K~T 中高（离散 ≥5 vs 紧连 ≤4）',
+    freqPct: 14.44,
     isBigBucket: true,
   },
   {
@@ -159,6 +171,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '3-4',
     title: '彩虹·K~T紧连（跨≤4）',
     subGroup: '第二层 · K~T 中高（离散 ≥5 vs 紧连 ≤4）',
+    freqPct: 2.28,
     isBigBucket: false,
   },
   {
@@ -168,6 +181,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '3-5',
     title: '彩虹·≤9纯低离散（跨≥5）',
     subGroup: '第三层 · ≤9 纯低（离散 ≥5 vs 紧连 ≤4）',
+    freqPct: 3.04,
     isBigBucket: false,
   },
   {
@@ -177,6 +191,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '3-6',
     title: '彩虹·≤9纯低紧连（跨≤4）',
     subGroup: '第三层 · ≤9 纯低（离散 ≥5 vs 紧连 ≤4）',
+    freqPct: 3.04,
     isBigBucket: false,
   },
 
@@ -188,6 +203,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '4-1',
     title: '双色·三高全大（3张≥T）',
     subGroup: '① 多高大牌 & K 高区（3张≥T / A·Q·J两高一低 / 其余K高）',
+    freqPct: 1.63,
     isBigBucket: false,
   },
   {
@@ -197,6 +213,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '4-2',
     title: '双色·两高一低（A/Q/J高）',
     subGroup: '① 多高大牌 & K 高区（3张≥T / A·Q·J两高一低 / 其余K高）',
+    freqPct: 9.12,
     isBigBucket: true,
   },
   {
@@ -206,6 +223,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '4-3',
     title: '双色·K高全部（非三高）',
     subGroup: '① 多高大牌 & K 高区（3张≥T / A·Q·J两高一低 / 其余K高）',
+    freqPct: 8.47,
     isBigBucket: true,
   },
   {
@@ -215,6 +233,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '4-4',
     title: '双色·A高两低离散',
     subGroup: '② A 高两低区（两低牌离散 vs 轮子/紧连）',
+    freqPct: 1.95,
     isBigBucket: false,
   },
   {
@@ -224,6 +243,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '4-5',
     title: '双色·A高两低轮子/紧连',
     subGroup: '② A 高两低区（两低牌离散 vs 轮子/紧连）',
+    freqPct: 2.61,
     isBigBucket: false,
   },
   {
@@ -233,6 +253,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '4-6',
     title: '双色·Q~T单高紧连（跨≤4）',
     subGroup: '③ Q~7 常规区（Q~T单高紧连 vs Q~7离散）',
+    freqPct: 1.63,
     isBigBucket: false,
   },
   {
@@ -242,6 +263,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '4-7',
     title: '双色·Q~7离散（跨≥5）',
     subGroup: '③ Q~7 常规区（Q~T单高紧连 vs Q~7离散）',
+    freqPct: 16.62,
     isBigBucket: true,
   },
   {
@@ -251,6 +273,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '4-8',
     title: '双色·9~7纯低紧连（跨≤4）',
     subGroup: '④ ≤9 纯低连接区（9~7紧连 vs ≤6超低轮子）',
+    freqPct: 2.93,
     isBigBucket: false,
   },
   {
@@ -260,6 +283,7 @@ export const BOARD_TAXONOMY_24 = [
     code: '4-9',
     title: '双色·≤6超低轮子',
     subGroup: '④ ≤9 纯低连接区（9~7紧连 vs ≤6超低轮子）',
+    freqPct: 1.63,
     isBigBucket: false,
   },
 ];
@@ -267,7 +291,11 @@ export const BOARD_TAXONOMY_24 = [
 export const TAXONOMY_MAP = Object.fromEntries(BOARD_TAXONOMY_24.map((t, idx) => [t.id, { ...t, order: idx }]));
 export const DRAWER_MAP = Object.fromEntries(BOARD_DRAWERS.map((d) => [d.num, d]));
 
-// Apply canonical order, drawer, code (1-1..4-9), and unified title to any 24-board array
+export function formatFreqPct(pct) {
+  return pct < 1 ? `${pct.toFixed(2)}%` : `${pct.toFixed(1)}%`;
+}
+
+// Apply canonical order, drawer, code (1-1..4-9), freq, and unified title to any 24-board array
 export function sortAndLabelBoards(items, idKey = 'id') {
   const byId = new Map(items.map((it) => [it[idKey], it]));
   return BOARD_TAXONOMY_24.map((tax) => {
@@ -281,6 +309,8 @@ export function sortAndLabelBoards(items, idKey = 'id') {
       dayLabel: tax.code,
       title: tax.title,
       subGroup: tax.subGroup,
+      freqPct: tax.freqPct,
+      freqText: formatFreqPct(tax.freqPct),
       isBigBucket: tax.isBigBucket,
     };
   }).filter(Boolean);

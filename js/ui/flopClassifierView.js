@@ -142,7 +142,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
               ${arch.bucketNotes ? '<span class="fc-big-badge">大桶·含微调</span>' : ''}
             </div>
             <span class="fc-ac-stat">
-              <b>${b.strategicCount}</b> 种 · <b>${b.pctOfAllFlops.toFixed(1)}%</b>
+              <b>${b.strategicCount}</b> 种 · <span class="dc-freq">占 ${escapeHtml(arch.freqText)}</span>
             </span>
           </div>
           <div class="fc-ac-rep">
@@ -260,7 +260,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                       <div class="fc-lkr-cards">
                         ${renderCards(state.lookupResult.cards, 'md')}
                         <span class="fc-arrow">→</span>
-                        <span class="pill pill-gold">${escapeHtml(state.lookupResult.archetype.dayLabel)}</span>
+                        <span class="pill pill-gold">${escapeHtml(state.lookupResult.archetype.dayLabel)} · 占 ${escapeHtml(state.lookupResult.archetype.freqText)}</span>
                         <b>${escapeHtml(state.lookupResult.archetype.title)}</b>
                         <span class="muted">（母版 ${renderCards(state.lookupResult.archetype.repFlop, 'xs')}）</span>
                       </div>
@@ -389,8 +389,9 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                           <span class="fc-c4-title">${escapeHtml(arch.title)}</span>
                         </div>
                         <div class="fc-c4-sub">
-                          <span class="muted">母版代表：</span>
+                          <span class="muted">母版：</span>
                           ${renderCards(arch.repFlop, 'xs')}
+                          <span class="dc-freq">占 ${escapeHtml(arch.freqText)}</span>
                         </div>
                       </button>
                     `;
@@ -418,7 +419,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                               <button class="${cls}" data-answer="${arch.id}" ${answered ? 'disabled' : ''}>
                                 <span class="dc-day">${escapeHtml(arch.dayLabel)}</span>
                                 <span>${escapeHtml(arch.title)}</span>
-                                <small class="muted">${escapeHtml(arch.repFlop)}</small>
+                                <small class="muted">${escapeHtml(arch.repFlop)} · 占 ${escapeHtml(arch.freqText)}</small>
                               </button>
                             `;
                           })

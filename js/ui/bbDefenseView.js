@@ -392,7 +392,10 @@ export function createBbDefenseController() {
                     <span class="dc-day">${escapeHtml(b.dayLabel)}</span>
                     <span class="bb-status-dot kind-${b.bbStatusKind}">${escapeHtml(b.bbStatus)}</span>
                   </div>
-                  <div>${renderCards(b.flop, 'xs')}</div>
+                  <div class="dc-cards-row">
+                    <div>${renderCards(b.flop, 'xs')}</div>
+                    <span class="dc-freq">占 ${escapeHtml(b.freqText)}</span>
+                  </div>
                   <div class="dc-title">${mastered ? '✅ ' : ''}${escapeHtml(b.title)}</div>
                 </button>
               `;
@@ -407,7 +410,7 @@ export function createBbDefenseController() {
             ${renderCards(board.flop, 'lg')}
             <div>
               <div class="bb-bh-tags">
-                <span class="pill pill-gold">${escapeHtml(board.dayLabel)} · 大盲防守视角</span>
+                <span class="pill pill-gold">${escapeHtml(board.dayLabel)} · 占 ${escapeHtml(board.freqText)} · 大盲防守</span>
                 <span class="bb-status-pill kind-${board.bbStatusKind}">${escapeHtml(board.bbStatus)}</span>
               </div>
               <h3 class="bb-bh-title">${escapeHtml(board.title)}</h3>
