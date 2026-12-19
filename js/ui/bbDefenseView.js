@@ -687,5 +687,13 @@ export function createBbDefenseController() {
     }
   }
 
-  return { render };
+  function jumpToBoard(boardId) {
+    const idx = BB_POSTFLOP_BOARDS.findIndex((b) => b.boardId === boardId);
+    if (idx < 0) return;
+    state.mode = 'postflop';
+    state.boardId = boardId;
+    state.batch = idx < 6 ? 'b1' : idx < 12 ? 'b2' : idx < 18 ? 'b3' : 'b4';
+  }
+
+  return { render, jumpToBoard };
 }

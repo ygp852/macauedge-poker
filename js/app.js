@@ -2,6 +2,7 @@
 
 import { createBbDefenseController } from './ui/bbDefenseView.js';
 import { createBoardStudyController } from './ui/boardStudyView.js';
+import { createFlopClassifierController } from './ui/flopClassifierView.js';
 import { createRiverLabController } from './ui/riverLabView.js';
 
 const mainEl = document.getElementById('appMain');
@@ -15,6 +16,16 @@ let activeTab = 'board'; // Default home: "One Flop A Day" 24-Board Masterclass
 const boardCtrl = createBoardStudyController();
 const bbCtrl = createBbDefenseController();
 const riverCtrl = createRiverLabController();
+const classifyCtrl = createFlopClassifierController({
+  onJumpBoard: (boardId) => {
+    boardCtrl.jumpToBoard(boardId);
+    switchTab('board');
+  },
+  onJumpBbBoard: (boardId) => {
+    bbCtrl.jumpToBoard(boardId);
+    switchTab('bb');
+  },
+});
 
 function switchTab(tab) {
   activeTab = tab;
@@ -27,7 +38,9 @@ function switchTab(tab) {
 
 function renderActive() {
   if (!mainEl) return;
-  if (activeTab === 'bb') {
+  if (activeTab === 'classify') {
+    classifyCtrl.render(mainEl);
+  } else if (activeTab === 'bb') {
     bbCtrl.render(mainEl);
   } else if (activeTab === 'river') {
     riverCtrl.render(mainEl);

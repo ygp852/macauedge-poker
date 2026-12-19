@@ -689,5 +689,13 @@ export function createBoardStudyController({ onOpenCustomSandbox } = {}) {
     }
   }
 
-  return { render };
+  function jumpToBoard(boardId) {
+    const idx = BOARD_MASTERCLASSES.findIndex((b) => b.id === boardId);
+    if (idx < 0) return;
+    const target = BOARD_MASTERCLASSES[idx];
+    if (target && state.batchFilter !== 'all') state.batchFilter = target.batch;
+    selectBoard(idx);
+  }
+
+  return { render, jumpToBoard };
 }
