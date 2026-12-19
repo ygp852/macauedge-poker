@@ -26,6 +26,10 @@ export const FLOP_ARCHETYPES_24 = [
     groupLabel: '公对子（5类）',
     rule: '双色听花公对，且公对点数 ≥ 9（99x ～ AAx 双色）',
     quickCue: '公对 + 双色听花 + 对子≥9',
+    bucketNotes: [
+      { tag: '离散高对（如 KK2/AA4 双色）', tip: '几乎无顺听牌，比母版干燥得多 → C-bet 频率可明显提高，主打 25%–33% 小注压制。' },
+      { tag: 'A/K 压顶（如 A99/ATT 双色）', tip: '顶张高牌增强加注方范围优势，但大盲中对三条与听花仍在 → 小中注起步，遇 XR 别拿弱顶对硬刚。' },
+    ],
   },
   {
     id: 'flop_774tt',
@@ -36,6 +40,10 @@ export const FLOP_ARCHETYPES_24 = [
     groupLabel: '公对子（5类）',
     rule: '双色听花公对，且公对点数 ≤ 8（22x ～ 88x 双色）',
     quickCue: '公对 + 双色听花 + 对子≤8',
+    bucketNotes: [
+      { tag: 'A/K 压顶（如 A77/K66 双色）', tip: '顶张 A/K 让加注方从劣势翻为占优 → 借用 DAY 15 思路积极小注压制，仅转牌出花或遇 XR 时收紧。' },
+      { tag: '紧连/中高压顶（如 887/Q77 双色）', tip: '多了顺听或高张碰撞 → 动作更偏两极化，注意保护中等超对并防大盲借听牌反击。' },
+    ],
   },
   {
     id: 'flop_a88r',
@@ -66,6 +74,10 @@ export const FLOP_ARCHETYPES_24 = [
     groupLabel: '公对子（5类）',
     rule: '其余彩虹公对（对子 ≤ T 且不被 A/K 压低对，如 TT4r / 993r / Q77r）',
     quickCue: '公对 + 彩虹 + 中低对子(非A/K压低对)',
+    bucketNotes: [
+      { tag: '紧连公对（如 TT9/998/887 虹）', tip: '单牌紧挨公对，顺听牌与强二对激增 → 加注方 C-bet 略收紧 ~12%（少打纯空气），大盲可借顺听提高 XR 频率。' },
+      { tag: '高牌压顶（如 Q77/J66/ATT 虹）', tip: '单张高牌压在公对头上 → 思路向 DAY 15 靠拢，加注方高张与超对优势增强，可更积极小注压制。' },
+    ],
   },
   // Group: Monotone (3)
   {
@@ -138,6 +150,10 @@ export const FLOP_ARCHETYPES_24 = [
     groupLabel: '非公对彩虹（6类）',
     rule: '其余 K / Q / J / T 高离散彩虹面（极差 ≥ 5，如 K94r / Q72r / J63r / T52r）',
     quickCue: '彩虹 + K~T高 + 离散(跨度≥5)',
+    bucketNotes: [
+      { tag: '双高彩虹（如 KJ5/KT4/QJ4/JT4 虹）', tip: '两张 T+ 高牌带来大量顺听与顶对碰撞 → 比纯干 K94r 略降无脑小注频率，可混入更多 50%–66% 中大注两极化。' },
+      { tag: 'J/T 单高彩虹（如 J62/T52 虹）', tip: '最高牌仅 J/T，大盲范围贴合度更好 → 加注方比 K72r 多过牌约 10% 弱空气，大盲 XR 空间略大。' },
+    ],
   },
   {
     id: 'flop_765r',
@@ -199,6 +215,10 @@ export const FLOP_ARCHETYPES_24 = [
     groupLabel: '非公对双色听花（9类）',
     rule: '非三高牌的 K 高双色听花面（如 KT6/KJ5/K94/K83/KQ4 双色）',
     quickCue: '双色 + K高(非三高牌)',
+    bucketNotes: [
+      { tag: 'K 带两低离散（如 K72/K83 双色）', tip: '更像「带听花的 K94r」而非湿面 → 加注方 C-bet 频率明显高于母版，主打 33% 小注压榨。' },
+      { tag: 'K 带两低紧连（如 K87/K76/K65 双色）', tip: '底牌踩在大盲连张暗三/两对/顺听区 → 少打垃圾 C-bet，中强 Kx 面对大盲 XR 需更谨慎。' },
+    ],
   },
   {
     id: 'flop_qj4tt',
@@ -209,6 +229,10 @@ export const FLOP_ARCHETYPES_24 = [
     groupLabel: '非公对双色听花（9类）',
     rule: '双色面恰好 2 张高牌(T+) + 1 张低牌(≤9)，且最高牌为 A/Q/J（如 QJ4/QT5/JT4/AQ6/AJ5tt）',
     quickCue: '双色 + 两高(T+)配一低(A/Q/J高)',
+    bucketNotes: [
+      { tag: 'A 带高牌双色（如 AK4/AQ5/AJ6 双色）', tip: '见 A 当大王打：加注方顶对与大两对优势极强 → 比 QJ4tt 更偏高频小/中注持续施压，大盲少乱 XR。' },
+      { tag: 'Q/J 双高极湿（如 QJ9/QJ8/JT8 双色）', tip: '三张挤在顺子区 + 同花听牌，极度湿润 → 加注方显著降频 C-bet、多用 66%–75% 大注保护强牌，大盲可积极反击。' },
+    ],
   },
   {
     id: 'flop_j97tt',
@@ -249,6 +273,10 @@ export const FLOP_ARCHETYPES_24 = [
     groupLabel: '非公对双色听花（9类）',
     rule: '其余 Q～7 高离散双色听花面（单高或纯低且极差 ≥ 5，如 Q72/J63/T62/952/842tt）',
     quickCue: '双色 + Q~7高 + 离散(跨度≥5)',
+    bucketNotes: [
+      { tag: '底牌紧连半湿（如 Q87/J76/T65 双色）', tip: '总跨度虽 ≥5，但下两张紧连 + 听花很湿 → 加注方收紧垃圾 C-bet，面对大盲 XR 别轻敌。' },
+      { tag: '9–7 高中低离散（如 962/842/742 双色）', tip: '最高牌 ≤9，大盲中小对与两对占比明显升高 → 加注方多过牌控池，大盲反击可比 Q/J 高面更积极。' },
+    ],
   },
 ];
 
@@ -413,6 +441,18 @@ export function classifyFlopTo24(flopInput) {
     }
   }
 
+  const pairRank = isPaired ? (rHi === rMid ? rHi : rMid) : -1;
+  const kickerRank = isPaired ? (rHi === rMid ? rLo : rHi) : -1;
+  const subNote = detectBigBucketNuance(id, {
+    rHi,
+    rMid,
+    rLo,
+    span,
+    broadwayCount,
+    pairRank,
+    kickerRank,
+  });
+
   return {
     archetype: ARCHETYPE_MAP[id],
     cards: sorted,
@@ -426,7 +466,183 @@ export function classifyFlopTo24(flopInput) {
       hiRank: rankNames[0],
     },
     steps,
+    subNote,
   };
+}
+
+// Detect whether a specific flop inside one of the 7 major merged buckets is a heterogeneous sub-variant
+// Returns null for the 17 pure buckets; for the 7 big buckets returns { isVariant, tag, direction }
+function detectBigBucketNuance(id, { rHi, rMid, rLo, broadwayCount, pairRank, kickerRank }) {
+  if (id === 'flop_t62tt') {
+    if (rMid - rLo <= 2) {
+      return {
+        isVariant: true,
+        tag: '底牌紧连半湿变体（区别于干离散 T62tt）',
+        direction:
+          '虽然总极差 ≥5，但下两张紧连 + 听花让大盲顺听与两对密度明显上升 → 加注方收紧垃圾 C-bet，面对大盲 XR 别轻敌，多用强顶对或有权益听牌防守。',
+      };
+    }
+    if (rHi <= 7) {
+      return {
+        isVariant: true,
+        tag: '9–7 高中低离散变体（比 Q/J/T 高更偏大盲）',
+        direction:
+          '最高牌 ≤9，大盲中小对与两对比例明显升高 → 加注方减少纯高牌空气 C-bet、多过牌控池；大盲反击频率可比 Q/J 高面更积极。',
+      };
+    }
+    return {
+      isVariant: false,
+      tag: '贴近标准母版区间（Q/J/T 高离散双色）',
+      direction: '本类属于 7 大合并桶之一；当前这手贴近母版 T62tt，按常规小/中注压制即可（Q/J 高时顶对压制力略强）。',
+    };
+  }
+
+  if (id === 'flop_k94r') {
+    if (broadwayCount === 2) {
+      return {
+        isVariant: true,
+        tag: '双高牌彩虹变体（如 KJ5/KT4/QJ4/JT4 虹）',
+        direction:
+          '两张 T+ 高牌带来大量顺听牌与顶对碰撞，不再是纯干 K94r → 略降无脑全范围小注频率，可混入更多 50%–66% 中大注两极化。',
+      };
+    }
+    if (rHi <= 9) {
+      return {
+        isVariant: true,
+        tag: 'J/T 低压顶彩虹变体（如 J62/T52 虹）',
+        direction:
+          '最高牌仅 J/T，大盲范围贴合度比 K 高面更好 → 加注方比母版 K94r 多过牌约 10% 弱空气，大盲 XR 空间略大。',
+      };
+    }
+    return {
+      isVariant: false,
+      tag: '贴近标准母版区间（K/Q 单高干燥虹）',
+      direction: '本类属于 7 大合并桶之一；当前这手正是经典干燥压制面，照搬母版 K94r 高频 33% 小注压榨大盲即可。',
+    };
+  }
+
+  if (id === 'flop_qj4tt') {
+    if (rHi === 12) {
+      return {
+        isVariant: true,
+        tag: 'A 带高牌双色变体（如 AK4/AQ5/AJ6 双色）',
+        direction:
+          '见 A 当大王打：加注方顶对与大两对优势极强 → 比母版 QJ4tt 更偏高频小/中注持续施压，大盲不可乱 XR。',
+      };
+    }
+    if (rLo >= 6) {
+      return {
+        isVariant: true,
+        tag: 'Q/J 双高极湿连接变体（如 QJ9/QJ8/JT8 双色）',
+        direction:
+          '三张全挤在顺子区 + 同花听牌，极度湿润 → 加注方显著降频 C-bet、多用 66%–75% 大注保护强牌，大盲可积极反击。',
+      };
+    }
+    return {
+      isVariant: false,
+      tag: '贴近标准母版区间（QJ/QT/JT 带低牌双色）',
+      direction: '本类属于 7 大合并桶之一；当前这手贴近母版 QJ4tt，偏中大注两极化 + 适当过牌防大盲 XR 即可。',
+    };
+  }
+
+  if (id === 'flop_kt6tt') {
+    if (broadwayCount === 1 && rMid - rLo >= 3) {
+      return {
+        isVariant: true,
+        tag: 'K 带两低离散偏干变体（如 K72/K83 双色）',
+        direction:
+          '更像「带听花的 K94r」而非湿面 → 加注方 C-bet 频率明显高于母版 KT6tt，主打 33% 小注压榨大盲，仅转牌出花时控池。',
+      };
+    }
+    if (broadwayCount === 1 && rMid - rLo <= 2) {
+      return {
+        isVariant: true,
+        tag: 'K 带两低紧连变体（如 K87/K76/K65 双色）',
+        direction:
+          '下两张正好踩在大盲连张两对/暗三/顺听区 → 比干 K 面少打垃圾 C-bet，中强 Kx 面对大盲 XR 需更谨慎。',
+      };
+    }
+    return {
+      isVariant: false,
+      tag: '贴近标准母版区间（KQ/KJ/KT 双高听花）',
+      direction: '本类属于 7 大合并桶之一；当前这手贴近母版 KT6tt，中大注与过牌结合、防大盲借顺花听牌反攻即可。',
+    };
+  }
+
+  if (id === 'flop_tt4r') {
+    if (Math.abs(pairRank - kickerRank) <= 2) {
+      return {
+        isVariant: true,
+        tag: '近邻紧连公对变体（区别于离散母版 TT4r）',
+        direction:
+          '单牌紧挨公对，顺听牌与强二对激增 → 加注方 C-bet 略收紧 ~12%（少打纯空气），大盲可借顺听提高 XR 频率，转牌成顺别把超对无脑打光。',
+      };
+    }
+    if (kickerRank > pairRank && kickerRank >= 8) {
+      return {
+        isVariant: true,
+        tag: '高牌压顶公对变体（如 Q77/J66/ATT 虹）',
+        direction:
+          '单张高牌压在公对头上 → 思路向 DAY 15 (A88r) 靠拢：加注方高张顶对与超对优势明显增强，可更积极用小注压制。',
+      };
+    }
+    return {
+      isVariant: false,
+      tag: '贴近标准母版区间（中低离散公对虹）',
+      direction:
+        '本类属于 7 大合并桶之一；当前这手贴近母版 TT4r，极度干燥、主打小注压榨即可（若为 552/332 纯低对，少拿空气死磕大盲三条）。',
+    };
+  }
+
+  if (id === 'flop_774tt') {
+    if (kickerRank >= 11) {
+      return {
+        isVariant: true,
+        tag: 'A/K 压顶双色低公对（如 A77/K66 双色）',
+        direction:
+          '顶张是 A 或 K，加注方范围优势从劣势翻为占优 → 借用 DAY 15 思路积极小注压制，仅因带听花在转牌出花或遇 XR 时收紧。',
+      };
+    }
+    if (kickerRank >= 8 || Math.abs(pairRank - kickerRank) <= 2) {
+      return {
+        isVariant: true,
+        tag: '紧连/中高压顶低公对双色（如 887/Q77 双色）',
+        direction:
+          '同时存在听花与顺听/高张碰撞 → 动作比干公对更偏两极化，注意保护中等超对并尊重对手听牌反击。',
+      };
+    }
+    return {
+      isVariant: false,
+      tag: '贴近标准母版区间（低公对压顶双色）',
+      direction: '本类属于 7 大合并桶之一；当前这手贴近母版 774tt，大盲三条密度高，防对手借听花高频 Check-Raise。',
+    };
+  }
+
+  if (id === 'flop_kkjtt') {
+    if (kickerRank < pairRank && pairRank - kickerRank >= 4) {
+      return {
+        isVariant: true,
+        tag: '离散高公对双色变体（如 KK2/AA4/QQ3 双色）',
+        direction:
+          '几乎无顺听牌、只有同花听牌，比母版 KKJtt 干燥得多 → 加注方 C-bet 频率可明显提高，主打 25%–33% 小注压制。',
+      };
+    }
+    if (kickerRank > pairRank && kickerRank >= 11) {
+      return {
+        isVariant: true,
+        tag: 'A/K 压顶双色中公对（如 A99/ATT/K99 双色）',
+        direction:
+          '顶张 A/K 强化加注方高张优势，但大盲中对三条与顺花听牌也在 → 小中注起步，遇 XR 别拿弱顶对硬刚。',
+      };
+    }
+    return {
+      isVariant: false,
+      tag: '贴近标准母版区间（紧连高公对双色）',
+      direction: '本类属于 7 大合并桶之一；当前这手贴近母版 KKJtt，顺听+花听交织，适度收紧纯空气即可。',
+    };
+  }
+
+  return null;
 }
 
 let cachedCatalog = null;

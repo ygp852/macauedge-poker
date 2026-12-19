@@ -79,6 +79,27 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
   runLookup(state.lookupInput);
   dealNext();
 
+  function renderSubNoteBanner(subNote) {
+    if (!subNote) return '';
+    if (subNote.isVariant) {
+      return `
+        <div class="fc-nuance-live">
+          <div class="fc-nl-head">
+            <span class="fc-big-badge">⚡ 大桶微调提示</span>
+            <b>${escapeHtml(subNote.tag)}</b>
+          </div>
+          <div class="fc-nl-body">${escapeHtml(subNote.direction)}</div>
+        </div>
+      `;
+    }
+    return `
+      <div class="fc-nuance-std">
+        <span class="fc-std-dot">✅</span>
+        <span><b>${escapeHtml(subNote.tag)}</b>：${escapeHtml(subNote.direction)}</span>
+      </div>
+    `;
+  }
+
   function renderHero() {
     const acc = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
     return `
@@ -139,7 +160,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
           <div class="fc-lk-head">
             <span>🔍 <b>任意翻牌归属查询器</b>（随手输 3 张牌，立刻看它归哪一类 + 判定步骤）</span>
             <div class="fc-lk-presets">
-              ${['Qh8d3c', 'As4s2d', 'KdJd5c', '6c6s2c', '9h8h5d', 'Ad7c7s']
+              ${['TsTd9c', 'Qh8h7c', 'KdJh5c', 'Ah7h7c', 'AsKh4s', 'Qh8d3c']
                 .map((code) => `<button class="btn-sm" data-lkpreset="${code}">${code}</button>`)
                 .join('')}
             </div>
@@ -170,6 +191,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                     <div class="fc-lkr-steps">
                       ${state.lookupResult.steps.map((st) => `<div>${escapeHtml(st)}</div>`).join('')}
                     </div>
+                    ${renderSubNoteBanner(state.lookupResult.subNote)}
                   </div>
                 `
                 : ''
@@ -210,9 +232,10 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                       return `
                         <div class="fc-arch-card">
                           <div class="fc-ac-head">
-                            <div>
+                            <div class="fc-ac-title-wrap">
                               <span class="dc-day">${escapeHtml(arch.dayLabel)}</span>
                               <span class="fc-ac-name">${escapeHtml(arch.title)}</span>
+                              ${arch.bucketNotes ? '<span class="fc-big-badge">大桶·含微调</span>' : ''}
                             </div>
                             <span class="fc-ac-stat">
                               <b>${b.strategicCount}</b> 种 · <b>${b.pctOfAllFlops.toFixed(1)}%</b>
@@ -234,6 +257,21 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                                 .join('')}
                             </div>
                           </div>
+                          ${
+                            arch.bucketNotes
+                              ? `
+                                <div class="fc-nuance-box">
+                                  <div class="fc-nb-title">🔧 桶内微调方向（保持 24 类不拆，刷到下列变体时略调）：</div>
+                                  ${arch.bucketNotes
+                                    .map(
+                                      (n) =>
+                                        `<div class="fc-nb-item"><b>${escapeHtml(n.tag)}</b>：${escapeHtml(n.tip)}</div>`
+                                    )
+                                    .join('')}
+                                </div>
+                              `
+                              : ''
+                          }
                           <div class="fc-ac-links">
                             <button class="btn-sm" data-jump-board="${arch.id}">📚 每日牌面</button>
                             <button class="btn-sm" data-jump-bb="${arch.id}">🛡️ 大盲视角</button>
@@ -402,6 +440,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                   ${deal.steps.map((st) => `<div>${escapeHtml(st)}</div>`).join('')}
                   <div class="muted" style="margin-top:4px">口诀速记：<b>${escapeHtml(deal.archetype.quickCue)}</b></div>
                 </div>
+                ${renderSubNoteBanner(deal.subNote)}
 
                 <div class="fc-fb-links">
                   <button class="btn-sm" data-jump-board="${deal.archetype.id}">📚 去「每日一牌面」复习 ${escapeHtml(deal.archetype.dayLabel)}</button>
