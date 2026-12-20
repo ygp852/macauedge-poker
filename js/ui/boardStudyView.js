@@ -3,7 +3,7 @@
 
 import { analyzeBoardTexture, analyzeMultiwaySpot } from '../engine/rangeAnalyzer.js';
 import { BOARD_MASTERCLASSES } from '../data/boardMasterclasses.js';
-import { BOARD_DRAWERS } from '../data/boardTaxonomy.js';
+import { BOARD_DRAWERS, PAIRED_FLUSH_FILTER_NOTE } from '../data/boardTaxonomy.js';
 import { getContextHandGuide } from '../data/handThresholds.js';
 import { escapeHtml, formatBoardPretty, renderCards, renderRangeBreakdownBars, renderRichText } from './components.js';
 
@@ -146,6 +146,17 @@ export function createBoardStudyController() {
           <span class="takeaway-label">储备式学习价值</span>
           <p>${renderRichText(mc.dnaLesson.transferRule)}</p>
         </div>
+
+        ${
+          mc.isPairedDrawer
+            ? `
+          <div class="paired-flush-box">
+            <div class="pfb-title">${escapeHtml(PAIRED_FLUSH_FILTER_NOTE.title)}</div>
+            <p>${renderRichText(PAIRED_FLUSH_FILTER_NOTE.summary)}</p>
+          </div>
+        `
+            : ''
+        }
 
         <div class="stage-footer">
           <button class="btn btn-primary" data-go-stage="contexts">下一步：把这三张牌放进 6 种不同位置与底池横切对比 →</button>
@@ -564,8 +575,8 @@ export function createBoardStudyController() {
         <section class="bs-curriculum-bar">
           <div class="bs-cur-top">
             <div>
-              <h2 class="bs-cur-title">📚 24 类母版精讲：4 大抽屉系统吃透全部翻牌面</h2>
-              <p class="bs-cur-sub">从 1,755 种同构翻牌中提炼 24 大独立结构象限（对标 PioSOLVER 25 子集完备度），串起「牌面基因 → 6种构型横切 → 翻牌线 → 4类转牌 → 半职业魔鬼验收」</p>
+              <h2 class="bs-cur-title">📚 ${BOARD_MASTERCLASSES.length} 类母版精讲：4 大抽屉系统吃透全部翻牌面</h2>
+              <p class="bs-cur-sub">从 1,755 种同构翻牌中提炼 ${BOARD_MASTERCLASSES.length} 大独立结构象限（精准对标 PioSOLVER 25 子集完备度），串起「牌面基因 → 6种构型横切 → 翻牌线 → 4类转牌 → 半职业魔鬼验收」</p>
             </div>
             <div class="bs-progress-pill">
               已吃透牌面 <b>${masteredCount} / ${BOARD_MASTERCLASSES.length}</b>
@@ -579,7 +590,7 @@ export function createBoardStudyController() {
                 ${escapeHtml(d.tabLabel)}
               </button>`
             ).join('')}
-            <button class="batch-tab ${state.batchFilter === 'all' ? 'active' : ''}" data-batch="all">全部 24 类总览</button>
+            <button class="batch-tab ${state.batchFilter === 'all' ? 'active' : ''}" data-batch="all">全部 ${BOARD_MASTERCLASSES.length} 类总览</button>
           </div>
           ${
             state.batchFilter !== 'all'

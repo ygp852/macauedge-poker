@@ -2478,6 +2478,27 @@ button {
 .hg-chip-call { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
 .hg-chip-red { background: rgba(244, 63, 94, 0.22); color: #fb7185; }
 
+/* Paired Drawer Unified Two-Tone Flush Micro-Filter Box */
+.paired-flush-box {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.09);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.pfb-title {
+  font-size: 12.8px;
+  font-weight: 800;
+  color: #7dd3fc;
+  margin-bottom: 4px;
+}
+.paired-flush-box p {
+  margin: 0;
+  font-size: 12.6px;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
 /* ==================== RESPONSIVE MOBILE & FOLDABLE ==================== */
 @media (max-width: 1080px) {
   .brand p { display: none; }

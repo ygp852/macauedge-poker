@@ -1,9 +1,17 @@
-// MacauEdge 50/100 — Unified 4-Drawer 24-Class Flop Taxonomy (Single Source of Truth)
-// Every title is self-documenting with exact rank/span boundaries so zero names mislead.
-// Synchronizes order, drawer grouping, codes (1-1..4-9), and titles across all 3 pages.
-// NOTE: Underlying board IDs (e.g. 'flop_k94r') never change, so all user mastery progress is preserved 100%!
+// MacauEdge 50/100 — Unified 4-Drawer 25-Class Flop Taxonomy (Single Source of Truth)
+// Aligned with PioSOLVER's classic 25-flop subset precision:
+//   Drawer 1 (4): Special rules (Trips + 3 Monotone)
+//   Drawer 2 (4): Pure-digit Paired boards (rainbow + two-tone unified with flush-draw micro-filter!)
+//   Drawer 3 (6): Unpaired Rainbow (3 height tiers x 2: No-Straight vs Flopped-Straight)
+//   Drawer 4 (11): Unpaired Two-Tone (All 3 A-highs grouped together + Pure Low symmetric with Rainbow!)
 
 import { SHORT_50BB_BY_BOARD_ID } from './short50bbContexts.js';
+
+export const PAIRED_FLUSH_FILTER_NOTE = {
+  title: '💧 公对子·双色听花统一微调滤镜（不按花色拆类，只需记 3 句！）',
+  summary:
+    '在公对子面上，从「彩虹」变成「双色听花」时，**总频率与 25%–33% 小注尺度基本不变（EV 差 ≤1.2%）**，只需微调 3 点：① **同花听牌**（尤其坚果听花）直接接管进攻方半诈唬与防守方 X/R 诈唬名额；② **无同花牌的夹心对子**略多过牌控池；③ **暗三/三条**比彩虹面略少慢打，防转牌掉第三张同花冻死行动。',
+};
 
 export const BOARD_DRAWERS = [
   {
@@ -17,10 +25,10 @@ export const BOARD_DRAWERS = [
   {
     num: 2,
     id: 'paired',
-    shortLabel: '二、公对子 (2-1～2-5)',
-    tabLabel: '第二辑 · 公对子 (5类)',
-    fullTitle: '抽屉 2 · 公对子面（5 类 · 占实战 17.0%）',
-    subtitle: '数字高度是主轴，听花只是小滤镜（EV 差 ≤1.2%），每个名字已直接标明精确公对点数边界。',
+    shortLabel: '二、公对子 (2-1～2-4)',
+    tabLabel: '第二辑 · 纯数字公对子 (4类)',
+    fullTitle: '抽屉 2 · 公对子面（纯数字 4 类 · 占实战 16.9%）',
+    subtitle: '彻底不按花色分流！0.5 秒只看数字（≥J / T·9 / ≤8 / A·K压顶），遇到双色听花统一套用 3 句听花滤镜即可。',
   },
   {
     num: 3,
@@ -33,15 +41,15 @@ export const BOARD_DRAWERS = [
   {
     num: 4,
     id: 'twotone',
-    shortLabel: '四、双色听花 (4-1～4-9)',
-    tabLabel: '第四辑 · 非公对双色 (9类)',
-    fullTitle: '抽屉 4 · 非公对 · 双色听花面（9 类 · 占实战 46.6%）',
-    subtitle: '实战最大主战场！按「三高天顺/两高/其余K高 → A高两低 → Q~7天顺/无天顺 → ≤9纯低/轮子天顺」分流，直透牌理根源。',
+    shortLabel: '四、双色听花 (4-1～4-11)',
+    tabLabel: '第四辑 · 非公对双色 (11类)',
+    fullTitle: '抽屉 4 · 非公对 · 双色听花面（11 类 · 占实战 46.6%）',
+    subtitle: '对标 PioSOLVER 25 子集精度！全部 A 高归拢一起，≤9 纯低与彩虹抽屉 100% 镜像对称，清零两大高 EV 损裂痕。',
   },
 ];
 
-export const BOARD_TAXONOMY_24 = [
-  // ==================== 抽屉 1 · 特殊规则面 (4 类) ====================
+export const BOARD_TAXONOMY_25 = [
+  // ==================== 抽屉 1 · 特殊规则面 (4 类 · 5.41%) ====================
   {
     id: 'flop_jjj',
     drawer: 1,
@@ -83,59 +91,49 @@ export const BOARD_TAXONOMY_24 = [
     isBigBucket: false,
   },
 
-  // ==================== 抽屉 2 · 公对子面 (5 类) ====================
+  // ==================== 抽屉 2 · 纯数字公对子面 (4 类 · 16.94%) ====================
   {
     id: 'flop_qq5r',
     drawer: 2,
     drawerId: 'paired',
     code: '2-1',
-    title: '高公对≥J·彩虹',
-    subGroup: '① 高公对（彩虹≥J ↔ 双色≥9）',
-    freqPct: 2.61,
-    isBigBucket: false,
-  },
-  {
-    id: 'flop_kkjtt',
-    drawer: 2,
-    drawerId: 'paired',
-    code: '2-2',
-    title: '中高公对≥9·双色',
-    subGroup: '① 高公对（彩虹≥J ↔ 双色≥9）',
-    freqPct: 3.91,
+    title: '高公对 ≥J（虹+双色）',
+    subGroup: '① 按公对高度直切（≥J 高公对 → T/9 中公对 → ≤8 低公对）',
+    freqPct: 5.21,
     isBigBucket: true,
   },
   {
     id: 'flop_tt4r',
     drawer: 2,
     drawerId: 'paired',
-    code: '2-3',
-    title: '中低公对≤T·彩虹',
-    subGroup: '② 中低公对（彩虹≤T ↔ 双色≤8）',
-    freqPct: 5.00,
-    isBigBucket: true,
+    code: '2-2',
+    title: '中公对 T/9（无A/K压顶）',
+    subGroup: '① 按公对高度直切（≥J 高公对 → T/9 中公对 → ≤8 低公对）',
+    freqPct: 2.17,
+    isBigBucket: false,
   },
   {
     id: 'flop_774tt',
     drawer: 2,
     drawerId: 'paired',
-    code: '2-4',
-    title: '低公对≤8·双色',
-    subGroup: '② 中低公对（彩虹≤T ↔ 双色≤8）',
-    freqPct: 4.56,
+    code: '2-3',
+    title: '低公对 ≤8（无A/K压顶）',
+    subGroup: '① 按公对高度直切（≥J 高公对 → T/9 中公对 → ≤8 低公对）',
+    freqPct: 7.60,
     isBigBucket: true,
   },
   {
     id: 'flop_a88r',
     drawer: 2,
     drawerId: 'paired',
-    code: '2-5',
-    title: 'A/K压低对≤9·彩虹',
-    subGroup: '③ 高牌压低公对（单牌 A/K + 对子 ≤9）',
-    freqPct: 0.87,
+    code: '2-4',
+    title: 'A/K 压中低对（≤T对）',
+    subGroup: '② 高牌压顶反转（A/K 压在 ≤T 公对头上 · 虹+双色）',
+    freqPct: 1.95,
     isBigBucket: false,
   },
 
-  // ==================== 抽屉 3 · 非公对 · 彩虹面 (6 类 = 3 层 × 2) ====================
+  // ==================== 抽屉 3 · 非公对 · 彩虹面 (6 类 · 31.06%) ====================
   {
     id: 'flop_ak9r',
     drawer: 3,
@@ -197,44 +195,34 @@ export const BOARD_TAXONOMY_24 = [
     isBigBucket: false,
   },
 
-  // ==================== 抽屉 4 · 非公对 · 双色听花面 (9 类) ====================
+  // ==================== 抽屉 4 · 非公对 · 双色听花面 (11 类 · 46.59%) ====================
   {
     id: 'flop_kqjtt',
     drawer: 4,
     drawerId: 'twotone',
     code: '4-1',
     title: '双色·三高天顺（3张≥T）',
-    subGroup: '① 多高大牌 & K 高区（三高天顺 / A·Q·J两高一低 / 其余K高）',
+    subGroup: '① 三高天顺 & 全部 A/K 高区（A高三类全归拢！）',
     freqPct: 1.63,
     isBigBucket: false,
   },
   {
-    id: 'flop_qj4tt',
+    id: 'flop_aq5tt',
     drawer: 4,
     drawerId: 'twotone',
     code: '4-2',
-    title: '双色·两高一低（A/Q/J高）',
-    subGroup: '① 多高大牌 & K 高区（三高天顺 / A·Q·J两高一低 / 其余K高）',
-    freqPct: 9.12,
-    isBigBucket: true,
-  },
-  {
-    id: 'flop_kt6tt',
-    drawer: 4,
-    drawerId: 'twotone',
-    code: '4-3',
-    title: '双色·其余K高（非三高）',
-    subGroup: '① 多高大牌 & K 高区（三高天顺 / A·Q·J两高一低 / 其余K高）',
-    freqPct: 8.47,
-    isBigBucket: true,
+    title: '双色·A带高牌（A+高+低）',
+    subGroup: '① 三高天顺 & 全部 A/K 高区（A高三类全归拢！）',
+    freqPct: 5.21,
+    isBigBucket: false,
   },
   {
     id: 'flop_a73tt',
     drawer: 4,
     drawerId: 'twotone',
-    code: '4-4',
+    code: '4-3',
     title: '双色·A高两低干面',
-    subGroup: '② A 高两低区（两低干面 vs 轮子/连低）',
+    subGroup: '① 三高天顺 & 全部 A/K 高区（A高三类全归拢！）',
     freqPct: 1.95,
     isBigBucket: false,
   },
@@ -242,19 +230,39 @@ export const BOARD_TAXONOMY_24 = [
     id: 'flop_a54tt',
     drawer: 4,
     drawerId: 'twotone',
-    code: '4-5',
+    code: '4-4',
     title: '双色·A高轮子/连低',
-    subGroup: '② A 高两低区（两低干面 vs 轮子/连低）',
+    subGroup: '① 三高天顺 & 全部 A/K 高区（A高三类全归拢！）',
     freqPct: 2.61,
     isBigBucket: false,
+  },
+  {
+    id: 'flop_kt6tt',
+    drawer: 4,
+    drawerId: 'twotone',
+    code: '4-5',
+    title: '双色·其余K高（非三高）',
+    subGroup: '① 三高天顺 & 全部 A/K 高区（A高三类全归拢！）',
+    freqPct: 8.47,
+    isBigBucket: true,
+  },
+  {
+    id: 'flop_qj4tt',
+    drawer: 4,
+    drawerId: 'twotone',
+    code: '4-6',
+    title: '双色·Q/J 两高一低',
+    subGroup: '② Q~T 中高区（Q/J两高 → 单高天顺 → 无天顺）',
+    freqPct: 3.91,
+    isBigBucket: true,
   },
   {
     id: 'flop_j97tt',
     drawer: 4,
     drawerId: 'twotone',
-    code: '4-6',
+    code: '4-7',
     title: '双色·Q~T 单高天顺',
-    subGroup: '③ Q~7 常规区（Q~T单高天顺 vs Q~7无天顺）',
+    subGroup: '② Q~T 中高区（Q/J两高 → 单高天顺 → 无天顺）',
     freqPct: 1.63,
     isBigBucket: false,
   },
@@ -262,19 +270,29 @@ export const BOARD_TAXONOMY_24 = [
     id: 'flop_t62tt',
     drawer: 4,
     drawerId: 'twotone',
-    code: '4-7',
-    title: '双色·Q~7 无天顺',
-    subGroup: '③ Q~7 常规区（Q~T单高天顺 vs Q~7无天顺）',
-    freqPct: 16.62,
+    code: '4-8',
+    title: '双色·Q~T 无天顺',
+    subGroup: '② Q~T 中高区（Q/J两高 → 单高天顺 → 无天顺）',
+    freqPct: 12.06,
     isBigBucket: true,
+  },
+  {
+    id: 'flop_952tt',
+    drawer: 4,
+    drawerId: 'twotone',
+    code: '4-9',
+    title: '双色·9~7 纯低无天顺',
+    subGroup: '③ ≤9 纯低区（与彩虹抽屉对称：无天顺 → 纯低天顺 → 轮子天顺）',
+    freqPct: 4.56,
+    isBigBucket: false,
   },
   {
     id: 'flop_876tt',
     drawer: 4,
     drawerId: 'twotone',
-    code: '4-8',
+    code: '4-10',
     title: '双色·9~7 纯低天顺',
-    subGroup: '④ ≤9 低牌天顺区（9~7纯低天顺 vs ≤6轮子天顺）',
+    subGroup: '③ ≤9 纯低区（与彩虹抽屉对称：无天顺 → 纯低天顺 → 轮子天顺）',
     freqPct: 2.93,
     isBigBucket: false,
   },
@@ -282,15 +300,15 @@ export const BOARD_TAXONOMY_24 = [
     id: 'flop_542tt',
     drawer: 4,
     drawerId: 'twotone',
-    code: '4-9',
+    code: '4-11',
     title: '双色·≤6 轮子天顺',
-    subGroup: '④ ≤9 低牌天顺区（9~7纯低天顺 vs ≤6轮子天顺）',
+    subGroup: '③ ≤9 纯低区（与彩虹抽屉对称：无天顺 → 纯低天顺 → 轮子天顺）',
     freqPct: 1.63,
     isBigBucket: false,
   },
 ];
 
-export const TAXONOMY_MAP = Object.fromEntries(BOARD_TAXONOMY_24.map((t, idx) => [t.id, { ...t, order: idx }]));
+export const TAXONOMY_MAP = Object.fromEntries(BOARD_TAXONOMY_25.map((t, idx) => [t.id, { ...t, order: idx }]));
 export const DRAWER_MAP = Object.fromEntries(BOARD_DRAWERS.map((d) => [d.num, d]));
 
 export function formatFreqPct(pct) {
@@ -306,37 +324,40 @@ const UNIFORM_CONTEXT_SHORTS = [
   '多人池',
 ];
 
-// Apply canonical order, drawer, code (1-1..4-9), freq, uniform 6-context order/names, and unified title
+// Apply canonical 25-class order, drawer, code (1-1..4-11), freq, uniform 6-context order/names, and unified title
 export function sortAndLabelBoards(items, idKey = 'id') {
   const byId = new Map(items.map((it) => [it[idKey], it]));
-  return BOARD_TAXONOMY_24.map((tax) => {
-    const src = byId.get(tax.id);
-    if (!src) return null;
-    let normalizedContexts = src.contexts;
-    if (Array.isArray(src.contexts)) {
-      const base = src.contexts.filter((c) => c.id !== 'short_50bb' && c.id !== 'short_50bb_spot');
-      const shortCtx = SHORT_50BB_BY_BOARD_ID[tax.id];
-      const combined =
-        shortCtx && base.length >= 5
-          ? [...base.slice(0, 4), shortCtx, base[4]]
-          : base;
-      normalizedContexts = combined.map((c, ci) => ({
-        ...c,
-        short: UNIFORM_CONTEXT_SHORTS[ci] || c.short,
-      }));
-    }
-    return {
-      ...src,
-      contexts: normalizedContexts,
+  return BOARD_TAXONOMY_25.map((tax) => {
+    const item = byId.get(tax.id);
+    if (!item) return null;
+    const base = {
+      ...item,
       batch: tax.drawer,
       drawer: tax.drawer,
       drawerId: tax.drawerId,
-      dayLabel: tax.code,
-      title: tax.title,
       subGroup: tax.subGroup,
+      dayLabel: tax.code,
+      code: tax.code,
+      title: tax.title,
       freqPct: tax.freqPct,
       freqText: formatFreqPct(tax.freqPct),
       isBigBucket: tax.isBigBucket,
+      isPairedDrawer: tax.drawer === 2,
     };
+
+    // Standardize all 25 masterclass boards to the exact 6 uniform contexts & fixed order
+    if (Array.isArray(item.contexts)) {
+      const ctxList = [...item.contexts];
+      const short50 = SHORT_50BB_BY_BOARD_ID[tax.id];
+      if (short50 && !ctxList.some((c) => c.id === 'short_50bb')) {
+        ctxList.splice(4, 0, short50);
+      }
+      base.contexts = ctxList.map((c, idx) => ({
+        ...c,
+        short: UNIFORM_CONTEXT_SHORTS[idx] || c.short,
+      }));
+    }
+
+    return base;
   }).filter(Boolean);
 }

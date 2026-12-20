@@ -8,7 +8,7 @@ import { BB_POSTFLOP_BOARDS } from '../js/data/bbPostflopBoards.js';
 import { BB_PREFLOP_SPOTS, BB_PREFLOP_QUIZ, buildPreflopMatrix } from '../js/data/bbPreflopSpots.js';
 import { RIVER_SCENARIOS } from '../js/data/riverScenarios.js';
 import { buildVillainFunnelBuckets, buildActionDistributions, runParallelUniverseSim } from '../js/engine/riverSim.js';
-import { FLOP_ARCHETYPES_24, getFull1755Catalog, classifyFlopTo24 } from '../js/engine/flopClassifier.js';
+import { FLOP_ARCHETYPES_25, getFull1755Catalog, classifyFlopTo25 } from '../js/engine/flopClassifier.js';
 import { analyzeMultiwaySpot } from '../js/engine/rangeAnalyzer.js';
 import { parseCards, formatCard, formatCardPretty } from '../js/engine/cards.js';
 import { renderRichText, formatBoardPretty } from '../js/ui/components.js';
@@ -30,15 +30,20 @@ const cat = getFull1755Catalog();
 if (cat.totalStrategic !== 1755 || cat.totalRaw !== 22100) {
   fail(`Catalog mismatch: ${cat.totalStrategic} / ${cat.totalRaw}`);
 }
-if (BOARD_MASTERCLASSES.length !== 24 || BB_POSTFLOP_BOARDS.length !== 24 || FLOP_ARCHETYPES_24.length !== 24) {
-  fail('Board count != 24 across pages');
+if (BOARD_MASTERCLASSES.length !== 25 || BB_POSTFLOP_BOARDS.length !== 25 || FLOP_ARCHETYPES_25.length !== 25) {
+  fail('Board count != 25 across pages');
 }
-for (let i = 0; i < 24; i++) {
+for (let i = 0; i < 25; i++) {
   const m = BOARD_MASTERCLASSES[i];
   const b = BB_POSTFLOP_BOARDS[i];
-  const f = FLOP_ARCHETYPES_24[i];
+  const f = FLOP_ARCHETYPES_25[i];
   if (m.id !== b.boardId || m.id !== f.id || m.title !== b.title || m.title !== f.title || m.dayLabel !== b.dayLabel || m.dayLabel !== f.dayLabel) {
     fail(`3-page desync at idx ${i}: ${m.id}/${b.boardId}/${f.id}`);
+  }
+  // Verify taxonomy freqPct matches exact 22,100 catalog within 0.02%
+  const actualPct = cat.byArchetype[m.id]?.pctOfAllFlops;
+  if (Math.abs(actualPct - m.freqPct) > 0.02) {
+    fail(`Freq mismatch ${m.id}: taxonomy=${m.freqPct}% vs actual=${actualPct.toFixed(2)}%`);
   }
 }
 
@@ -179,15 +184,23 @@ for (const r of RIVER_SCENARIOS) {
   }
 }
 
-// 6. Parser & renderRichText beautifier tests
+// 6. Parser, 25-class routing & renderRichText beautifier tests
 if (renderRichText('**66%** `876tt` AsQs Ks9h4d <script>') !== '<strong>66%</strong> <code class="inline-code">876tt</code> A♠Q♠ K♠9♥4♦ &lt;script&gt;') {
   fail('renderRichText formatting/XSS check failed');
 }
-if (classifyFlopTo24('10s 9h 4d').archetype.id !== 'flop_k94r') {
-  fail('parseCards 10s 9h 4d failed');
-}
-if (classifyFlopTo24('K♠9♥4♦').archetype.id !== 'flop_k94r') {
-  fail('parseCards K♠9♥4♦ failed');
+if (classifyFlopTo25('10s 9h 4d').archetype.id !== 'flop_k94r') fail('classify 10s 9h 4d failed');
+if (classifyFlopTo25('K♠9♥4♦').archetype.id !== 'flop_k94r') fail('classify K♠9♥4♦ failed');
+if (classifyFlopTo25('AsQh5s').archetype.id !== 'flop_aq5tt') fail('classify AsQh5s -> flop_aq5tt failed');
+if (classifyFlopTo25('9s5s2d').archetype.id !== 'flop_952tt') fail('classify 9s5s2d -> flop_952tt failed');
+if (classifyFlopTo25('KhKdJh').archetype.id !== 'flop_qq5r') fail('classify KhKdJh -> pure-digit 2-1 flop_qq5r failed');
+if (!classifyFlopTo25('KhKdJh').pairedFlushNote) fail('KhKdJh missing pairedFlushNote');
+if (classifyFlopTo25('QcQd5s').pairedFlushNote) fail('QcQd5s rainbow should not have pairedFlushNote');
+if (classifyFlopTo25('AsTsTd').archetype.id !== 'flop_a88r') fail('classify AsTsTd -> 2-4 flop_a88r failed');
+
+// Check zero stale "24 类 / 24 大 / 24 母版 / 24 个" in UI views
+for (const uiFile of ['js/ui/boardStudyView.js', 'js/ui/bbDefenseView.js', 'js/ui/flopClassifierView.js', 'manifest.webmanifest']) {
+  const uiTxt = fs.readFileSync(uiFile, 'utf8');
+  if (/24\s*[类大个母]|\/\s*24/.test(uiTxt)) fail(`Stale 24-class copy in ${uiFile}`);
 }
 
 // 7. SW assets & UTF-8 integrity check
@@ -206,5 +219,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `[verify-all] PASS! 24 boards x 6 contexts (144 guides), 24 BB boards, 6 preflop matrices, 12 river scenarios, 1,755 flops, ${swAssets.length} SW assets — 0 errors.`
+  `[verify-all] PASS! 25 boards x 6 contexts (150 guides), 25 BB boards, 6 preflop matrices, 12 river scenarios, 1,755 flops (22,100 raw), ${swAssets.length} SW assets — 0 errors.`
 );

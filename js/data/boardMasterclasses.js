@@ -4,6 +4,7 @@
 import { BOARD_MASTERCLASSES_BATCH2 } from './boardMasterclassesBatch2.js';
 import { BOARD_MASTERCLASSES_BATCH3 } from './boardMasterclassesBatch3.js';
 import { BOARD_MASTERCLASSES_BATCH4 } from './boardMasterclassesBatch4.js';
+import { BOARD_MASTERCLASSES_V2 } from './boardMasterclassesV2.js';
 import { sortAndLabelBoards } from './boardTaxonomy.js';
 
 export const BOARD_MASTERCLASSES_BATCH1 = [
@@ -1720,6 +1721,7 @@ export const BOARD_MASTERCLASSES = sortAndLabelBoards(
     ...BOARD_MASTERCLASSES_BATCH2,
     ...BOARD_MASTERCLASSES_BATCH3,
     ...BOARD_MASTERCLASSES_BATCH4,
+    ...BOARD_MASTERCLASSES_V2,
   ],
   'id'
 );

@@ -227,4 +227,20 @@ export const SHORT_50BB_BY_BOARD_ID = {
     teacherExplain: '50BB 短筹码下，超对 88–AA 面对游客宽范围胜率极高，绝不因为害怕极少数的 55/44/A3 而慢打给游客免费看黑桃或高张！',
     macauExploit: '对短筹游客在 542ss 上拿超对直接打 70% 两街全下，连 AK 带黑桃/卡顺也具备极佳进攻价值！',
   }),
+  flop_aq5tt: makeShort50bb({
+    cbetFreq: '高频 75%–85%（强 Ax/强 Qx/顶听花两街打光）',
+    sizing: '50%–66% 直接做大底池，转牌轻松全下',
+    rangeAdvText: '你的强 Ax（AK/AQ/AJ）与 AA/QQ 全面压制短码弱 A 与 Qx',
+    nutAdvText: '短码 SPR 仅 4，任何 AT+ 强顶对都是纯套池重炮',
+    teacherExplain: '面对 50BB 短筹游客，A♠Q♥5♠ 是极度暴利的直白价值面！游客手里塞满 A9/A8/A7、KQ/QJ 与各种黑桃听牌，在 SPR 4 下绝对不会翻牌弃牌。直接用 AT+、AQ、AA、QQ 和 K♠x♠ 强听花打 50%–66%，锁死转牌推光！',
+    macauExploit: '绝不拿无黑桃的 KK/JJ/TT 和纯空气跟短码硬拼；把筹码全部集中在强 Ax 与大听花上，两街轻松清台短码游客的弱 A 和听花！',
+  }),
+  flop_952tt: makeShort50bb({
+    cbetFreq: '强超对（TT–AA）/强 9x/强黑桃听花果断重注套池',
+    sizing: '60%–75% 保护超对，准备转牌全下',
+    rangeAdvText: 'SPR 4 下你的全套 TT–AA 超对与 A9 强顶对具备压倒性套池优势',
+    nutAdvText: '短码缺乏深筹隐含赔率，中对与弱听花被迫付高价',
+    teacherExplain: '在 50BB 低 SPR 下，9♠5♠2♦ 无需像 150BB 那样畏手畏脚！因为没有天顺，你的 TT–AA 大超对、A9/K9 和 A♠x♠ 强听花直接打 60%–75% 准备两街打光，狠狠向短码的 9x、5x、66–88 和黑桃听牌收税！',
+    macauExploit: '砍掉所有无黑桃无顺听的高张纯诈唬（如无黑桃 KQ/QJ 直接过牌），把火力 100% 留给超对、强 9x 和黑桃强听花，对短码就是稳定提款机！',
+  }),
 };

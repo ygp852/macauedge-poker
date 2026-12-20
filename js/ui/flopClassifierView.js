@@ -1,19 +1,19 @@
-// MacauEdge 50/100 — Temporary Phase-Training Module: 1,755 Flops -> 24 Archetypes Classifier & Drill
+// MacauEdge 50/100 — Temporary Phase-Training Module: 1,755 Flops -> 25 Archetypes Classifier & Drill
 // Self-contained module (easily removable later once the player masters instant board recognition).
 
-import { BOARD_DRAWERS } from '../data/boardTaxonomy.js';
+import { BOARD_DRAWERS, PAIRED_FLUSH_FILTER_NOTE } from '../data/boardTaxonomy.js';
 import {
   ARCHETYPE_GROUPS,
   ARCHETYPE_MAP,
-  FLOP_ARCHETYPES_24,
+  FLOP_ARCHETYPES_25,
   buildSmartChoices,
-  classifyFlopTo24,
+  classifyFlopTo25,
   dealRandomFlop,
   formatFlopCode,
   getFull1755Catalog,
   sampleFlopsForArchetype,
 } from '../engine/flopClassifier.js';
-import { escapeHtml, formatBoardPretty, renderCards } from './components.js';
+import { escapeHtml, formatBoardPretty, renderCards, renderRichText } from './components.js';
 
 const STORAGE_STATS_KEY = 'macauedge_flop_classify_stats_v1';
 
@@ -63,7 +63,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
     state.lookupInput = rawStr;
     state.lookupError = null;
     try {
-      state.lookupResult = classifyFlopTo24(rawStr);
+      state.lookupResult = classifyFlopTo25(rawStr);
     } catch (err) {
       state.lookupResult = null;
       state.lookupError = `格式有误：请输入 3 张互不相同的牌（支持 Qh8d3c、10s 9h 4d 或 K♠9♥4♦）。${err?.message || ''}`;
@@ -101,18 +101,28 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
     `;
   }
 
+  function renderPairedFlushBanner(pairedFlushNote) {
+    if (!pairedFlushNote) return '';
+    return `
+      <div class="paired-flush-box" style="margin-top:8px">
+        <div class="pfb-title">${escapeHtml(pairedFlushNote.title)}</div>
+        <p>${renderRichText(pairedFlushNote.summary)}</p>
+      </div>
+    `;
+  }
+
   function renderHero() {
     const acc = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
     return `
       <section class="fc-hero-banner">
         <div class="fc-hb-left">
-          <div class="fc-stage-tag">⏳ 阶段性专项特训 · 熟练后可随时移除</div>
-          <h2>🧩 1,755 牌面 → 24 类归属速判</h2>
-          <p>把德州扑克全部 <b>1,755 种战略翻牌</b>（22,100 种真实发牌）100% 无缝隙映射到你的 24 个母版类里：先看懂 3 步秒判树，再用随机发牌练成 2 秒肌肉反射。</p>
+          <div class="fc-stage-tag">⏳ 阶段性专项特训 · 对标 PioSOLVER 25 子集</div>
+          <h2>🧩 1,755 牌面 → 25 类归属速判</h2>
+          <p>把德州扑克全部 <b>1,755 种战略翻牌</b>（22,100 种真实发牌）100% 无缝隙映射到你的 25 个终极母版类里：先看懂 4 抽屉秒判树，再用随机发牌练成 2 秒肌肉反射。</p>
         </div>
         <div class="rv-mode-switch">
           <button class="rv-mode-btn ${state.mode === 'map' ? 'active' : ''}" data-fcmode="map">
-            🗺️ 24 类全景图谱（1,755 种全覆盖）
+            🗺️ 25 类全景图谱（1,755 种全覆盖）
           </button>
           <button class="rv-mode-btn ${state.mode === 'drill' ? 'active' : ''}" data-fcmode="drill">
             ⚡ 随机发牌归类特训${stats.total > 0 ? `（${acc}%）` : ''}
@@ -125,10 +135,10 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
   function renderMapMode(container) {
     const visibleArchs =
       state.mapGroup === 'all'
-        ? FLOP_ARCHETYPES_24
-        : state.mapGroup === 'big7'
-          ? FLOP_ARCHETYPES_24.filter((a) => a.isBigBucket)
-          : FLOP_ARCHETYPES_24.filter((a) => a.drawerId === state.mapGroup);
+        ? FLOP_ARCHETYPES_25
+        : state.mapGroup === 'big6'
+          ? FLOP_ARCHETYPES_25.filter((a) => a.isBigBucket)
+          : FLOP_ARCHETYPES_25.filter((a) => a.drawerId === state.mapGroup);
 
     const renderArchCard = (arch) => {
       const b = catalog.byArchetype[arch.id];
@@ -163,7 +173,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
             arch.bucketNotes
               ? `
                 <div class="fc-nuance-box">
-                  <div class="fc-nb-title">🔧 桶内微调方向（保持 24 类不拆，刷到下列变体时略调）：</div>
+                  <div class="fc-nb-title">🔧 桶内微调方向（保持 25 类极简不拆，刷到下列变体时略调）：</div>
                   ${arch.bucketNotes
                     .map(
                       (n) =>
@@ -225,7 +235,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
           </div>
           <div class="dna-point">
             <span class="dp-num">抽屉2</span>
-            <p><b>公对子面（5类 · 17.0%）</b>：高公对(2-1/2-2) / 中低公对(2-3/2-4) / A·K压低对(2-5)，按高度记。</p>
+            <p><b>纯数字公对子（4类 · 16.9%）</b>：彻底不看花色！直切 ≥J(2-1) / T·9(2-2) / ≤8(2-3) / A·K压中低对(2-4)，双色统一套听花滤镜。</p>
           </div>
           <div class="dna-point">
             <span class="dp-num">抽屉3</span>
@@ -233,7 +243,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
           </div>
           <div class="dna-point">
             <span class="dp-num">抽屉4</span>
-            <p><b>非公对·双色听花（9类 · 46.6%）</b>：三高天顺/两高/其余K高(4-1～4-3) → A高两低(4-4/4-5) → Q~7天顺/无天顺(4-6/4-7) → ≤9纯低/轮子天顺(4-8/4-9)。</p>
+            <p><b>非公对·双色听花（11类 · 46.6%）</b>：三高天顺 + 全部A高三类归拢 + 其余K高(4-1～4-5) → Q~T三类(4-6～4-8) → ≤9纯低三类与彩虹对称(4-9～4-11)。</p>
           </div>
         </div>
 
@@ -273,6 +283,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                       ${state.lookupResult.steps.map((st) => `<div>${escapeHtml(st)}</div>`).join('')}
                     </div>
                     ${renderSubNoteBanner(state.lookupResult.subNote)}
+                    ${renderPairedFlushBanner(state.lookupResult.pairedFlushNote)}
                   </div>
                 `
                 : ''
@@ -283,7 +294,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
       <section class="bb-card">
         <div class="rv-sec-head">
           <div>
-            <h3>🗺️ 24 类完整覆盖表（精确合计：${catalog.totalStrategic.toLocaleString()} 种战略牌面 / ${catalog.totalRaw.toLocaleString()} 副发牌 = 100.0%）</h3>
+            <h3>🗺️ 25 类完整覆盖表（精确合计：${catalog.totalStrategic.toLocaleString()} 种战略牌面 / ${catalog.totalRaw.toLocaleString()} 副发牌 = 100.0%）</h3>
             <p class="muted">每一类都附带明确分类边界与随机真实牌面样本，帮你建立「看一眼就知道归哪类」的分类感。</p>
           </div>
           <button class="btn-sm" id="fcRefreshSamplesBtn">🎲 换一批随机示例</button>
@@ -299,17 +310,24 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
         </div>
 
         ${
-          state.mapGroup === 'big7'
+          state.mapGroup === 'big6'
             ? `
               <div class="fc-nuance-live" style="margin-bottom:12px">
                 <div class="fc-nl-head">
-                  <span class="fc-big-badge">⚡ 7 大桶记忆备忘</span>
-                  <b>这 7 个类合计占实战 62.1%，也是全套 24 类里仅有的需要记住「桶内微调方向」的 7 个大桶</b>
+                  <span class="fc-big-badge">⚡ 6 大桶记忆备忘</span>
+                  <b>升级 25 类并拆清两大裂痕后，全套仅剩这 6 个大桶（占 51.7%）需要记住「桶内微调方向」</b>
                 </div>
-                <div class="fc-nl-body">其余 17 个纯净桶结构高度一致，直接按母版打即可；只要记熟下面这 7 张卡片的金色微调框，就能用 24 类的脑力打出近 50 类的精度！</div>
+                <div class="fc-nl-body">其余 19 个纯净桶结构高度一致，直接按母版打即可；公对子抽屉全部 4 类遇到双色听花时统一套用「💧 3 句听花滤镜」！</div>
               </div>
             `
-            : ''
+            : state.mapGroup === 'paired'
+              ? `
+                <div class="paired-flush-box" style="margin-bottom:12px">
+                  <div class="pfb-title">${escapeHtml(PAIRED_FLUSH_FILTER_NOTE.title)}</div>
+                  <p>${renderRichText(PAIRED_FLUSH_FILTER_NOTE.summary)}</p>
+                </div>
+              `
+              : ''
         }
 
         ${BOARD_DRAWERS.map(renderDrawerSection).join('')}
@@ -334,7 +352,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
           <div class="fc-drill-controls">
             <div class="fc-diff-switch">
               <button class="rv-scale-btn ${state.difficulty === 'choice4' ? 'active' : ''}" data-diff="choice4">🎯 4选1 混淆速判</button>
-              <button class="rv-scale-btn ${state.difficulty === 'all24' ? 'active' : ''}" data-diff="all24">🔥 全 24 类盲选</button>
+              <button class="rv-scale-btn ${state.difficulty === 'all24' ? 'active' : ''}" data-diff="all24">🔥 全 25 类盲选</button>
             </div>
             <div class="fc-filter-bar">
               ${ARCHETYPE_GROUPS.map(
@@ -357,14 +375,14 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
         <div class="fc-deal-stage">
           <div class="fc-ds-label">
             ${
-              state.drillGroup === 'big7'
-                ? '⚡ 专练 7 大桶易混变体（只发 EV 差异最大的 613 种变体翻牌）—— 判断它归入哪一类，并记牢金色微调方向！'
+              state.drillGroup === 'big6'
+                ? '⚡ 专练 6 大桶微调变体 —— 判断它归入哪一类，并记牢金色微调方向！'
                 : '发牌员刚翻出这 3 张翻牌（按真实 22,100 副牌概率随机发出）—— 3 秒内把它放进对应的记忆抽屉！'
             }
           </div>
           <div class="fc-ds-cards">${renderCards(deal.cards, 'lg')}</div>
           <div class="fc-ds-hint">
-            0.5 秒进抽屉：抽屉1 特殊面（三条/单色）→ 抽屉2 公对子 → 抽屉3 彩虹 3×2（6类）→ 抽屉4 双色听花（9类）${answered ? ` · 本手花色：${escapeHtml(deal.features.suitLabel)}` : ''}
+            0.5 秒进抽屉：抽屉1 特殊面（三条/单色）→ 抽屉2 纯数字公对子（4类）→ 抽屉3 彩虹 3×2（6类）→ 抽屉4 双色听花（11类）${answered ? ` · 本手花色：${escapeHtml(deal.features.suitLabel)}` : ''}
           </div>
         </div>
 
@@ -402,7 +420,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
             : `
               <div class="fc-all24-wrap">
                 ${BOARD_DRAWERS.map((d) => {
-                  const items = FLOP_ARCHETYPES_24.filter((a) => a.drawerId === d.id);
+                  const items = FLOP_ARCHETYPES_25.filter((a) => a.drawerId === d.id);
                   return `
                     <div class="fc-all24-group">
                       <div class="fc-a24-lbl">${escapeHtml(d.fullTitle)}</div>
@@ -464,6 +482,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                   <div class="muted" style="margin-top:4px">口诀速记：<b>${escapeHtml(deal.archetype.quickCue)}</b></div>
                 </div>
                 ${renderSubNoteBanner(deal.subNote)}
+                ${renderPairedFlushBanner(deal.pairedFlushNote)}
 
                 <div class="fc-fb-links">
                   <button class="btn-sm" data-jump-board="${deal.archetype.id}">📚 去「每日一牌面」复习 ${escapeHtml(deal.archetype.dayLabel)}</button>
@@ -495,7 +514,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                     let cArch = m.correctId ? ARCHETYPE_MAP[m.correctId] : null;
                     if (!cArch && m.flop) {
                       try {
-                        cArch = classifyFlopTo24(m.flop).archetype;
+                        cArch = classifyFlopTo25(m.flop).archetype;
                       } catch {
                         cArch = null;
                       }

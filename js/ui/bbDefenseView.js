@@ -4,7 +4,7 @@
 //   2) All 24 Masterclass Boards in BB Postflop Perspective (vs UTG / vs BTN / Macau 3-4 Way Multiway / BB Squeeze 3BP)
 
 import { BB_CONTEXT_META, BB_POSTFLOP_BOARDS } from '../data/bbPostflopBoards.js';
-import { BOARD_DRAWERS } from '../data/boardTaxonomy.js';
+import { BOARD_DRAWERS, PAIRED_FLUSH_FILTER_NOTE } from '../data/boardTaxonomy.js';
 import {
   BB_PREFLOP_ACTIONS,
   BB_PREFLOP_QUIZ,
@@ -115,19 +115,25 @@ export function createBbDefenseController() {
     return res;
   }
 
+  function getValidDoneCount() {
+    return BB_POSTFLOP_BOARDS.filter((b) => doneSet.has(b.boardId)).length;
+  }
+
   function renderTopHero() {
+    const validDone = getValidDoneCount();
+    const totalBoards = BB_POSTFLOP_BOARDS.length;
     return `
       <section class="bb-hero-banner">
         <div class="bb-hb-left">
           <h2>🛡️ 大盲（BB）综合防守与挤压特训</h2>
-          <p>拒绝死背范围表！用第一性原理吃透「翻前挤压选牌 + 澳门 5% 抽水过滤」，再把 24 大母版牌面全部切换到大盲无位置防守、多人池与挤压 3BP 视角打穿。</p>
+          <p>拒绝死背范围表！用第一性原理吃透「翻前挤压选牌 + 澳门 5% 抽水过滤」，再把 ${totalBoards} 大母版牌面全部切换到大盲无位置防守、多人池与挤压 3BP 视角打穿。</p>
         </div>
         <div class="rv-mode-switch">
           <button class="rv-mode-btn ${state.mode === 'preflop' ? 'active' : ''}" data-bbmode="preflop">
             🃏 翻前防守 & 挤压逻辑（6 场景）
           </button>
           <button class="rv-mode-btn ${state.mode === 'postflop' ? 'active' : ''}" data-bbmode="postflop">
-            🛡️ 24 母版牌面 · 大盲翻后（已通 ${doneSet.size}/24）
+            🛡️ ${totalBoards} 母版牌面 · 大盲翻后（已通 ${validDone}/${totalBoards}）
           </button>
         </div>
       </section>
@@ -319,7 +325,7 @@ export function createBbDefenseController() {
         drawerNum: d.num,
         label: d.tabLabel,
       })),
-      { id: 'all', drawerNum: null, label: '全部 24 类总览' },
+      { id: 'all', drawerNum: null, label: `全部 ${BB_POSTFLOP_BOARDS.length} 类总览` },
     ];
     const activeBatch = batches.find((b) => b.id === state.batch) || batches[0];
     const visibleBoards =
@@ -364,10 +370,10 @@ export function createBbDefenseController() {
       <section class="bb-card">
         <div class="bs-cur-top">
           <div>
-            <h3 class="bs-cur-title">🛡️ 24 大母版牌面 · 大盲（BB）无位置防守 & 反击图谱</h3>
-            <p class="bs-cur-sub">同一套 24 个经典翻牌面，全面切换至大盲视角：对比单挑 UTG、单挑 BTN、澳门 3–4 人多人池与翻前挤压 3BP！</p>
+            <h3 class="bs-cur-title">🛡️ ${BB_POSTFLOP_BOARDS.length} 大母版牌面 · 大盲（BB）无位置防守 & 反击图谱</h3>
+            <p class="bs-cur-sub">同一套 ${BB_POSTFLOP_BOARDS.length} 个经典翻牌面，全面切换至大盲视角：对比单挑 UTG、单挑 BTN、澳门 3–4 人多人池与翻前挤压 3BP！</p>
           </div>
-          <span class="bs-progress-pill">已通关 <b>${doneSet.size} / 24</b> 个大盲牌面</span>
+          <span class="bs-progress-pill">已通关 <b>${getValidDoneCount()} / ${BB_POSTFLOP_BOARDS.length}</b> 个大盲牌面</span>
         </div>
 
         <div class="batch-tabs">
@@ -431,6 +437,17 @@ export function createBbDefenseController() {
             )
             .join('')}
         </div>
+
+        ${
+          board.isPairedDrawer
+            ? `
+          <div class="paired-flush-box" style="margin-bottom:14px">
+            <div class="pfb-title">${escapeHtml(PAIRED_FLUSH_FILTER_NOTE.title)}</div>
+            <p>${renderRichText(PAIRED_FLUSH_FILTER_NOTE.summary)}</p>
+          </div>
+        `
+            : ''
+        }
 
         <div class="ctx-tabs-row">
           <div class="ctx-tabs">

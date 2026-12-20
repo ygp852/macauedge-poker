@@ -269,7 +269,7 @@ if (syncBtn) {
 }
 
 window.addEventListener('offline', () => {
-  showToast('📴 已切换至离线模式：24类牌面与河牌10万次实验室照常可用', 3500);
+  showToast('📴 已切换至离线模式：25类牌面与河牌10万次实验室照常可用', 3500);
 });
 window.addEventListener('online', () => {
   showToast('🌐 网络已恢复：将自动同步最新版本', 2800);
