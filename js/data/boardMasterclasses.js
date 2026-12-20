@@ -932,7 +932,7 @@ export const BOARD_MASTERCLASSES_BATCH1 = [
         ],
         cbetFreq: '中等 40%–50%',
         sizing: '50%–75% 保护大超对',
-        rangeAdvText: 'BTN 大超对（AA–JJ）胜率占优，但 CO 有 88/77/66/87s/T9s！',
+        rangeAdvText: '整体胜率接近（CO 靠 88/77/66/87s/T9s 略占均值，BTN 靠 AA–JJ 大超对掌握中上层牌力）',
         nutAdvText: 'CO 反而暗藏极高坚果密度（暗三+天顺！）',
         teacherExplain: '注意 3-Bet 池的陷阱！虽然 BTN 有 AA/KK/QQ，但 CO 跟注 3-Bet 的典型范围里正好包含 88、77、66、T9s、87s！因此 BTN 在 3BP 的 8♠7♠6♦ 上也不能无脑全范围开火，必须大量过牌中等超对（JJ/TT）和高张。',
         macauExploit: '澳门线下玩家极爱拿 88/77/66/T9s/87s 平跟你的 3-Bet！在 876tt 上遇到 CO 跟注你的翻牌大注后转牌加速或 Check-Raise，千万不要迷恋 AA/KK！',

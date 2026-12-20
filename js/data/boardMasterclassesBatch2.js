@@ -606,7 +606,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
           { id: 'v1', name: 'BB 防守 (~16%)', range: 'TT-22,AQs-ATs,A7s,A5s-A2s,KQs-KTs,QJs-QTs,JTs-J9s,T9s-T8s,98s,87s,76s,65s,54s,AQo-AJo:0.5,KQo' },
         ],
         cbetFreq: '中等 50%–65%（绝不打大注！）',
-        sizing: ' strictly 25%–33% 极小注 + 大量过牌',
+        sizing: '严格 25%–33% 极小注 + 大量过牌',
         rangeAdvText: 'UTG 整体胜率占优（海量 AA–88 超对 + 大高张）',
         nutAdvText: 'BB 压倒性坚果优势（UTG 几乎 0 组 7x！BB 有 A7s/87s/76s/44！）',
         teacherExplain: '看清这个神级结构分裂：UTG 11% 范围里连 87s 和 76s 都没有，7x 组合几乎是 0！但 UTG 有海量 AA/KK/QQ/JJ/TT/99/88 超对！所以 UTG 只能用 25%–33% 极小尺度利用「超对厚度」慢慢榨价值，绝不能打 75% 大注去撞 BB 独占的明三条 7！',

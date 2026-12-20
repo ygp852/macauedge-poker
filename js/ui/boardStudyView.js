@@ -172,7 +172,7 @@ export function createBoardStudyController() {
         </div>
 
         <div class="ctx-tabs-row">
-          <div class="ctx-tabs">
+          <div class="ctx-tabs ctx-tabs-6">
             ${mc.contexts.map((c, idx) => `
               <button class="ctx-tab ${idx === state.contextIdx ? 'active' : ''}" data-ctx-idx="${idx}">
                 <span class="ct-short">${escapeHtml(c.short)}</span>

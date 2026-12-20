@@ -1175,7 +1175,7 @@ export const BOARD_MASTERCLASSES_BATCH4 = [
         ],
         cbetFreq: '极低 10%–20%（85% 全范围过牌！）',
         sizing: '若下注仅用 25%–33% 小注',
-        rangeAdvText: 'BB 反超整体胜率（中低连接 + 单色双重加持！）',
+        rangeAdvText: '双方整体胜率接近（UTG 靠超对勉强微领，但极度脆弱且极难实现权益！）',
         nutAdvText: 'BB 压倒性坚果优势（同花 + 顺子 + 两对密度全面碾压 UTG！）',
         teacherExplain: '对比所有 24 个牌面，9♣8♣6♣ 是 UTG 11% 范围最惨的战场之一：UTG 几乎没有 T7/75 顺子、极少两对，大量无草花的 AA/KK/QQ/JJ/AK/AQ 全部沦为待宰羔羊！老老实实 85% 过牌保命！',
         macauExploit: 'UTG 拿无草花的 AA/KK/QQ 在 9♣8♣6♣ 上面对 BB 主动领打或转河牌重锤，果断只守一街小注甚至直接止损——绝不头铁送 150BB！',

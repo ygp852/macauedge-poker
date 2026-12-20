@@ -1135,6 +1135,18 @@ button {
   margin-bottom: 14px;
 }
 .ctx-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+.ctx-tabs.ctx-tabs-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  width: 100%;
+  gap: 7px;
+}
+@media (max-width: 1020px) {
+  .ctx-tabs.ctx-tabs-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .ctx-tabs.ctx-tabs-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .ctx-tab {
   text-align: left;
   background: var(--surface-2);
