@@ -353,7 +353,7 @@ export function classifyFlopTo24(flopInput) {
       steps.push(`② 高度+花色：中低公对 ${pairName}${pairName} (≤T 且非 A/K 压低对) 彩虹 → 归入 ${archLabel(id)}`);
     }
   } else if (suitTexture === 'monotone') {
-    steps.push(`① 进抽屉 1（特殊面·单色同花）：最高牌为 ${rankNames[0]}，极差跨度 = ${span}`);
+    steps.push(`① 进抽屉 1（特殊面·单色同花）：最高牌为 ${rankNames[0]}，跨度 = ${span}`);
     if (rHi >= 10) {
       id = 'flop_ak8ccc';
       steps.push(`② 高度判定：最高牌 ${rankNames[0]} ≥ Q → 归入 ${archLabel(id)}`);
@@ -365,7 +365,7 @@ export function classifyFlopTo24(flopInput) {
       steps.push(`② 天顺判定：最高牌 ${rankNames[0]} ≤ J 且翻牌无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
     }
   } else if (suitTexture === 'rainbow') {
-    steps.push(`① 进抽屉 3（非公对·彩虹面）：点数 ${rankNames.join('-')}（极差跨度 = ${span}）`);
+    steps.push(`① 进抽屉 3（非公对·彩虹面）：点数 ${rankNames.join('-')}（跨度 = ${span}）`);
     if (rHi === 12 && rMid >= 10) {
       id = 'flop_ak9r';
       steps.push(`② 第一层(A/双顶高)：含 ${rankNames[0]}${rankNames[1]} 双顶大牌 → 归入 ${archLabel(id)}`);
@@ -468,7 +468,7 @@ function detectBigBucketNuance(id, { rHi, rMid, rLo, broadwayCount, pairRank, ki
         isVariant: true,
         tag: '底牌紧连半湿变体（区别于干离散 T62tt）',
         direction:
-          '虽然总极差 ≥5，但下两张紧连 + 听花让大盲顺听与两对密度明显上升 → 加注方收紧垃圾 C-bet，面对大盲 XR 别轻敌，多用强顶对或有权益听牌防守。',
+          '虽然整体无天顺（跨度 ≥5），但下两张紧连 + 听花让大盲顺听与两对密度明显上升 → 加注方收紧垃圾 C-bet，面对大盲 XR 别轻敌，多用强顶对或有权益听牌防守。',
       };
     }
     if (rHi <= 7) {

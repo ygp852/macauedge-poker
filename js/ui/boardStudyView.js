@@ -48,10 +48,9 @@ function getShuffledOptions(mcId, qIdx, options) {
 }
 
 export function createBoardStudyController() {
-  const firstBatch4Idx = BOARD_MASTERCLASSES.findIndex((b) => b.batch === 4);
   const state = {
-    batchFilter: 4, // 1 | 2 | 3 | 4 | 'all' — open on Batch 4 so user sees new finale boards immediately!
-    boardIdx: firstBatch4Idx >= 0 ? firstBatch4Idx : 0,
+    batchFilter: 1, // 1 | 2 | 3 | 4 | 'all' — open cleanly on Drawer 1 (1-1)
+    boardIdx: 0,
     stage: 'dna', // 'dna' | 'contexts' | 'lines' | 'turns' | 'quiz'
     contextIdx: 0,
     lineIdx: 0,

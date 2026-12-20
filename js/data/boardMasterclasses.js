@@ -619,11 +619,11 @@ export const BOARD_MASTERCLASSES_BATCH1 = [
       },
       {
         id: 'btn_bb_srp',
-        label: 'BTN vs BB (SRP 200BB 深筹)',
+        label: 'BTN vs BB (SRP 150BB)',
         short: 'BTN vs BB',
-        potType: '深筹单挑池 · 200BB',
+        potType: '双宽单挑池 · 150BB',
         potBB: 8.5,
-        effStackBB: 196,
+        effStackBB: 146,
         players: [
           { id: 'hero', name: 'BTN 开池 (~38%)', range: 'AA-22,AKs-A2s,KQs-K4s,QJs-Q6s,JTs-J7s,T9s-T7s,98s-96s,87s-86s,76s-75s,65s-64s,54s,AKo-A7o,KQo-K9o,QJo-Q9o,JTo-J9o,T9o,98o' },
           { id: 'v1', name: 'BB 平跟 (~31%)', range: 'TT-22,AJs:0.3,ATs-A2s,KQs-K5s,QJs-Q7s,JTs-J7s,T9s-T7s,98s-96s,87s-86s,76s-75s,65s,54s,AQo:0.2,AJo:0.4,ATo,KQo-KTo,QJo-QTo,JTo' },
@@ -632,8 +632,8 @@ export const BOARD_MASTERCLASSES_BATCH1 = [
         sizing: '33% 高频小注，或 66%–75% 提前做大底池',
         rangeAdvText: 'BTN 显著占优（手握全部 AA/JJ/AK/AQ/AJ，而 BB 翻前未 3-Bet 封顶）',
         nutAdvText: 'BTN 垄断顶两对与顶暗三，全面压制 BB 封顶范围',
-        teacherExplain: '200BB 深筹下，BB 翻前未 3-Bet 导致范围严重封顶。BTN 在翻牌可以高频小注（33%）清垃圾，也可以直接打 66%–75% 把底池做大，为转牌 140% 超池打好地基！',
-        macauExploit: '澳门线下玩家在 BB 极爱用 A9o/A8o/A7s/A5s/KJo/QJo 跟注看牌，且翻牌中了弱 A 绝不弃牌——你可以从翻牌就直接用 AK/AQ/AJ/JJ/AA 打 70% 大注，把 200BB 的大底池早早造起来！',
+        teacherExplain: '150BB 深筹下，BB 翻前未 3-Bet 导致范围严重封顶。BTN 在翻牌可以高频小注（33%）清垃圾，也可以直接打 66%–75% 把底池做大，为转牌 120%–140% 超池打好地基！',
+        macauExploit: '澳门线下玩家在 BB 极爱用 A9o/A8o/A7s/A5s/KJo/QJo 跟注看牌，且翻牌中了弱 A 绝不弃牌——你可以从翻牌就直接用 AK/AQ/AJ/JJ/AA 打 70% 大注，把 150BB 的大底池早早造起来！',
       },
       {
         id: 'co_btn_3bp',

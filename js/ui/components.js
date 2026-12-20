@@ -14,7 +14,16 @@ export function escapeHtml(str) {
 export function renderRichText(str) {
   return escapeHtml(str)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+    .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>')
+    .replace(
+      /(?<![A-Za-z0-9])([AKQJT98765432])([shdc])([AKQJT98765432])([shdc])([AKQJT98765432])([shdc])(?![A-Za-z0-9])/g,
+      (_, r1, s1, r2, s2, r3, s3) =>
+        `${r1}${SUIT_SYMBOLS[s1]}${r2}${SUIT_SYMBOLS[s2]}${r3}${SUIT_SYMBOLS[s3]}`
+    )
+    .replace(
+      /(?<![A-Za-z0-9])([AKQJT98765432])([shdc])([AKQJT98765432])([shdc])(?![A-Za-z0-9])/g,
+      (_, r1, s1, r2, s2) => `${r1}${SUIT_SYMBOLS[s1]}${r2}${SUIT_SYMBOLS[s2]}`
+    );
 }
 
 export function formatBoardPretty(flopStr) {
