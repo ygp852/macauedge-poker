@@ -1,7 +1,7 @@
 // MacauEdge 50/100 — Temporary Phase-Training Module: 1,755 Flops -> 25 Archetypes Classifier & Drill
 // Self-contained module (easily removable later once the player masters instant board recognition).
 
-import { BOARD_DRAWERS, PAIRED_FLUSH_FILTER_NOTE } from '../data/boardTaxonomy.js';
+import { BOARD_DRAWERS, HIGH_MONOTONE_CALIBRATION_NOTE, PAIRED_FLUSH_FILTER_NOTE } from '../data/boardTaxonomy.js';
 import {
   ARCHETYPE_GROUPS,
   ARCHETYPE_MAP,
@@ -182,7 +182,14 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                     .join('')}
                 </div>
               `
-              : ''
+              : arch.isHighMonotone
+                ? `
+                <div class="paired-flush-box" style="margin-top:8px">
+                  <div class="pfb-title">${escapeHtml(HIGH_MONOTONE_CALIBRATION_NOTE.title)}</div>
+                  <p>${renderRichText(HIGH_MONOTONE_CALIBRATION_NOTE.summary)}</p>
+                </div>
+              `
+                : ''
           }
           <div class="fc-ac-links">
             <button class="btn-sm" data-jump-board="${arch.id}">📚 每日牌面</button>

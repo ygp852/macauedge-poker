@@ -388,8 +388,25 @@ export function classifyFlopTo25(flopInput) {
   };
 }
 
-// Detect whether a specific flop inside one of the 6 major merged buckets is a heterogeneous sub-variant
+// Detect whether a specific flop inside one of the 5 major merged buckets (or key nuance classes) is a heterogeneous sub-variant
 function detectBigBucketNuance(id, { rHi, rMid, rLo, broadwayCount, pairRank, kickerRank, suitTexture }) {
+  if (id === 'flop_ak8ccc') {
+    if (rMid <= 9) {
+      const nutBlocker = rHi === 12 ? 'K 花' : 'A 花';
+      const qNote = rHi === 10 ? '；尤其 Q 高单色（A/K 都在牌库外）在 3BP/4BP 胜率接近五五开，按 1-3 控池节奏打！' : '';
+      return {
+        isVariant: true,
+        tag: `单高单色回调（占 1-2 实战 81% · 第一阻断看 ${nutBlocker}）`,
+        direction: `母版 AK8ccc 是 AK 双锁极强上限；本题仅单张高牌在桌，BB 坚果占比其实略反超 UTG → 坚持 25%–33% 小注但把 UTG C-bet 频率回调至 45%–55%，手里有 ${nutBlocker} 再高频施压/抓鸡${qNote}`,
+      };
+    }
+    return {
+      isVariant: false,
+      tag: '贴近母版双大牌锁花上限（AK/AQ/KQ 单色，占 1-2 的 19%）',
+      direction: '两张大牌同花锁在桌上大幅削减对手成花组合，直接按母版 AK8ccc 高频 25%–33% 小注压制即可。',
+    };
+  }
+
   if (id === 'flop_qq5r') {
     if (kickerRank >= 8) {
       return {

@@ -295,7 +295,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     batch: 3,
     dayLabel: 'DAY 14',
     title: '双高牌单色同花面',
-    familyName: '高大牌单色家族（AK8ccc / AQ7ccc / KQ6ccc / AJ5ccc）',
+    familyName: '高大牌单色家族（AK8ccc / A84ccc / K84ccc / Q84ccc）',
     flop: 'AcKc8c',
     difficulty: '单色进阶精微课',
     coreTheme: '颠覆 1-3（T73sss）！A♣K♣ 双双锁在桌上 → 同花组合暴跌 50%，Q♣ 称王，进攻方重夺压倒性范围优势！',
@@ -307,7 +307,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
         '进攻方重夺巨大范围优势：因为桌面是 A-K 双高牌，翻前进攻方（UTG/CO/3-Bet 方）握有压倒性的 AA/KK/AK/AQ/AJ/KQ 密度！不像 T73sss 那样进攻方步履维艰，在 A♣K♣8♣ 上进攻方可以打出更高频率的小尺度持续下注（55%–70%，依然坚持 25%–33% 小注）！',
         '注意：尽管进攻方范围大优，**依然严禁打 75%+ 大注**——因为单色面只要一打大注，依然会把对手所有无草花弱牌赶走、只留成花与 Q♣/J♣ 大草花听牌！',
       ],
-      transferRule: '单色面分高低：低单色（T73sss）进攻方高频过牌；双高单色（AK8ccc/AQ7ccc）A/K 锁桌大幅削减成花数，进攻方重夺高频 25%–33% 小注主权，且 Q♣ 变第一坚果！',
+      transferRule: '单色面分高低：低单色（T73sss）进攻方高频过牌；高单色一律坚持 25%–33% 小注——遇到 AK/AQ 双锁（AK8ccc）进攻方可打 60%–75% 高频，但遇占 81% 的单高单色（A84/K84/Q84ccc）须把频率回调至 45%–55%，且谁没上桌谁当最大同花阻断！',
     },
     contexts: [
       {
@@ -325,7 +325,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
         sizing: '严格 25%–33% 小尺度',
         rangeAdvText: 'UTG 压倒性范围优势（AA/KK/AK/AQ/KQ 密度全面碾压 BB！）',
         nutAdvText: 'UTG 强握 AA/KK/AK + Q♣J♣/Q♣T♣ 顶级草花；BB 同花虽多但偏小草花',
-        teacherExplain: '对比 1-3（T73sss UTG 胜率仅 55% 且坚果落后）与本类实时数据：在 A♣K♣8♣ 上，因为 A♣/K♣ 锁在桌上，UTG 整体胜率暴涨到 **65%+**！BB 范围里大量中小对子（TT–66，除了 88）与弱同花连张（没草花的 98s/87s/76s）完全无法抵抗 UTG 的 25%–33% 高频小注！',
+        teacherExplain: '对比 1-3（T73sss UTG 胜率仅 55% 且坚果落后）与本类实时数据：在 A♣K♣8♣ 上，因为 A♣/K♣ 锁在桌上，UTG 整体胜率涨到 **61%+** 且坚果 2.4 倍领先！BB 范围里大量中小对子（TT–66，除了 88）与弱同花连张（没草花的 98s/87s/76s）完全无法抵抗 UTG 的 25%–33% 高频小注！（注：若实战遇到单高单色如 K♣8♣4♣/Q♣8♣4♣，BB 坚果会微幅反超，UTG 频率回调至 45%–55%！）',
         macauExploit: '澳门线下玩家在 BB 看到 A♣K♣8♣ 单色双高面，只要没草花又没 A/K 几乎 100% 弃给 30% 小注——UTG 闭眼高频小注收割！但一旦被加注，立刻评估自己手里有没有 Q♣/J♣！',
       },
       {

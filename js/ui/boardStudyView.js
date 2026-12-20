@@ -3,7 +3,7 @@
 
 import { analyzeBoardTexture, analyzeMultiwaySpot } from '../engine/rangeAnalyzer.js';
 import { BOARD_MASTERCLASSES } from '../data/boardMasterclasses.js';
-import { BOARD_DRAWERS, PAIRED_FLUSH_FILTER_NOTE } from '../data/boardTaxonomy.js';
+import { BOARD_DRAWERS, HIGH_MONOTONE_CALIBRATION_NOTE, PAIRED_FLUSH_FILTER_NOTE } from '../data/boardTaxonomy.js';
 import { getContextHandGuide } from '../data/handThresholds.js';
 import { escapeHtml, formatBoardPretty, renderCards, renderRangeBreakdownBars, renderRichText } from './components.js';
 
@@ -155,7 +155,14 @@ export function createBoardStudyController() {
             <p>${renderRichText(PAIRED_FLUSH_FILTER_NOTE.summary)}</p>
           </div>
         `
-            : ''
+            : mc.isHighMonotone
+              ? `
+          <div class="paired-flush-box">
+            <div class="pfb-title">${escapeHtml(HIGH_MONOTONE_CALIBRATION_NOTE.title)}</div>
+            <p>${renderRichText(HIGH_MONOTONE_CALIBRATION_NOTE.summary)}</p>
+          </div>
+        `
+              : ''
         }
 
         <div class="stage-footer">

@@ -4,7 +4,7 @@
 //   2) All 24 Masterclass Boards in BB Postflop Perspective (vs UTG / vs BTN / Macau 3-4 Way Multiway / BB Squeeze 3BP)
 
 import { BB_CONTEXT_META, BB_POSTFLOP_BOARDS } from '../data/bbPostflopBoards.js';
-import { BOARD_DRAWERS, PAIRED_FLUSH_FILTER_NOTE } from '../data/boardTaxonomy.js';
+import { BOARD_DRAWERS, HIGH_MONOTONE_CALIBRATION_NOTE, PAIRED_FLUSH_FILTER_NOTE } from '../data/boardTaxonomy.js';
 import {
   BB_PREFLOP_ACTIONS,
   BB_PREFLOP_QUIZ,
@@ -446,7 +446,14 @@ export function createBbDefenseController() {
             <p>${renderRichText(PAIRED_FLUSH_FILTER_NOTE.summary)}</p>
           </div>
         `
-            : ''
+            : board.isHighMonotone
+              ? `
+          <div class="paired-flush-box" style="margin-bottom:14px">
+            <div class="pfb-title">${escapeHtml(HIGH_MONOTONE_CALIBRATION_NOTE.title)}</div>
+            <p>${renderRichText(HIGH_MONOTONE_CALIBRATION_NOTE.summary)}</p>
+          </div>
+        `
+              : ''
         }
 
         <div class="ctx-tabs-row">

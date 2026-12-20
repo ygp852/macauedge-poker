@@ -13,6 +13,12 @@ export const PAIRED_FLUSH_FILTER_NOTE = {
     '在公对子面上，从「彩虹」变成「双色听花」时，**总频率与 25%–33% 小注尺度基本不变（EV 差 ≤1.2%）**，只需微调 3 点：① **同花听牌**（尤其坚果听花）直接接管进攻方半诈唬与防守方 X/R 诈唬名额；② **无同花牌的夹心对子**略多过牌控池；③ **明三条（Trips）**比彩虹面略少慢打，防转牌掉第三张同花冻死行动。',
 };
 
+export const HIGH_MONOTONE_CALIBRATION_NOTE = {
+  title: '⚠️ 单色高牌代表性校准：A♣K♣8♣ 仅占本类 6.6%，81% 实战是「单高单色」',
+  summary:
+    '母版 `A♣K♣8♣` 同时锁死 A♣/K♣（属进攻方极强上限）；遇占本类 **81.3%** 的单高单色（如 `A84 / K84 / Q84` 单色）请牢记 3 句回调：① **尺度不变**：仍打 **25%–33% 极小注 + 过牌**，严禁大注；② **频率回调**：BB 坚果其实略反超，UTG 频率须从 65%–75% 回调至 **45%–55%**（Q 高单色在 3BP/4BP 视同 `1-3` 控池）；③ **谁没上桌谁当老大**：K/Q 高单色看 **A 花**阻断，单 A 高看 **K 花**阻断！',
+};
+
 export const BOARD_DRAWERS = [
   {
     num: 1,
@@ -343,6 +349,7 @@ export function sortAndLabelBoards(items, idKey = 'id') {
       freqText: formatFreqPct(tax.freqPct),
       isBigBucket: tax.isBigBucket,
       isPairedDrawer: tax.drawer === 2,
+      isHighMonotone: tax.id === 'flop_ak8ccc',
     };
 
     // Standardize all 25 masterclass boards to the exact 6 uniform contexts & fixed order
