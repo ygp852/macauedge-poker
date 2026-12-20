@@ -197,6 +197,27 @@ if (!classifyFlopTo25('KhKdJh').pairedFlushNote) fail('KhKdJh missing pairedFlus
 if (classifyFlopTo25('QcQd5s').pairedFlushNote) fail('QcQd5s rainbow should not have pairedFlushNote');
 if (classifyFlopTo25('AsTsTd').archetype.id !== 'flop_a88r') fail('classify AsTsTd -> 2-4 flop_a88r failed');
 
+// Check every example flop inside each board's familyName classifies back to that exact archetype!
+for (const b of BOARD_MASTERCLASSES) {
+  const examples = [...(b.familyName || '').matchAll(/\b([AKQJT2-9]{3})(r|tt|sss)\b/g)];
+  for (const m of examples) {
+    const [, ranks, suitType] = m;
+    let cards;
+    if (ranks[0] === ranks[1]) {
+      cards = suitType === 'r' ? [ranks[0] + 's', ranks[1] + 'h', ranks[2] + 'd'] : [ranks[0] + 's', ranks[1] + 'h', ranks[2] + 'h'];
+    } else if (ranks[1] === ranks[2]) {
+      cards = suitType === 'r' ? [ranks[0] + 's', ranks[1] + 'h', ranks[2] + 'd'] : [ranks[0] + 'h', ranks[1] + 's', ranks[2] + 'h'];
+    } else {
+      const suits = suitType === 'r' ? ['s', 'h', 'd'] : suitType === 'tt' ? ['s', 's', 'd'] : ['s', 's', 's'];
+      cards = [ranks[0] + suits[0], ranks[1] + suits[1], ranks[2] + suits[2]];
+    }
+    const res = classifyFlopTo25(cards.join(''));
+    if (res.archetype.id !== b.id) {
+      fail(`familyName example mismatch on ${b.dayLabel} ${b.id}: ${m[0]} classifies to ${res.archetype.dayLabel} ${res.archetype.id}`);
+    }
+  }
+}
+
 // Check zero stale "24 类 / 24 大 / 24 母版 / 24 个" in UI views
 for (const uiFile of ['js/ui/boardStudyView.js', 'js/ui/bbDefenseView.js', 'js/ui/flopClassifierView.js', 'manifest.webmanifest']) {
   const uiTxt = fs.readFileSync(uiFile, 'utf8');

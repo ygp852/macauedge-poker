@@ -579,7 +579,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     batch: 3,
     dayLabel: 'DAY 15',
     title: '高牌带低公对面',
-    familyName: 'A/K 压低公对彩虹家族（A88r / K77r / A55r / K44r）',
+    familyName: 'A/K 压中低公对家族（A88r / ATTtt / K77tt / A55r / K44r）',
     flop: 'Ad8c8s',
     difficulty: '高阶极化拉扯',
     coreTheme: '顶两对（AA88）vs 明三条 8 的终极拉扯！为什么进攻方依然高频 25% 小注，却绝不能拿 AK 打大注？',
@@ -591,7 +591,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
         '正确架构铁律：**翻牌高频极小注（25%–33%，频率 75%+）**！小注能让 BB 全部无 A 无 8 的高张、中口袋对（KK–99、77–22）痛苦弃牌或付小钱，而你的 AK/AQ 永远不会因为打大注而自我孤立撞死在明三条 8 上！',
         '一旦遇到 BB 在 A♦8♣8♠ 上 Check-Raise 或转河牌持续反攻，单对 Ax（哪怕 AK！）瞬间退化为中等抓鸡牌！',
       ],
-      transferRule: '记住「A/K 压低公对彩虹（A88r/K77r/A55r）」铁律：整体胜率归进攻方（高频 25% 小注），明三条坚果归防守方（强 Ax 严禁无脑打大注/超池，遇加注立刻清醒！）',
+      transferRule: '记住「A/K 压中低公对（A88/ATT/K77/A55）」铁律：整体胜率归进攻方（高频 25% 小注），明三条坚果归防守方（强 Ax 严禁无脑打大注/超池，遇加注立刻清醒；双色听花再套蓝框 3 句微调！）',
     },
     contexts: [
       {
@@ -863,7 +863,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     batch: 3,
     dayLabel: 'DAY 16',
     title: '两高一低连接听花面',
-    familyName: 'A/Q/J 两高一低双色家族（QJ4tt / QT5tt / JT4tt / AQ6tt / AJ5tt）',
+    familyName: 'Q/J 两高一低双色家族（QJ4tt / QT5tt / JT4tt / QJ8tt）',
     flop: 'QsJd4s',
     difficulty: '高频实战中枢',
     coreTheme: '两张相邻大牌（Q-J）+ 黑桃听花：顶两对 QJ + KT/T9 两头顺 + AK/AT/K9 强卡顺的高密度肉搏！',
@@ -875,7 +875,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
         '但对比 4-1（K♥Q♣J♥），这里翻牌**没有现成顺子**，且低牌 4 隔离了下游连接——因此进攻方的 **AA/KK/QQ/AQ/KQ/QJ** 依然保住了稳健的范围与坚果优势，非常适合用 **66%–75% 大尺度极化** 向海量听牌狠狠收税！',
         '手握黑桃 A（A♠）或黑桃 K（K♠）在此面价值爆表（因为 Q♠ 锁在桌上，A♠ 和 K♠ 掌控了全部顶级同花与高张顺抽）！',
       ],
-      transferRule: '看到 QJ4tt / QT5tt / JT4tt 两高一低听花面：无现成天顺，但听牌密度极高 → 进攻方用 66%–75% 大尺度极化保护并收听牌税，避开 25% 软绵绵小注（若高牌为 A 如 AK4tt/AQ5tt，则更偏高频小/中注压制）！',
+      transferRule: '看到 QJ4tt / QT5tt / JT4tt 两高一低听花面：无现成天顺，但听牌密度极高 → 进攻方用 66%–75% 大尺度极化保护并收听牌税，避开 25% 软绵绵小注（若头牌是 A 如 AK4tt/AQ5tt，请直接走 4-2 独立的高频小中注压制线）！',
     },
     contexts: [
       {
@@ -1149,7 +1149,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     batch: 3,
     dayLabel: 'DAY 17',
     title: '中离散双色听花面',
-    familyName: '中离散听花家族（T62tt / J52tt / T53tt / 952tt）',
+    familyName: 'Q~T 单高无天顺听花家族（T62tt / Q72tt / J63tt / T53tt）',
     flop: 'Tc6c2d',
     difficulty: '超对收税必修',
     coreTheme: '介于 952r 与 J97tt 之间的黄金中间态：零两头顺 + 纯草花听花 → 大超对与强顶对高效收税！',

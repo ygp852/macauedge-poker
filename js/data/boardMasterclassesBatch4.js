@@ -863,7 +863,7 @@ export const BOARD_MASTERCLASSES_BATCH4 = [
     batch: 4,
     dayLabel: 'DAY 22',
     title: '中公对干燥面',
-    familyName: '中低公对≤T 彩虹家族（TT4r / 993r / 882r / Q77r）',
+    familyName: '中公对 T/9 家族（TT4r / TT6tt / 993r / Q99tt）',
     flop: 'TsTd4c',
     difficulty: '公对三部曲中枢',
     coreTheme: '高公对（QQ5）与低公对（774）的黄金分水岭！双方共享 Tx 明三条，进攻方凭 AA–JJ 四大超对建立小注优势！',
@@ -875,7 +875,7 @@ export const BOARD_MASTERCLASSES_BATCH4 = [
         '因此单挑中进攻方依然采取 **高频率极小注（25%–33%，75%–85% 频率）**——用极低成本榨干 BB 海量无权益空气，同时不把 AA/KK/QQ/JJ 自我孤立送进 BB 的明三条 T 或 44 葫芦里！',
         '转牌 A/K/Q/J 高张落地时，进攻方的范围优势会再次爆发，二枪威慑力极强！',
       ],
-      transferRule: '中低公对（TT4r/993r/882r）口诀：双方共享明三条，进攻方独享大超对 → 翻牌 25%–33% 高频小注，遇加注高度尊重明三条与小葫芦！',
+      transferRule: '中公对 T/9（TT4/993/Q99）口诀：双方共享明三条，进攻方独享 AA–JJ 大超对 → 翻牌 25%–33% 高频小注，遇加注高度尊重明三条与小葫芦（若为双色听花则套用上方 3 句微调滤镜）！',
     },
     contexts: [
       {

@@ -11,7 +11,7 @@ export const BOARD_MASTERCLASSES_V2 = [
     familyName: '双色 A 带高牌家族（AK4tt / AQ5tt / AJ6tt / AT4tt）',
     flop: 'AsQh5s',
     difficulty: 'A高听花统治面',
-    coreTheme: '见 A 当大王打！与 Q♠J♦4♠ 截然不同：进攻方垄断 AA/QQ/AK/AQ 顶层坚果（2.3 倍压制），频率拉高至 75%–85%，主打小中注持续抽税！',
+    coreTheme: '见 A 当大王打！与 Q♠J♦4♠ 截然不同：进攻方垄断 AA/QQ/AK/AQ 顶层坚果（近 2 倍压制），频率拉高至 75%–85%，主打小中注持续抽税！',
     dnaLesson: {
       headline: '为什么把 A♠Q♥5♠ 从 Q♠J♦4♠ 里彻底拆出来？因为「头顶有 A」直接翻转了整条策略线！',
       points: [

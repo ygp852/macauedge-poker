@@ -511,14 +511,15 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                 ${stats.mistakes
                   .map((m) => {
                     const pArch = m.pickedId ? ARCHETYPE_MAP[m.pickedId] : null;
-                    let cArch = m.correctId ? ARCHETYPE_MAP[m.correctId] : null;
-                    if (!cArch && m.flop) {
+                    let cArch = null;
+                    if (m.flop) {
                       try {
                         cArch = classifyFlopTo25(m.flop).archetype;
                       } catch {
                         cArch = null;
                       }
                     }
+                    if (!cArch && m.correctId) cArch = ARCHETYPE_MAP[m.correctId] || null;
                     const pickedTxt = pArch ? `${pArch.dayLabel} ${pArch.title}` : m.pickedLabel;
                     const correctTxt = cArch ? `${cArch.dayLabel} ${cArch.title}` : m.correctLabel;
                     const cueTxt = cArch ? cArch.quickCue : m.cue;

@@ -1153,7 +1153,7 @@ export const BOARD_MASTERCLASSES_BATCH1 = [
     batch: 1,
     dayLabel: 'DAY 5',
     title: '公对子干燥面',
-    familyName: '高公对≥J 彩虹家族（QQ5r / KK4r / AA6r / JJ3r）',
+    familyName: '高公对 ≥J 家族（QQ5r / KK4r / KKJtt / AA6tt / JJ3r）',
     flop: 'QcQd5s',
     difficulty: '组合数学必修',
     coreTheme: '利用「组合急剧缩水」的数学真相：为何高频极小注统治公对子面，且三条在这里反要慢打！',
