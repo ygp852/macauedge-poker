@@ -16,7 +16,7 @@ import {
   runCustomRiverCalc,
   runParallelUniverseSim,
 } from '../engine/riverSim.js';
-import { escapeHtml, fmtSignedBB, renderCards } from './components.js';
+import { escapeHtml, fmtSignedBB, renderCards, renderRichText } from './components.js';
 
 const STORAGE_EXPLORED_KEY = 'macauedge_river_explored_v1';
 
@@ -484,7 +484,7 @@ export function createRiverLabController() {
           </label>
         </div>
 
-        <p class="rv-story">${escapeHtml(sc.story)}</p>
+        <p class="rv-story">${renderRichText(sc.story)}</p>
 
         <div class="rv-felt-grid">
           <div class="rv-felt-board">
@@ -535,7 +535,7 @@ export function createRiverLabController() {
                   <input type="checkbox" class="rv-funnel-cb" data-fid="${f.id}" ${checked ? 'checked' : ''} />
                   <div>
                     <div class="rv-fi-title">${escapeHtml(f.label)}</div>
-                    <div class="rv-fi-desc">${escapeHtml(f.desc)}</div>
+                    <div class="rv-fi-desc">${renderRichText(f.desc)}</div>
                   </div>
                 </label>
               `;
@@ -642,7 +642,7 @@ export function createRiverLabController() {
 
         <div class="rv-antitilt-box">
           <span class="rv-at-badge">⚡ 实战锚点</span>
-          <p>${escapeHtml(sc.antiTiltQuestion)}</p>
+          <p>${renderRichText(sc.antiTiltQuestion)}</p>
         </div>
       </section>
     `;

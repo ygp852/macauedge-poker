@@ -228,7 +228,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
 
       <section class="bb-card">
         <div class="bb-pr-title">🧭 4 大物理抽屉（0.5 秒靠花色/对子零交叉分流，彻底不串台！）</div>
-        <div class="dna-points" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px">
+        <div class="dna-points" style="margin-bottom:14px">
           <div class="dna-point">
             <span class="dp-num">抽屉1</span>
             <p><b>特殊规则面（4类 · 5.4%）</b>：公三条(1-1) + 单色同花(1-2～1-4) —— 换了游戏规则，最先单独拎出！</p>

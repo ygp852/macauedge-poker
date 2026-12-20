@@ -682,8 +682,8 @@ export const RIVER_SCENARIOS = [
         label: '面对 35% 温和薄注，单张 Qx/Jx 顶对中对极易跟注买单',
         defaultOn: true,
         desc: '打 34BB 像极了“试探/偷鸡”，对手的 KQ/QT/KJ/JT 几乎必跟；如果打 75% 重注反而会把 Jx 全打飞！',
-        onMult: { qx_jx: 1.2 },
-        offMult: { qx_jx: 0.8 },
+        onMult: { qx_jx: 1.2, strong_qx: 1.05 },
+        offMult: { qx_jx: 0.8, strong_qx: 0.9 },
         stickyMultOn: 1.2,
         stickyMultOff: 0.85,
       },
@@ -707,11 +707,20 @@ export const RIVER_SCENARIOS = [
         raiseRate: 0.75,
       },
       {
+        id: 'strong_qx',
+        name: '强顶对 KQ（面对大注仍高概率抓鸡）',
+        role: 'value',
+        color: '#38bdf8',
+        specs: 'KQs, KQo:0.7',
+        callRate: 0.9,
+        raiseRate: 0.0,
+      },
+      {
         id: 'qx_jx',
-        name: '单对 Qx / Jx / 77（薄价值核心提款机）',
+        name: '中弱单对 Qx / Jx（薄价值核心提款机）',
         role: 'medium',
         color: '#10b981',
-        specs: 'KQs, KQo:0.7, QTs, Q9s, KJs, KJo:0.5, JTs, J9s, AJs:0.6',
+        specs: 'QTs, Q9s, KJs, KJo:0.5, JTs, J9s, AJs:0.6',
         callRate: 0.78,
         raiseRate: 0.0,
       },
@@ -1021,8 +1030,8 @@ export const RIVER_SCENARIOS = [
     pot: 80,
     effStack: 120,
     heroBets: [
-      { id: 'bluff_75', label: '常规尺度转诈（75% 池 · 60BB）', shortLabel: '75% 转诈', frac: 0.75, color: '#f59e0b', foldMult: 1.0 },
-      { id: 'bluff_130', label: '超池转诈推全下（150% 池 · 120BB）', shortLabel: '150% 转诈推', frac: 1.5, color: '#f43f5e', foldMult: 1.35 },
+      { id: 'bluff_75', label: '常规尺度转诈（75% 池 · 60BB）', shortLabel: '75% 转诈', frac: 0.75, color: '#f59e0b', foldMult: 0.68 },
+      { id: 'bluff_150', label: '超池转诈推全下（150% 池 · 120BB）', shortLabel: '150% 转诈推', frac: 1.5, color: '#f43f5e', foldMult: 1.38 },
     ],
     story:
       '160BB 深筹 3-Bet 底池：翻前 BTN 开 3.5BB，BB 3-Bet 到 13BB，BTN 跟（池 26.5BB）；翻牌 Ks Qs 8d 你打 9BB 被跟（池 44.5BB）；转牌 4c 你打 18BB 被跟（入河底池 80BB，双方各投 40BB、各剩 120BB 后手）。河牌掉下 Jh 补齐 AT 天顺与 T9 顺子！BB 过牌后，你手里的一对 8 摊牌胜率已跌到谷底。对比 T♥8♥（一张 T 双重卡死 AT/T9 顺子）和 8♥6♥（一张 T 都不挡），看 10 万次模拟为什么阻断牌才是转诈核心！',
@@ -1042,9 +1051,9 @@ export const RIVER_SCENARIOS = [
     funnels: [
       {
         id: 'bb_folds_kx_qx',
-        label: '面对 130% 补顺超池全下，常规玩家会弃掉 72% 单对 Kx/Qx 与弱两对',
+        label: '面对 150% 补顺超池全下，常规玩家会弃掉大量单对 Kx/Qx 与弱两对',
         defaultOn: true,
-        desc: '河牌 J 补顺后，BTN 范围里有海量 AT/T9，常规玩家拿单对 K9/KT/QJ 在 130% 全下面前极度窒息。',
+        desc: '河牌 J 补顺后，BTN 范围里有海量 AT/T9，常规玩家拿单对 K9/KT/QJ 在 150% 全下面前极度窒息（但面对 75% 常规注仍常硬跟抓鸡）。',
         onMult: { pairs_2p: 1.0 },
         offMult: { pairs_2p: 1.0 },
         stickyMultOn: 0.92,
@@ -1070,10 +1079,10 @@ export const RIVER_SCENARIOS = [
     buckets: [
       {
         id: 'straights',
-        name: 'AT 天顺 / T9 顺子（手里一张 T 直接砍 25%+！）',
+        name: 'AT 天顺 / T9s 顺子与埋伏暗三（手里一张 T 直接砍 25%+ 顺子！）',
         role: 'nuts',
         color: '#f43f5e',
-        specs: 'ATs, ATo:0.55, T9s, T9o:0.35',
+        specs: 'ATs, ATo:0.55, T9s, JJ:0.35, 88:0.25',
         foldToBetRate: 0.0,
       },
       {
@@ -1082,7 +1091,7 @@ export const RIVER_SCENARIOS = [
         role: 'medium',
         color: '#10b981',
         specs: 'KJs:0.6, QJs:0.6, KTs:0.6, K9s, K7s, K6s, AQs:0.8, QTs:0.6, Q9s, J9s',
-        foldToBetRate: 0.68,
+        foldToBetRate: 0.66,
       },
       {
         id: 'weak_sd',

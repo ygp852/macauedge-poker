@@ -173,15 +173,34 @@ for (const q of BB_PREFLOP_QUIZ) {
   if (q.correct < 0 || q.correct >= q.options.length) fail(`Preflop quiz idx: ${q.id}`);
 }
 
-// 5. River Lab 12 Scenarios x all variants
+// 5. River Lab 12 Scenarios x all variants (using real defaultOn funnels!)
+const riverBestBySpot = {};
 for (const r of RIVER_SCENARIOS) {
-  const fVals = Object.fromEntries((r.funnels || []).map((fn) => [fn.id, fn.defaultVal]));
+  const fVals = Object.fromEntries((r.funnels || []).map((fn) => [fn.id, Boolean(fn.defaultOn)]));
   for (const v of r.heroVariants || []) {
     const fRes = buildVillainFunnelBuckets(r, fVals, v.cards);
     const acts = buildActionDistributions(r, fRes, fVals, true);
     const sim = runParallelUniverseSim(acts, 1000, 12345);
     if (!fRes || fRes.totalCombos <= 0 || !sim?.results?.length) fail(`River sim failed: ${r.id}/${v.cards}`);
+    const byId = Object.fromEntries(sim.results.map((x) => [x.id, x.exactEvBB]));
+    riverBestBySpot[`${r.id}:${v.cards}`] = { bestId: sim.bestId, byId };
   }
+}
+// Key teaching-direction sanity checks (prevents title vs math contradictions!)
+if (riverBestBySpot['rv-1:Kh Qc']?.bestId !== 'fold' || riverBestBySpot['rv-1:Kd Qs']?.bestId !== 'call') {
+  fail('River rv-1 blocker flip broken');
+}
+if (riverBestBySpot['rv-3:Kd Kc']?.bestId !== 'fold' || riverBestBySpot['rv-3:9s 9c']?.bestId !== 'call') {
+  fail('River rv-3 KK fold vs 99 call broken');
+}
+if (riverBestBySpot['rv-8:Qd Js']?.bestId !== 'bet_35' || riverBestBySpot['rv-8:Qs Td']?.bestId === 'bet_75') {
+  fail('River rv-8 thin value sizing order broken');
+}
+if (riverBestBySpot['rv-11:Ah 9c']?.bestId === 'give_up' || riverBestBySpot['rv-11:As 9c']?.bestId !== 'give_up') {
+  fail('River rv-11 Ah vs As blocker flip broken');
+}
+if (riverBestBySpot['rv-12:Th 8h']?.bestId !== 'bluff_150' || riverBestBySpot['rv-12:8h 6h']?.bestId !== 'give_up') {
+  fail(`River rv-12 T8 jam vs 86 check broken: ${JSON.stringify([riverBestBySpot['rv-12:Th 8h'], riverBestBySpot['rv-12:8h 6h']])}`);
 }
 
 // 6. Parser, 25-class routing & renderRichText beautifier tests

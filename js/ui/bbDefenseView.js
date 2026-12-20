@@ -426,7 +426,7 @@ export function createBbDefenseController() {
           </div>
         </div>
 
-        <div class="dna-points" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div class="dna-points dna-points-3col">
           ${board.coreLogic
             .map(
               (pt, idx) => `

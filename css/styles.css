@@ -1106,6 +1106,7 @@ button {
 .wetness-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
 
 .dna-points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.dna-points.dna-points-3col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .dna-point {
   display: flex;
   gap: 10px;
