@@ -102,7 +102,7 @@ const RAW_ARCHETYPES_25 = [
     id: 'flop_qt8r',
     repFlop: 'QdTc8s',
     group: 'rainbow',
-    rule: '非 A 高彩虹面，最高牌在 K–T 且翻牌存在天顺（跨度 ≤ 4，如 KJT/QT8/J98/T97r）',
+    rule: '非 A/KQ 彩虹面，最高牌在 K–T 且翻牌存在天顺（跨度 ≤ 4，如 KJT/QT8/J98/T97r；KQJ/KQT/KQ9r 归 3-1）',
     quickCue: '彩虹 + K~T高 + 天顺面',
   },
   {
@@ -164,8 +164,8 @@ const RAW_ARCHETYPES_25 = [
     id: 'flop_qj4tt',
     repFlop: 'QsJd4s',
     group: 'twotone',
-    rule: 'Q/J 高双色面，恰好 2 张高牌(Q/J/T) + 1 张低牌，且翻牌绝对无天顺（跨度 ≥ 5，如 QJ4 / QT5 / JT4 / QJ6 双色；QJ8/QT8/JT9 等带天顺的归 4-8）',
-    quickCue: '双色 + Q/J两高 + 无天顺',
+    rule: '不含 A/K 的双色面，恰好 2 张 Q/J/T 高牌 + 1 张低牌，且翻牌绝对无天顺（跨度 ≥ 5，如 QJ4 / QT5 / JT4 / QJ6 双色；QJ8/QT8/JT9 等带天顺的归 4-8）',
+    quickCue: '双色 + Q~T两高 + 无天顺',
   },
   {
     id: 'flop_t62tt',
@@ -339,7 +339,7 @@ export function classifyFlopTo25(flopInput) {
         steps.push(`② K~T 中高区（无天顺）：最高牌为 K 且翻牌无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
       } else if (broadwayCount === 2) {
         id = 'flop_qj4tt';
-        steps.push(`② K~T 中高区（无天顺）：Q/J 两高牌(${rankNames[0]}${rankNames[1]})配一低牌且无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
+        steps.push(`② K~T 中高区（无天顺）：Q~T 两高牌(${rankNames[0]}${rankNames[1]})配一低牌且无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
       } else {
         id = 'flop_t62tt';
         steps.push(`② K~T 中高区（无天顺）：Q~T 单高且翻牌无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);

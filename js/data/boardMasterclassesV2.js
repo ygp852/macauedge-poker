@@ -7,7 +7,7 @@ export const BOARD_MASTERCLASSES_V2 = [
   {
     id: 'flop_aq5tt',
     dayLabel: '4-2',
-    title: '双色·A带高牌（A+高+低）',
+    title: '双色·A带一高（A+高+低）',
     familyName: '双色 A 带高牌家族（AK4tt / AQ5tt / AJ6tt / AT4tt）',
     flop: 'AsQh5s',
     difficulty: 'A高听花统治面',
@@ -20,7 +20,7 @@ export const BOARD_MASTERCLASSES_V2 = [
         '单挑策略彻底区别于 QJ4tt：UTG 无需被迫大量过牌，而是可以 **75%–85% 高频用 25%–33% 小注**（或混入部分 66% 强保护）持续向大盲的弱 Ax、Qx 与听花抽税！',
         '但绝不能轻视隐藏地雷：大盲单挑平跟范围里拥有全部 **55 暗三、A5s / Q5s 两对、K♠x♠/J♠T♠ 强听花 + 顺听（KJ/KT/JT）**——一旦大盲在双色 A 高面过牌加注，弱 Ax 绝不可无脑推全下！',
       ],
-      transferRule: '记住「双色·A带高牌（AK4/AQ5/AJ6/AT4tt）」：只要头牌是 A 且带一张 T+ 高牌，就是进攻方绝对统治面！高频小中注压榨对手 Qx/Jx/弱 A，只在 4 人多人池收紧到强 Ax/两对+/顶级听花！',
+      transferRule: '记住「双色·A带一高（AK4/AQ5/AJ6/AT4tt）」：只要头牌是 A 且带一张 T+ 高牌，就是进攻方绝对统治面！高频小中注压榨对手 Qx/Jx/弱 A，只在 4 人多人池收紧到强 Ax/两对+/顶级听花！',
     },
     contexts: [
       {
@@ -193,7 +193,7 @@ export const BOARD_MASTERCLASSES_V2 = [
     quiz: [
       {
         type: '结构对比',
-        question: '为什么在 25 类终极体系里，必须把 A♠Q♥5♠（双色·A带高牌）从 Q♠J♦4♠（双色·Q/J两高一低）里单独拆出来？',
+        question: '为什么在 25 类终极体系里，必须把 A♠Q♥5♠（双色·A带一高）从 Q♠J♦4♠（双色·Q~T两高无天顺）里单独拆出来？',
         options: [
           { id: 'a', text: '因为 A♠Q♥5♠ 是彩虹面，Q♠J♦4♠ 是双色面', correct: false },
           { id: 'b', text: '因为头牌有 A 后，没有任何超牌压顶，UTG 坚果占比暴涨至近 2.3 倍，策略从 55% 极化大注直接切换为 75%–85% 高频小中注压制', correct: true },

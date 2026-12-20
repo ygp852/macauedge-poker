@@ -859,7 +859,7 @@ export const BB_POSTFLOP_BOARDS_13_24 = [
     boardId: 'flop_aq5tt',
     dayLabel: '4-2',
     flop: 'AsQh5s',
-    title: '双色·A带高牌（A+高+低）',
+    title: '双色·A带一高（A+高+低）',
     bbStatus: '劣势止损面',
     bbStatusKind: 'disadv',
     coreLogic: [
