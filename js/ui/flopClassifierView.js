@@ -229,11 +229,11 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
           </div>
           <div class="dna-point">
             <span class="dp-num">抽屉3</span>
-            <p><b>非公对·彩虹面（6类 · 31.1%）</b>：超整齐 <b>3 层 × 2</b>（A/双顶高 → K~T 干/连 → ≤9 干/连），30 秒背死！</p>
+            <p><b>非公对·彩虹面（6类 · 31.1%）</b>：超整齐 <b>3 层 × 2</b>（A/双顶高 → K~T 无天顺/天顺面 → ≤9 无天顺/天顺面），30 秒背死！</p>
           </div>
           <div class="dna-point">
             <span class="dp-num">抽屉4</span>
-            <p><b>非公对·双色听花（9类 · 46.6%）</b>：多高/K高(4-1～4-3) → A高两低(4-4/4-5) → Q~7(4-6/4-7) → ≤9低连(4-8/4-9)。</p>
+            <p><b>非公对·双色听花（9类 · 46.6%）</b>：三高天顺/两高/其余K高(4-1～4-3) → A高两低(4-4/4-5) → Q~7天顺/无天顺(4-6/4-7) → ≤9纯低/轮子天顺(4-8/4-9)。</p>
           </div>
         </div>
 

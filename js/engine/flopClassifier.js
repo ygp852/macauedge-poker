@@ -98,18 +98,18 @@ const RAW_ARCHETYPES_24 = [
     title: '中低单色连接极湿面',
     group: 'monotone',
     groupLabel: '单色同花（3类）',
-    rule: '三张同花色，最高牌 ≤ J，且三张紧密连接（极差 ≤ 4，如 J98/986/765 单色）',
-    quickCue: '单色 + 最高牌≤J + 紧连(跨度≤4)',
+    rule: '三张同花色，最高牌 ≤ J 且翻牌已有天顺可能（跨度 ≤ 4，如 J98/986/765 单色，甚至可成同花顺）',
+    quickCue: '单色 + ≤J + 天顺面',
   },
   {
     id: 'flop_t73sss',
     dayLabel: 'DAY 6',
     repFlop: 'Ts7s3s',
-    title: '单色同花面（中低离散）',
+    title: '单色同花面（中低无天顺）',
     group: 'monotone',
     groupLabel: '单色同花（3类）',
-    rule: '三张同花色，最高牌 ≤ J，且牌面离散（极差 ≥ 5，如 T73/J62/952 单色）',
-    quickCue: '单色 + 最高牌≤J + 离散(跨度≥5)',
+    rule: '三张同花色，最高牌 ≤ J 且翻牌绝对 0 天顺（跨度 ≥ 5，如 T73/J62/952 单色）',
+    quickCue: '单色 + ≤J + 无天顺',
   },
   // Group: Unpaired Rainbow (6)
   {
@@ -139,8 +139,8 @@ const RAW_ARCHETYPES_24 = [
     title: '中高连接彩虹面',
     group: 'rainbow',
     groupLabel: '非公对彩虹（6类）',
-    rule: '非 A 高彩虹面，最高牌在 K–T 且三张连接紧凑（极差 ≤ 4，如 KJT/QT8/J98/T97r）',
-    quickCue: '彩虹 + K~T高 + 顺子紧连(跨度≤4)',
+    rule: '非 A 高彩虹面，最高牌在 K–T 且翻牌存在天顺（跨度 ≤ 4，如 KJT/QT8/J98/T97r）',
+    quickCue: '彩虹 + K~T高 + 天顺面',
   },
   {
     id: 'flop_k94r',
@@ -149,8 +149,8 @@ const RAW_ARCHETYPES_24 = [
     title: '干燥静态高牌面',
     group: 'rainbow',
     groupLabel: '非公对彩虹（6类）',
-    rule: '其余 K / Q / J / T 高离散彩虹面（极差 ≥ 5，如 K94r / Q72r / J63r / T52r）',
-    quickCue: '彩虹 + K~T高 + 离散(跨度≥5)',
+    rule: '其余 K / Q / J / T 高彩虹面，翻牌绝对无天顺（跨度 ≥ 5，如 K94r / Q72r / J63r / T52r）',
+    quickCue: '彩虹 + K~T高 + 无天顺',
     bucketNotes: [
       { tag: '双高彩虹（如 KJ5/KT4/QJ4/JT4 虹）', tip: '两张 T+ 高牌带来大量顺听与顶对碰撞 → 比纯干 K94r 略降无脑小注频率，可混入更多 50%–66% 中大注两极化。' },
       { tag: 'J/T 单高彩虹（如 J62/T52 虹）', tip: '最高牌仅 J/T，大盲范围贴合度更好 → 加注方比 K72r 多过牌约 10% 弱空气，大盲 XR 空间略大。' },
@@ -163,8 +163,8 @@ const RAW_ARCHETYPES_24 = [
     title: '纯低连接彩虹面',
     group: 'rainbow',
     groupLabel: '非公对彩虹（6类）',
-    rule: '无对子彩虹面，最高牌 ≤ 9，且三张紧密连接（极差 ≤ 4，如 986r / 875r / 765r / 542r）',
-    quickCue: '彩虹 + 最高牌≤9 + 紧连(跨度≤4)',
+    rule: '无对子彩虹面，最高牌 ≤ 9 且翻牌存在天顺（跨度 ≤ 4，如 986r / 875r / 765r / 542r）',
+    quickCue: '彩虹 + ≤9纯低 + 天顺面',
   },
   {
     id: 'flop_952r',
@@ -173,8 +173,8 @@ const RAW_ARCHETYPES_24 = [
     title: '低离散干燥彩虹面',
     group: 'rainbow',
     groupLabel: '非公对彩虹（6类）',
-    rule: '无对子彩虹面，最高牌 ≤ 9，且牌面离散干燥（极差 ≥ 5，如 952r / 842r / 732r）',
-    quickCue: '彩虹 + 最高牌≤9 + 离散(跨度≥5)',
+    rule: '无对子彩虹面，最高牌 ≤ 9 且翻牌绝对无天顺（跨度 ≥ 5，如 952r / 842r / 732r）',
+    quickCue: '彩虹 + ≤9纯低 + 无天顺',
   },
   // Group: Unpaired Two-Tone (9)
   {
@@ -184,8 +184,8 @@ const RAW_ARCHETYPES_24 = [
     title: '三张高牌连接双色面',
     group: 'twotone',
     groupLabel: '非公对双色听花（9类）',
-    rule: '无对子双色听花面，三张全部是 T+ 高牌（AKQ/AKJ/KQJ/QJT/AJT 双色）',
-    quickCue: '双色 + 3 张全部 ≥ T',
+    rule: '无对子双色听花面，三张全部 ≥ T，100% 必带大牌天顺（如 AKQ/AKJ/KQJ/QJT/AJT 双色）',
+    quickCue: '双色 + 3张≥T（必有天顺）',
   },
   {
     id: 'flop_a54tt',
@@ -242,8 +242,8 @@ const RAW_ARCHETYPES_24 = [
     title: '湿润中低连接双色面',
     group: 'twotone',
     groupLabel: '非公对双色听花（9类）',
-    rule: '双色面单高牌 Q/J/T（次高 ≤ 9），且三张连接紧凑（极差 ≤ 4，如 Q98/J97/T86tt）',
-    quickCue: '双色 + Q/J/T单高 + 顺子紧连(跨度≤4)',
+    rule: '双色面单高牌 Q/J/T（次高 ≤ 9），且翻牌存在天顺（跨度 ≤ 4，如 Q98/J97/T86tt）',
+    quickCue: '双色 + Q/J/T单高 + 天顺面',
   },
   {
     id: 'flop_542tt',
@@ -252,8 +252,8 @@ const RAW_ARCHETYPES_24 = [
     title: '超低轮子连接双色面',
     group: 'twotone',
     groupLabel: '非公对双色听花（9类）',
-    rule: '无对子双色听花面，最高牌 ≤ 6（全部 6 高以下超低轮子面，如 654/542/632tt）',
-    quickCue: '双色 + 最高牌 ≤ 6（超低轮子）',
+    rule: '无对子双色听花面，最高牌 ≤ 6（100% 全是轮子天顺面，如 654/542/632tt）',
+    quickCue: '双色 + ≤6 轮子天顺',
   },
   {
     id: 'flop_876tt',
@@ -262,8 +262,8 @@ const RAW_ARCHETYPES_24 = [
     title: '纯低连接双色面',
     group: 'twotone',
     groupLabel: '非公对双色听花（9类）',
-    rule: '双色面最高牌在 9/8/7，且三张连接紧凑（极差 ≤ 4，如 986/876/764/754tt）',
-    quickCue: '双色 + 9/8/7高 + 紧连(跨度≤4)',
+    rule: '双色面最高牌在 9/8/7 且翻牌存在天顺（跨度 ≤ 4，如 986/876/764/754tt）',
+    quickCue: '双色 + 9~7纯低 + 天顺面',
   },
   {
     id: 'flop_t62tt',
@@ -272,8 +272,8 @@ const RAW_ARCHETYPES_24 = [
     title: '中离散双色听花面',
     group: 'twotone',
     groupLabel: '非公对双色听花（9类）',
-    rule: '其余 Q～7 高离散双色听花面（单高或纯低且极差 ≥ 5，如 Q72/J63/T62/952/842tt）',
-    quickCue: '双色 + Q~7高 + 离散(跨度≥5)',
+    rule: '其余 Q～7 高双色听花面，翻牌绝对无天顺（单高或纯低且跨度 ≥ 5，如 Q72/J63/T62/952/842tt）',
+    quickCue: '双色 + Q~7高 + 无天顺',
     bucketNotes: [
       { tag: '底牌紧连半湿（如 Q87/J76/T65 双色）', tip: '总跨度虽 ≥5，但下两张紧连 + 听花很湿 → 加注方收紧垃圾 C-bet，面对大盲 XR 别轻敌。' },
       { tag: '9–7 高中低离散（如 962/842/742 双色）', tip: '最高牌 ≤9，大盲中小对与两对占比明显升高 → 加注方多过牌控池，大盲反击可比 Q/J 高面更积极。' },
@@ -359,10 +359,10 @@ export function classifyFlopTo24(flopInput) {
       steps.push(`② 高度判定：最高牌 ${rankNames[0]} ≥ Q → 归入 ${archLabel(id)}`);
     } else if (span <= 4) {
       id = 'flop_986ccc';
-      steps.push(`② 连接度判定：最高牌 ${rankNames[0]} ≤ J 且紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
+      steps.push(`② 天顺判定：最高牌 ${rankNames[0]} ≤ J 且翻牌已有天顺（跨度 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
     } else {
       id = 'flop_t73sss';
-      steps.push(`② 连接度判定：最高牌 ${rankNames[0]} ≤ J 且离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
+      steps.push(`② 天顺判定：最高牌 ${rankNames[0]} ≤ J 且翻牌无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
     }
   } else if (suitTexture === 'rainbow') {
     steps.push(`① 进抽屉 3（非公对·彩虹面）：点数 ${rankNames.join('-')}（极差跨度 = ${span}）`);
@@ -378,24 +378,24 @@ export function classifyFlopTo24(flopInput) {
     } else if (rHi >= 8) {
       if (span <= 4) {
         id = 'flop_qt8r';
-        steps.push(`② 第二层(K~T中高)：紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
+        steps.push(`② 第二层(K~T中高)：翻牌有天顺（跨度 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
       } else {
         id = 'flop_k94r';
-        steps.push(`② 第二层(K~T中高)：离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
+        steps.push(`② 第二层(K~T中高)：翻牌无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
       }
     } else if (span <= 4) {
       id = 'flop_765r';
-      steps.push(`② 第三层(≤9纯低)：紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
+      steps.push(`② 第三层(≤9纯低)：翻牌有天顺（跨度 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
     } else {
       id = 'flop_952r';
-      steps.push(`② 第三层(≤9纯低)：离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
+      steps.push(`② 第三层(≤9纯低)：翻牌无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
     }
   } else {
     // Unpaired Two-Tone
-    steps.push(`① 进抽屉 4（非公对·双色听花面）：点数 ${rankNames.join('-')}（高牌 T+ 数量 = ${broadwayCount}，极差 = ${span}）`);
+    steps.push(`① 进抽屉 4（非公对·双色听花面）：点数 ${rankNames.join('-')}（高牌 T+ 数量 = ${broadwayCount}，跨度 = ${span}）`);
     if (broadwayCount === 3) {
       id = 'flop_kqjtt';
-      steps.push(`② 多高大牌：三张全部 ≥ T → 归入 ${archLabel(id)}`);
+      steps.push(`② 多高大牌：三张全部 ≥ T（100% 必有大牌天顺）→ 归入 ${archLabel(id)}`);
     } else if (rHi === 11) {
       id = 'flop_kt6tt';
       steps.push(`② K 高单列：最高牌为 K 且非三高牌 → 归入 ${archLabel(id)}`);
@@ -405,28 +405,28 @@ export function classifyFlopTo24(flopInput) {
     } else if (rHi === 12) {
       if (rMid <= 4 || rMid - rLo <= 2) {
         id = 'flop_a54tt';
-        steps.push(`② A 高两低：低牌(${rankNames[1]}${rankNames[2]})落轮子区(≤6)或紧连(差≤2) → 归入 ${archLabel(id)}`);
+        steps.push(`② A 高两低：低牌(${rankNames[1]}${rankNames[2]})落轮子区(≤6)或连低(差≤2) → 归入 ${archLabel(id)}`);
       } else {
         id = 'flop_a73tt';
-        steps.push(`② A 高两低：两低牌离散(${rankNames[1]}-${rankNames[2]} 差=${rMid - rLo}≥3) → 归入 ${archLabel(id)}`);
+        steps.push(`② A 高两低：两低牌无连干面(${rankNames[1]}-${rankNames[2]} 差=${rMid - rLo}≥3) → 归入 ${archLabel(id)}`);
       }
     } else if (rHi >= 8) {
       if (span <= 4) {
         id = 'flop_j97tt';
-        steps.push(`② Q~T 单高：紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
+        steps.push(`② Q~T 单高：翻牌有天顺（跨度 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
       } else {
         id = 'flop_t62tt';
-        steps.push(`② Q~7 离散：离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
+        steps.push(`② Q~7 常规：翻牌无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
       }
     } else if (rHi <= 4) {
       id = 'flop_542tt';
-      steps.push(`② ≤9 纯低连接：超低轮子区（最高牌 ${rankNames[0]} ≤ 6）→ 归入 ${archLabel(id)}`);
+      steps.push(`② ≤9 低牌天顺：最高牌 ${rankNames[0]} ≤ 6（100% 轮子天顺面）→ 归入 ${archLabel(id)}`);
     } else if (span <= 4) {
       id = 'flop_876tt';
-      steps.push(`② ≤9 纯低连接：9~7 高且紧连（极差 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
+      steps.push(`② ≤9 低牌天顺：9~7 纯低且有天顺（跨度 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
     } else {
       id = 'flop_t62tt';
-      steps.push(`② Q~7 离散：9~7 高且离散（极差 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
+      steps.push(`② Q~7 常规：9~7 高且无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
     }
   }
 
