@@ -863,7 +863,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     batch: 3,
     dayLabel: 'DAY 16',
     title: '两高一低连接听花面',
-    familyName: 'Q/J 两高一低双色家族（QJ4tt / QT5tt / JT4tt / QJ8tt）',
+    familyName: 'Q/J 两高无天顺双色家族（QJ4tt / QT5tt / JT4tt / QJ6tt）',
     flop: 'QsJd4s',
     difficulty: '高频实战中枢',
     coreTheme: '两张相邻大牌（Q-J）+ 黑桃听花：顶两对 QJ + KT/T9 两头顺 + AK/AT/K9 强卡顺的高密度肉搏！',
@@ -1154,7 +1154,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     difficulty: '超对收税必修',
     coreTheme: '介于 952r 与 J97tt 之间的黄金中间态：零两头顺 + 纯草花听花 → 大超对与强顶对高效收税！',
     dnaLesson: {
-      headline: '为什么 4-8（T♣6♣2♦）看起来跟 4-7（J♥9♥7♣）都是中牌双色面，打法却更接近 3-5（9♦5♣2♠）？',
+      headline: '为什么 4-7（T♣6♣2♦）看起来跟 4-8（J♥9♥7♣）都是中牌双色面，打法却更接近 3-5（9♦5♣2♠）？',
       points: [
         '关键结构洞察：**零自然两头顺听牌！** 10-6-2 之间各隔 3 张牌，牌库里没有任何一手牌在翻牌拿到两头顺（只有极少 98/87/97/54/43 弱卡顺）！唯一的动态威胁就是**草花同花听牌 + 高张补牌**！',
         '这让进攻方的 **AA/KK/QQ/JJ 四组大超对 + AT/KT/QT/JT 强顶对** 依然拥有极高的权益稳定性（绝不像在 J97tt 或 876tt 上那样四面楚歌）！',
@@ -1179,7 +1179,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
         sizing: '50%–66% 中大尺度（或 33% 混合）',
         rangeAdvText: 'UTG 显著领先（AA/KK/QQ/JJ/TT/ATs/KTs/QTs/JTs 全员领跑！）',
         nutAdvText: 'UTG 略占优（拥有 TT/66 + 大超对；BB 仅有 66/22/T6s，且 0 顺子！）',
-        teacherExplain: '对比 4-7（J97tt UTG 被 BB 坚果反压）与本类实时数据：把连接度去掉变成 T♣6♣2♦ 后，BB 瞬间失去了所有顺子和中低两对，UTG 整体胜率大涨到 **~60%**！UTG 用 50%–66% 中大尺度高效向草花听牌与弱 Tx/6x 收费！',
+        teacherExplain: '对比 4-8（J97tt UTG 被 BB 坚果反压）与本类实时数据：把连接度去掉变成 T♣6♣2♦ 后，BB 瞬间失去了所有顺子和中低两对，UTG 整体胜率大涨到 **~60%**！UTG 用 50%–66% 中大尺度高效向草花听牌与弱 Tx/6x 收费！',
         macauExploit: '对抗澳门玩家，在 T♣6♣2♦ 上你拿 AA/KK/QQ/JJ/AT/KT 直接打 60%–75%，老板拿着任意草花听牌、Tx、6x、77–99 全会跟注送价值！',
       },
       {
@@ -1362,7 +1362,7 @@ export const BOARD_MASTERCLASSES_BATCH3 = [
     quiz: [
       {
         type: '⚖️ 三大中低牌对比',
-        question: '对比 4-7（J♥9♥7♣）、3-5（9♦5♣2♠）与 4-8（T♣6♣2♦），同样是 UTG vs BB (150BB)，为什么 UTG 在 T♣6♣2♦ 上依然拥有 ~60% 的显著范围胜率，远强于在 J♥9♥7♣ 上？',
+        question: '对比 4-8（J♥9♥7♣）、3-5（9♦5♣2♠）与 4-7（T♣6♣2♦），同样是 UTG vs BB (150BB)，为什么 UTG 在 T♣6♣2♦ 上依然拥有 ~60% 的显著范围胜率，远强于在 J♥9♥7♣ 上？',
         board: 'Tc6c2d',
         options: [
           { id: 'a', text: '因为 T♣6♣2♦ 三张牌完全离散、零现成顺子且零两头顺听牌，BB 失去了中低连接面的顺子与密集两对武器，UTG 独占的 AA–JJ 大超对与强 Tx 重夺主导权！', correct: true },

@@ -136,7 +136,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
     const visibleArchs =
       state.mapGroup === 'all'
         ? FLOP_ARCHETYPES_25
-        : state.mapGroup === 'big6'
+        : state.mapGroup === 'big5'
           ? FLOP_ARCHETYPES_25.filter((a) => a.isBigBucket)
           : FLOP_ARCHETYPES_25.filter((a) => a.drawerId === state.mapGroup);
 
@@ -243,7 +243,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
           </div>
           <div class="dna-point">
             <span class="dp-num">抽屉4</span>
-            <p><b>非公对·双色听花（11类 · 46.6%）</b>：三高天顺 + 全部A高三类归拢 + 其余K高(4-1～4-5) → Q~T三类(4-6～4-8) → ≤9纯低三类与彩虹对称(4-9～4-11)。</p>
+            <p><b>非公对·双色听花（11类 · 46.6%）</b>：三高天顺 + 全部A高(4-1～4-4) → <b>K~T 天顺优先</b>（无天顺3档 4-5～4-7 vs 统一天顺 4-8）→ <b>≤9 纯低与彩虹对称</b>(4-9～4-11)。</p>
           </div>
         </div>
 
@@ -251,7 +251,7 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
           <div class="fc-lk-head">
             <span>🔍 <b>任意翻牌归属查询器</b>（随手输 3 张牌，立刻看它归哪一类 + 判定步骤）</span>
             <div class="fc-lk-presets">
-              ${['TsTd9c', 'Qh8h7c', 'KdJh5c', 'Ah7h7c', 'AsKh4s', 'Qh8d3c']
+              ${['QsJd8s', 'TsTd9c', 'Qh8h7c', 'KdJh5c', 'Ah7h7c', 'AsKh4s']
                 .map((code) => `<button class="btn-sm" data-lkpreset="${code}">${code}</button>`)
                 .join('')}
             </div>
@@ -310,14 +310,14 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
         </div>
 
         ${
-          state.mapGroup === 'big6'
+          state.mapGroup === 'big5'
             ? `
               <div class="fc-nuance-live" style="margin-bottom:12px">
                 <div class="fc-nl-head">
-                  <span class="fc-big-badge">⚡ 6 大桶记忆备忘</span>
-                  <b>升级 25 类并拆清两大裂痕后，全套仅剩这 6 个大桶（占 51.7%）需要记住「桶内微调方向」</b>
+                  <span class="fc-big-badge">⚡ 5 大桶记忆备忘</span>
+                  <b>把双色 K~T 天顺彻底归拢后，全套仅剩这 5 个大桶（占 47.3%）需要记住「桶内微调方向」</b>
                 </div>
-                <div class="fc-nl-body">其余 19 个纯净桶结构高度一致，直接按母版打即可；公对子抽屉全部 4 类遇到双色听花时统一套用「💧 3 句听花滤镜」！</div>
+                <div class="fc-nl-body">其余 20 个纯净桶（含 4-6 QJ4tt 无天顺！）结构高度一致，直接按母版打即可；公对子抽屉全部 4 类遇到双色听花时统一套用「💧 3 句听花滤镜」！</div>
               </div>
             `
             : state.mapGroup === 'paired'
@@ -375,8 +375,8 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
         <div class="fc-deal-stage">
           <div class="fc-ds-label">
             ${
-              state.drillGroup === 'big6'
-                ? '⚡ 专练 6 大桶微调变体 —— 判断它归入哪一类，并记牢金色微调方向！'
+              state.drillGroup === 'big5'
+                ? '⚡ 专练 5 大桶微调变体 —— 判断它归入哪一类，并记牢金色微调方向！'
                 : '发牌员刚翻出这 3 张翻牌（按真实 22,100 副牌概率随机发出）—— 3 秒内把它放进对应的记忆抽屉！'
             }
           </div>

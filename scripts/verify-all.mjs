@@ -192,6 +192,11 @@ if (classifyFlopTo25('10s 9h 4d').archetype.id !== 'flop_k94r') fail('classify 1
 if (classifyFlopTo25('K♠9♥4♦').archetype.id !== 'flop_k94r') fail('classify K♠9♥4♦ failed');
 if (classifyFlopTo25('AsQh5s').archetype.id !== 'flop_aq5tt') fail('classify AsQh5s -> flop_aq5tt failed');
 if (classifyFlopTo25('9s5s2d').archetype.id !== 'flop_952tt') fail('classify 9s5s2d -> flop_952tt failed');
+if (classifyFlopTo25('QsJd8s').archetype.id !== 'flop_j97tt') fail('classify QsJd8s -> 4-8 flop_j97tt (straight-first!) failed');
+if (classifyFlopTo25('JsTd9s').archetype.id !== 'flop_j97tt') fail('classify JsTd9s -> 4-8 flop_j97tt (straight-first!) failed');
+if (classifyFlopTo25('KsQd9s').archetype.id !== 'flop_j97tt') fail('classify KsQd9s -> 4-8 flop_j97tt (straight-first!) failed');
+if (classifyFlopTo25('QsJd4s').archetype.id !== 'flop_qj4tt') fail('classify QsJd4s -> 4-6 flop_qj4tt (no-straight) failed');
+if (classifyFlopTo25('KdTd6c').archetype.id !== 'flop_kt6tt') fail('classify KdTd6c -> 4-5 flop_kt6tt (no-straight) failed');
 if (classifyFlopTo25('KhKdJh').archetype.id !== 'flop_qq5r') fail('classify KhKdJh -> pure-digit 2-1 flop_qq5r failed');
 if (!classifyFlopTo25('KhKdJh').pairedFlushNote) fail('KhKdJh missing pairedFlushNote');
 if (classifyFlopTo25('QcQd5s').pairedFlushNote) fail('QcQd5s rainbow should not have pairedFlushNote');

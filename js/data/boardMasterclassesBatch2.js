@@ -1432,7 +1432,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
     batch: 2,
     dayLabel: 'DAY 12',
     title: 'K高连接双色听花面',
-    familyName: '非三高 K 高双色家族（KT6tt / KQ4tt / KJ7tt / K94tt / K72tt）',
+    familyName: 'K 高无天顺双色家族（KT6tt / KQ4tt / KJ5tt / K94tt / K72tt）',
     flop: 'KdTd6c',
     difficulty: '澳门高频决战面',
     coreTheme: '澳门 50/100 实战最高频的大底池制造机！综合考验「尺度两极化 + 听牌收税 + 双杀转牌 Q♦」',

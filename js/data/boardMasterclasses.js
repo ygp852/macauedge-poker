@@ -300,7 +300,7 @@ export const BOARD_MASTERCLASSES_BATCH1 = [
     batch: 1,
     dayLabel: 'DAY 2',
     title: '湿润中低连接双色面',
-    familyName: 'Q~T 单高紧连双色家族（J97tt / Q98tt / T86tt / J87tt）',
+    familyName: 'K~T 中高天顺双色家族（J97tt / QJ8tt / QT8tt / JT9tt / KQ9tt / T86tt）',
     flop: 'Jh9h7c',
     difficulty: '半职业分水岭',
     coreTheme: '防守方反夺坚果优势！学会在这里「高频过牌超对」，是摆脱业余亏损的最大跃迁',

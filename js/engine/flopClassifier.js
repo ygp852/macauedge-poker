@@ -153,8 +153,8 @@ const RAW_ARCHETYPES_25 = [
     id: 'flop_kt6tt',
     repFlop: 'KdTd6c',
     group: 'twotone',
-    rule: '非三高牌的全部 K 高双色听花面（如 KT6/KJ5/KQ4/K94/K83/K72 双色）',
-    quickCue: '双色 + 其余K高(非三高)',
+    rule: 'K 高双色听花面，且翻牌绝对无天顺（跨度 ≥ 5，如 KT6/KJ5/KQ4/K94/K72 双色；KQ9/KJ9/KT9 等带天顺的归 4-8）',
+    quickCue: '双色 + K高 + 无天顺',
     bucketNotes: [
       { tag: 'K 带两低干面（如 K72/K83 双色）', tip: '更像「带听花的 K94r」而非湿面 → 加注方 C-bet 频率明显高于母版，主打 33% 小注压榨。' },
       { tag: 'K 带两低连张（如 K87/K76/K65 双色）', tip: '底牌踩在大盲连张暗三/两对/顺听区 → 少打垃圾 C-bet，中强 Kx 面对大盲 XR 需更谨慎。' },
@@ -164,28 +164,25 @@ const RAW_ARCHETYPES_25 = [
     id: 'flop_qj4tt',
     repFlop: 'QsJd4s',
     group: 'twotone',
-    rule: 'Q/J 高双色面，恰好 2 张高牌(Q/J/T) + 1 张低牌(≤9)，如 QJ4 / QT5 / JT4 / QJ8 双色',
-    quickCue: '双色 + Q/J 两高一低',
+    rule: 'Q/J 高双色面，恰好 2 张高牌(Q/J/T) + 1 张低牌，且翻牌绝对无天顺（跨度 ≥ 5，如 QJ4 / QT5 / JT4 / QJ6 双色；QJ8/QT8/JT9 等带天顺的归 4-8）',
+    quickCue: '双色 + Q/J两高 + 无天顺',
+  },
+  {
+    id: 'flop_t62tt',
+    repFlop: 'Tc6c2d',
+    group: 'twotone',
+    rule: 'Q / J / T 单高双色听花面，翻牌绝对无天顺（跨度 ≥ 5，如 Q72/J63/T62/Q84 双色）',
+    quickCue: '双色 + Q~T单高 + 无天顺',
     bucketNotes: [
-      { tag: 'Q/J 双高极湿天顺（如 QJ9/QJ8/JT8 双色）', tip: '三张挤在顺子区（存在天顺！）+ 同花听牌，极度湿润 → 加注方显著降频 C-bet、多用 66%–75% 大注保护强牌，大盲积极反击。' },
+      { tag: '底牌紧连半湿（如 Q87/J76/T65 双色）', tip: '整体虽无天顺，但下两张紧连 + 听花很湿 → 加注方收紧垃圾 C-bet，面对大盲 XR 别轻敌。' },
     ],
   },
   {
     id: 'flop_j97tt',
     repFlop: 'Jh9h7c',
     group: 'twotone',
-    rule: '双色面单高牌 Q/J/T（次高 ≤ 9），且翻牌存在天顺（跨度 ≤ 4，如 Q98/J97/T86tt）',
-    quickCue: '双色 + Q~T单高 + 天顺面',
-  },
-  {
-    id: 'flop_t62tt',
-    repFlop: 'Tc6c2d',
-    group: 'twotone',
-    rule: '其余 Q / J / T 单高双色听花面，翻牌绝对无天顺（跨度 ≥ 5，如 Q72/J63/T62/Q84tt）',
-    quickCue: '双色 + Q~T单高 + 无天顺',
-    bucketNotes: [
-      { tag: '底牌紧连半湿（如 Q87/J76/T65 双色）', tip: '整体虽无天顺，但下两张紧连 + 听花很湿 → 加注方收紧垃圾 C-bet，面对大盲 XR 别轻敌。' },
-    ],
+    rule: '非三高牌的 K~T 高双色面，只要翻牌存在天顺（跨度 ≤ 4）全部归此！如 QJ8 / QT8 / JT9 / KQ9 / Q98 / J97 / T86 双色',
+    quickCue: '双色 + K~T(非三高) + 有天顺',
   },
   {
     id: 'flop_952tt',
@@ -217,7 +214,7 @@ export const ARCHETYPE_MAP = Object.fromEntries(FLOP_ARCHETYPES_25.map((a) => [a
 export const ARCHETYPE_GROUPS = [
   { id: 'all', label: '全部 25 类 (1,755)' },
   ...BOARD_DRAWERS.map((d) => ({ id: d.id, label: d.shortLabel })),
-  { id: 'big6', label: '⚡ 6大桶微调变体' },
+  { id: 'big5', label: '⚡ 5大桶微调变体' },
 ];
 
 function archLabel(id) {
@@ -333,19 +330,19 @@ export function classifyFlopTo25(flopInput) {
         id = 'flop_a73tt';
         steps.push(`② A高归拢区：两低牌无连干面(${rankNames[1]}-${rankNames[2]} 差=${rMid - rLo}≥3) → 归入 ${archLabel(id)}`);
       }
-    } else if (rHi === 11) {
-      id = 'flop_kt6tt';
-      steps.push(`② K高单列：最高牌为 K 且非三高牌 → 归入 ${archLabel(id)}`);
-    } else if (broadwayCount === 2) {
-      id = 'flop_qj4tt';
-      steps.push(`② Q~T 中高区：Q/J 两高牌(${rankNames[0]}${rankNames[1]})配一低牌(${rankNames[2]}) → 归入 ${archLabel(id)}`);
     } else if (rHi >= 8) {
       if (span <= 4) {
         id = 'flop_j97tt';
-        steps.push(`② Q~T 中高区：Q~T 单高且翻牌有天顺（跨度 ${span} ≤ 4）→ 归入 ${archLabel(id)}`);
+        steps.push(`② K~T 中高区（天顺优先）：翻牌存在天顺（跨度 ${span} ≤ 4，含 KQ9/QJ8/JT9/J97 等）→ 统一归入 ${archLabel(id)}`);
+      } else if (rHi === 11) {
+        id = 'flop_kt6tt';
+        steps.push(`② K~T 中高区（无天顺）：最高牌为 K 且翻牌无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
+      } else if (broadwayCount === 2) {
+        id = 'flop_qj4tt';
+        steps.push(`② K~T 中高区（无天顺）：Q/J 两高牌(${rankNames[0]}${rankNames[1]})配一低牌且无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
       } else {
         id = 'flop_t62tt';
-        steps.push(`② Q~T 中高区：Q~T 单高且翻牌无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
+        steps.push(`② K~T 中高区（无天顺）：Q~T 单高且翻牌无天顺（跨度 ${span} ≥ 5）→ 归入 ${archLabel(id)}`);
       }
     } else if (rHi <= 4) {
       id = 'flop_542tt';
@@ -473,20 +470,16 @@ function detectBigBucketNuance(id, { rHi, rMid, rLo, broadwayCount, pairRank, ki
     };
   }
 
-  if (id === 'flop_qj4tt') {
-    if (rLo >= 6) {
+  if (id === 'flop_j97tt') {
+    if (rHi === 11) {
       return {
         isVariant: true,
-        tag: 'Q/J 双高极湿天顺变体（如 QJ9/QJ8/JT8 双色）',
+        tag: 'K 高双高天顺微调（如 KQ9/KJ9/KT9 双色，仅占 0.5%）',
         direction:
-          '三张全挤在顺子区（翻牌即有天顺！）+ 同花听牌，极度湿润 → 加注方显著降频 C-bet、多用 66%–75% 大注保护强牌，大盲可积极反击。',
+          '同样是有天顺的湿润面（防大盲 JT/QT/QJ 天顺反扑），但因头顶是 K + 第二张高牌，UTG 的两对与顶对厚度略高于 J97tt，抗压能力稍强、可多打少量中大注价值。',
       };
     }
-    return {
-      isVariant: false,
-      tag: '贴近标准母版区间（QJ/QT/JT 配低牌双色）',
-      direction: '贴近母版 QJ4tt，偏 66%–75% 中大注两极化 + 适当过牌防大盲 XR 即可。',
-    };
+    return null;
   }
 
   if (id === 'flop_t62tt') {
@@ -587,8 +580,8 @@ export function dealRandomFlop({ groupFilter = 'all' } = {}) {
   const pool =
     groupFilter === 'all'
       ? cat.allStrategic
-      : groupFilter === 'big6'
-        ? cat.allStrategic.filter((e) => e.isBigVariant)
+      : groupFilter === 'big5'
+        ? cat.allStrategic.filter((e) => e.isBigVariant && ARCHETYPE_MAP[e.archetypeId]?.isBigBucket)
         : cat.allStrategic.filter((e) => e.drawerId === groupFilter);
 
   const totalW = pool.reduce((s, e) => s + e.rawWeight, 0);
