@@ -8,7 +8,7 @@ import { BB_POSTFLOP_BOARDS } from '../js/data/bbPostflopBoards.js';
 import { BB_PREFLOP_SPOTS, BB_PREFLOP_QUIZ, buildPreflopMatrix } from '../js/data/bbPreflopSpots.js';
 import { RIVER_SCENARIOS } from '../js/data/riverScenarios.js';
 import { buildVillainFunnelBuckets, buildActionDistributions, runParallelUniverseSim } from '../js/engine/riverSim.js';
-import { FLOP_ARCHETYPES_25, getFull1755Catalog, classifyFlopTo25 } from '../js/engine/flopClassifier.js';
+import { FLOP_ARCHETYPES_25, getFull1755Catalog, classifyFlopTo25, createShuffled1755Order, dealStrategicFlopByIndex } from '../js/engine/flopClassifier.js';
 import { analyzeMultiwaySpot } from '../js/engine/rangeAnalyzer.js';
 import { parseCards, formatCard, formatCardPretty } from '../js/engine/cards.js';
 import { renderRichText, formatBoardPretty } from '../js/ui/components.js';
@@ -220,6 +220,17 @@ if (classifyFlopTo25('KhKdJh').archetype.id !== 'flop_qq5r') fail('classify KhKd
 if (!classifyFlopTo25('KhKdJh').pairedFlushNote) fail('KhKdJh missing pairedFlushNote');
 if (classifyFlopTo25('QcQd5s').pairedFlushNote) fail('QcQd5s rainbow should not have pairedFlushNote');
 if (classifyFlopTo25('AsTsTd').archetype.id !== 'flop_a88r') fail('classify AsTsTd -> 2-4 flop_a88r failed');
+
+// Verify 1,755 full-marathon shuffle bijection & strategic deal by index
+const order1755 = createShuffled1755Order();
+if (order1755.length !== 1755 || new Set(order1755).size !== 1755) {
+  fail(`createShuffled1755Order invalid: len=${order1755.length}, unique=${new Set(order1755).size}`);
+}
+const sampleDeal0 = dealStrategicFlopByIndex(order1755[0]);
+const sampleDealLast = dealStrategicFlopByIndex(order1755[1754]);
+if (!sampleDeal0?.archetype?.id || !sampleDealLast?.archetype?.id || sampleDeal0.strategicIdx !== order1755[0]) {
+  fail('dealStrategicFlopByIndex failed');
+}
 
 // Check every example flop inside each board's familyName classifies back to that exact archetype!
 for (const b of BOARD_MASTERCLASSES) {

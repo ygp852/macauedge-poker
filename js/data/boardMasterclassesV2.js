@@ -81,7 +81,7 @@ export const BOARD_MASTERCLASSES_V2 = [
         id: 'four_bet_pot',
         label: '4-Bet 底池 (IP vs OOP · SPR≈2.2)',
         short: '4-Bet 底池',
-        potType: '低 SPR 4-Bet 底池 · 150BB',
+        potType: '低 SPR 4-Bet 底池 · SPR ≈ 2.2',
         potBB: 46,
         effStackBB: 104,
         players: [
@@ -334,7 +334,7 @@ export const BOARD_MASTERCLASSES_V2 = [
         id: 'four_bet_pot',
         label: '4-Bet 底池 (IP vs OOP · SPR≈2.2)',
         short: '4-Bet 底池',
-        potType: '低 SPR 4-Bet 底池 · 150BB',
+        potType: '低 SPR 4-Bet 底池 · SPR ≈ 2.2',
         potBB: 46,
         effStackBB: 104,
         players: [

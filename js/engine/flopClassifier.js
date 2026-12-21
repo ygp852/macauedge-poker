@@ -621,6 +621,33 @@ export function dealRandomFlop({ groupFilter = 'all' } = {}) {
   return classifyFlopTo25(remapped);
 }
 
+// Create a Fisher-Yates shuffled order covering ALL 1,755 strategic flops (0..1754) exactly once
+export function createShuffled1755Order() {
+  const cat = getFull1755Catalog();
+  const order = Array.from({ length: cat.totalStrategic }, (_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+// Deal a specific strategic flop by its index (0..1754) with a fresh random 4-suit permutation
+// (preserves 100% strategic isomorphism while giving natural table suit variety)
+export function dealStrategicFlopByIndex(strategicIdx) {
+  const cat = getFull1755Catalog();
+  const safeIdx = Math.max(0, Math.min(cat.allStrategic.length - 1, Number(strategicIdx) || 0));
+  const entry = cat.allStrategic[safeIdx];
+  const perm = [0, 1, 2, 3];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [perm[i], perm[j]] = [perm[j], perm[i]];
+  }
+  const remapped = entry.cards.map((c) => makeCard(cardRank(c), perm[cardSuit(c)]));
+  const res = classifyFlopTo25(remapped);
+  return { ...res, strategicIdx: safeIdx };
+}
+
 export function buildSmartChoices(correctArchetypeId) {
   const correct = ARCHETYPE_MAP[correctArchetypeId];
   const sameSub = FLOP_ARCHETYPES_25.filter((a) => a.subGroup === correct.subGroup && a.id !== correct.id);

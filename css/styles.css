@@ -2500,6 +2500,103 @@ button {
   color: #e2e8f0;
 }
 
+/* ==================== 1,755 FULL MARATHON PROGRESS CARD ==================== */
+.fc-marathon-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(14, 165, 233, 0.08));
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-bottom: 14px;
+}
+.fc-marathon-card.is-wrong-track {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.12), rgba(245, 158, 11, 0.09));
+  border-color: rgba(244, 63, 94, 0.4);
+}
+.fc-mc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.fc-mc-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #a7f3d0;
+}
+.fc-marathon-card.is-wrong-track .fc-mc-title {
+  color: #fda4af;
+}
+.fc-mc-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fc-m-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+  margin-bottom: 9px;
+}
+.fc-m-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #38bdf8);
+  transition: width 0.25s ease;
+}
+.fc-marathon-card.is-wrong-track .fc-m-progress-fill {
+  background: linear-gradient(90deg, #f43f5e, #f59e0b);
+}
+.fc-mc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 12.4px;
+  color: #cbd5e1;
+}
+.fc-confirm-inline {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: rgba(244, 63, 94, 0.16);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: #fecdd3;
+}
+.fc-m-complete-card {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(245, 158, 11, 0.12));
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 14px;
+  padding: 24px 18px;
+  margin: 12px 0;
+}
+.fc-m-complete-card h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: #fde68a;
+}
+.fc-m-complete-card p {
+  margin: 0 0 16px;
+  font-size: 13.8px;
+  color: #e2e8f0;
+  line-height: 1.65;
+}
+.fc-m-complete-btns {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 /* ==================== RESPONSIVE MOBILE & FOLDABLE ==================== */
 @media (max-width: 1080px) {
   .brand p { display: none; }
