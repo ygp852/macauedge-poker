@@ -7,19 +7,19 @@
 const BOARD_HAND_ANATOMY = {
   flop_jjj: {
     style: 'trips',
-    ipCoreHands: '**AA / KK / QQ / 含 J 四条**（稳拿全桌口袋对与 A 高价值）',
-    ipBluffHands: '带 **A/K 高张（AK / AQ / KQ）** 与极小口袋对 **22–55**（低成本逼弃弱高张，拒绝免费看转牌补葫芦）',
-    ipCheckHands: '中等口袋对 **77–TT**（怕撞更大口袋对又无需急着保护，最适合过牌抓鸡）与 **零高张弱连张（65s/54s）**',
-    ipCoreCut: '**AA–QQ / 四条 J / 强 A·K 高张**优先小注推进；需要过牌时优先把 **77–TT 中等口袋对**与无高张弱牌放入过牌池。',
-    ipBoardTrap: '拿 **AA/KK 或四条 J** 乱打 75% 重注会把全部中小口袋对与 A 高吓跑；反之拿 **AK/AQ** 白送免费牌让对手小对补葫芦同样亏 EV。',
-    ip4bpCore: '**AA / KK / QQ** 与 **AK / AQ** 全范围 **20% 极小注**推进，轻松剥离无对高张并在转牌自然套池。',
-    ip4bpCheck: '**QQ / TT / 99** 可低频过牌诱导对手 AK/AQ 在转牌主动偷鸡。',
-    ip50Core: '所有 **99–AA 葫芦** 与 **AK/AQ** 用 **25%–33% 小注**留住短码游客的任意口袋对和 A 高，转牌再加重收割。',
-    ipMwCore: '仅 **AA / KK / QQ / 含 J 四条** 与强 **AK** 打 **25%–33% 小注**；**TT 以下中对与弱高张**全员过牌。',
-    oopRaiseValHands: '任意 **含 J 四条**（可慢打或极小加注诱导）与埋伏的 **AA / KK**',
+    ipCoreHands: '**QQ / TT / 99 / 88 / 77 / 66 口袋对** 与 **KK**（易受对手高张两街 11%–20% 反杀 → 优先用 20%–25% 极小注剥夺高张免费看牌权，并收 22–55 与 A 高价值！）',
+    ipBluffHands: '**AK / AQ**（强 A 高带顶踢脚 + 低成本逼弃弱高张）与 **极小口袋对 22–55**（最怕任意高张反杀，小注保护收益极高）',
+    ipCheckHands: '**AA（顶葫芦，落后牌反杀率仅 0.56% 且严重阻断对手 Ax 浮跟）与含 J 四条（J♥，0% 被反杀）**——最优先放进 10%–15% 过牌诱捕池让对手转牌中大葫芦来付钱；搭配 **无对中弱高张（KQ/KT/65s）** 免费看牌找配对',
+    ipCoreCut: '**QQ–66 易被高张反杀的口袋对 + KK + AK/AQ** 优先 20%–25% 小注保护与推进；需要抽 10%–15% 过牌时，**最优先拿 AA / 含 J 四条慢打诱捕**，并搭配 KQ/65s 等无对牌免费看转牌。',
+    ipBoardTrap: '① 拿 **AA 或四条 J** 乱打 75% 重注会把全部中小口袋对与 A 高吓跑；② 拿 **TT–66** 误以为「无需保护」盲目过牌，等于白送对手 Qx/Kx/Ax 两街高达 11%–20% 的免费反杀成大葫芦机会！',
+    ip4bpCore: '**QQ / KK / TT–99** 与 **AK / AQ** 用 **20% 极小注**保护并剥离无对高张；SPR 2.2 下极小注即可轻松两街套池。',
+    ip4bpCheck: '**AA**（0.56% 反杀率 + 严重阻断 Ax）与偶发 **KK** 最适合低频过牌诱导对手 AK/AQ 在转牌主动偷鸡。',
+    ip50Core: '所有 **66–KK 葫芦** 与 **AK/AQ** 用 **25%–33% 小注**保护并留住短码游客的任意口袋对和 A 高，转牌直接重锤套池；**AA / 四条 J** 可极小注诱捕。',
+    ipMwCore: '仅 **AA / KK / QQ / 含 J 四条** 与强 **AK** 打 **25%–33% 小注**；多人池对手口袋对撞车率陡增，**TT 以下小葫芦与弱高张** 优先过牌控池。',
+    oopRaiseValHands: '任意 **含 J 四条（J♥）**（可慢打或极小加注诱导）与埋伏的 **AA / KK**',
     oopRaiseBlfHands: '极少量 **无高张纯阻断空气**（如 T9s/87s）偶发极小过牌加注，但在澳门 50/100 几乎无需诈唬加注',
-    oopCallHands: '所有 **22–TT 口袋对（全是葫芦！）** 与 **AK / AQ / A 高** 面对小注全部轻松跟注',
-    oopFoldHands: '面对小注仅弃掉 **无对无 A 的纯垃圾（94o/83s）**；面对翻牌+转牌连续重注，**66 以下小葫芦与 A 高**果断止损。',
+    oopCallHands: '所有 **22–TT 口袋对（全是葫芦！）** 与 **AK / AQ / A 高** 面对极小注全部轻松跟注',
+    oopFoldHands: '面对极小注仅弃掉 **无对无 A 的纯垃圾（94o/83s）**；面对翻牌+转牌连续重注，**66 以下小葫芦与无对 A 高** 果断止损。',
   },
 
   flop_ak8ccc: {
@@ -75,18 +75,18 @@ const BOARD_HAND_ANATOMY = {
 
   flop_qq5r: {
     style: 'paired_hi',
-    ipCoreHands: '**AA / KK**、**AQ / KQ / QJ 三条 Q** 与 **55 葫芦**（小注把所有 5x、中对与 A 高全留在池里交税）',
+    ipCoreHands: '**AA / KK / JJ–66 口袋对** 与 **QJ / QT 明三条**（25% 极小注既收 5x 与高张税，又保护 **66–TT** 剥夺对手 A/K/J 高张 13%–23% 的免费反杀权益！）',
     ipBluffHands: '几乎所有带高张或双后门的牌（**AK / AJ / KJ / JTs / T9s / 87s**）——极低成本逼弃对手大量无对空气',
-    ipCheckHands: '中等口袋对 **88–TT** 与 **锁死牌面的超级怪兽（QQ 四条 / Q5s 葫芦）**（用于保护过牌范围）',
-    ipCoreCut: '**三条 Q / AA–KK / 带高张与后门牌** 大面积小注压制；需要抽牌过牌时优先选 **88–TT 中对** 与极少慢打的 **QQ/Q5s**。',
-    ipBoardTrap: '拿 **AQ/KQ 三条 Q 或 AA/KK** 急着打 **75% 大注** 会亏掉海量价值——对手范围里大多是高张和弱 5x，大注直接把付钱客户全吓跑！',
+    ipCheckHands: '**顶踢脚明三条（AQ / KQ，锁死桌面 Q 且反杀率仅 7%）与四条 QQ / 55·Q5 葫芦**（最适合混入 10%–15% 过牌诱捕池保护过牌范围）以及 **无后门垃圾（76o/64o）**',
+    ipCoreCut: '**AA–66 口袋对 / 弱踢脚三条 Q / 带高张与后门牌** 大面积 25% 小注压制与保护；需要抽牌过牌时优先拿 **AQ/KQ 顶三条与 QQ/Q5 超级怪兽** 慢打诱捕，搭配无后门垃圾。',
+    ipBoardTrap: '拿 **AQ/KQ 明三条 Q 或 AA/KK** 急着打 **75% 大注** 会亏掉海量价值——对手范围里大多是高张和弱 5x，大注直接把付钱客户全吓跑！',
     ip4bpCore: '几乎 **全范围 20%–25% 小注**（AA/KK/AK/AQ/JJ–99 全打），SPR 2.2 下极小注就能把对手逼进绝境。',
-    ip4bpCheck: '仅极低频拿 **AQ 或 QQ** 慢打过牌诱导对手 AK/JJ 偷鸡。',
-    ip50Core: '**AA / KK / 三条 Q** 与 **AK / AJ / JJ–99** 全用 **25%–33%** 诱导短码游客的 5x、口袋对和 A 高跟注，转牌直接重锤套池。',
-    ipMwCore: '保留 **三条 Q、AA–TT、强 AK/AJ** 打 **33% 小注**；**88 以下小对与纯无高张垃圾（76s/64s）** 直接过牌！',
-    oopRaiseValHands: '**弱踢脚三条 Q（Q9s/Q8s/Q7s）** 与 **55 葫芦**（趁对手 AA/KK/AK 高频小注时小加注套池）',
+    ip4bpCheck: '仅极低频拿 **AQ 明三条或 QQ 四条** 慢打过牌诱导对手 AK/JJ 偷鸡。',
+    ip50Core: '**AA / KK / JJ–88 / 明三条 Q** 与 **AK / AJ** 全用 **25%–33%** 诱导短码游客的 5x、口袋对和 A 高跟注，转牌直接重锤套池。',
+    ipMwCore: '保留 **明三条 Q、55 葫芦、AA–TT、强 AK/AJ** 打 **33% 小注**；**88 以下小对与纯无高张垃圾（76s/64s）** 直接过牌！',
+    oopRaiseValHands: '**弱踢脚明三条 Q（Q9s/Q8s/Q7s）** 与 **55 葫芦**（趁对手 AA/KK/AK 高频小注时小加注套池）',
     oopRaiseBlfHands: '带 **后门花+后门顺** 的低牌（**76s / 64s / 87s**）或 **A4s/A3s** 偶发小额 X/R，逼弃对手未中 K/J 高张',
-    oopCallHands: '所有 **三条 Q、任意 5x、22–JJ 口袋对、强 A 高（AK–AT）** 面对小注稳健防守',
+    oopCallHands: '所有 **明三条 Q、任意 5x、22–JJ 口袋对、强 A 高（AK–AT）** 面对小注稳健防守',
     oopFoldHands: '面对小注先扔 **无 A 无后门的纯垃圾（K4o/J7o/93o）**；转牌再吃重注时 **A 高与 22–44** 果断止损。',
   },
 
@@ -109,18 +109,18 @@ const BOARD_HAND_ANATOMY = {
 
   flop_tt4r: {
     style: 'paired_lo',
-    ipCoreHands: '**JJ–AA 超对**、**AT / KT / QT 三条 T** 与 **44 葫芦**（小注持续向对手 4x、中对与高张抽税）',
+    ipCoreHands: '**JJ–KK 超对、66–99 口袋对** 与 **QT / JT 明三条 T**（**66–99** 面对 A/K/Q/J 高张两街反杀率高达 17%–23%，极需 25%–33% 小注保护并向 4x/小对抽税！）',
     ipBluffHands: '**AK / AQ / KQ / QJ / J9s（双高张或带后门花/顺）**——极低成本打跑大量未中空气并保住补高对权益',
-    ipCheckHands: '**66–99 中小口袋对**（打不动超对/Tx 又无需急着保护）与 **零后门垃圾（75o/63o）**，加偶发慢打的 **T4s/AT**',
-    ipCoreCut: '**超对 JJ–AA / 三条 T / 双高张强后门** 优先小注；**66–99 中小对与无后门垃圾** 最优先放入过牌池。',
-    ipBoardTrap: '拿 **AA/KK** 在彩虹 TT4 上盲打 **75% 重注** 是巨大 EV 漏水：把对手全部 4x、77–99 和 A 高直接逼跑，白白少赢一两条街！',
-    ip4bpCore: '**JJ–AA 与 AK/AQ/KQ** 几乎 **全范围 20%–25% 极小注**推进，4-Bet 池对手几乎没有 Tx，极小注全面压制。',
-    ip4bpCheck: '仅极少数 **99 / 88** 偶发过牌控池，防止撞上对手慢打的 AA/KK。',
-    ip50Core: '**JJ–AA 大超对** 与 **三条 T** 用 **33%–50%** 稳步扩池，锁死转牌全下收割短码游客的 4x、99–55 与顽固 A 高。',
-    ipMwCore: '只用 **三条 T、44、QQ–AA** 打 **25%–33% 小注**（遇加注立刻高度警惕三条 T！）；**JJ 以下对子与无听牌高张** 全部过牌。',
-    oopRaiseValHands: '**T9s / T8s / T7s / KT 三条 T** 与 **44 葫芦**（防守方在公对 T 面上三条密度极高，面对小注高频 X/R 建池）',
+    ipCheckHands: '**AA（落后牌反杀率仅 6% 且阻断 Ax 浮跟）与顶踢脚明三条 AT / KT、44 葫芦**（最适合混入 10%–15% 过牌诱捕池保护过牌范围）以及 **零后门垃圾（75o/63o）**',
+    ipCoreCut: '**66–KK 口袋对 / 中弱三条 T / 双高张强后门** 优先 25%–33% 小注保护与拿价值；需要抽牌过牌时优先拿 **AA 与 AT/KT 顶三条** 慢打诱捕，搭配零后门垃圾。',
+    ipBoardTrap: '拿 **AA/KK** 在彩虹 TT4 上盲打 **75% 重注** 是巨大 EV 漏水：把对手全部 4x、55–99 和 A 高直接逼跑；反之拿 **66–99** 盲目过牌又白送 A/K/Q/J 高张 17%–23% 免费反杀！',
+    ip4bpCore: '**JJ–KK / 99–88 与 AK/AQ/KQ** 几乎 **全范围 20%–25% 极小注**推进，4-Bet 池对手几乎没有 Tx，极小注全面压制。',
+    ip4bpCheck: '仅极低频拿 **AA**（极低被反杀率 + 阻断 Ax）慢打过牌诱导对手 AK/AQ 偷鸡。',
+    ip50Core: '**JJ–AA 大超对、88–99** 与 **明三条 T** 用 **33%–50%** 稳步扩池，锁死转牌全下收割短码游客的 4x、55–77 与顽固 A 高。',
+    ipMwCore: '只用 **明三条 T、44 葫芦、QQ–AA** 打 **25%–33% 小注**（遇加注立刻高度警惕明三条 T！）；**JJ 以下对子与无后门高张** 全部过牌。',
+    oopRaiseValHands: '**T9s / T8s / T7s / KT 明三条 T** 与 **44 葫芦**（防守方在公对 T 面上三条密度极高，面对小注高频 X/R 建池）',
     oopRaiseBlfHands: '带 **双后门（J9s / Q8s / 76s / 65s）** 或 **A5s/A3s** 的小额过牌加注，逼弃对手未中 K/Q/J 高张',
-    oopCallHands: '全部 **三条 T、任意 4x、22–99 口袋对** 与 **带后门花的 A 高 / KQ / QJ** 面对小注稳健防守',
+    oopCallHands: '全部 **明三条 T、任意 4x、22–99 口袋对** 与 **带后门花的 A 高 / KQ / QJ** 面对小注稳健防守',
     oopFoldHands: '**无后门低牌垃圾（93o/85o/62s）** 翻牌直接秒弃；转牌面对第二枪重注时 **A 高与弱 4x** 果断止损。',
   },
 
@@ -145,8 +145,8 @@ const BOARD_HAND_ANATOMY = {
     style: 'paired_hi',
     ipCoreHands: '**AK / AQ / AJ 强顶对**、**AA / A8 葫芦** 与 **8x 三条**（小注持续向对手弱 Ax、中小口袋对和 K/Q 高张抽税）',
     ipBluffHands: '**KQ / KJ / QJ / JTs / 76s（带后门花/顺）**——借强 Ax 范围优势用极小注逼弃对手海量无对空气',
-    ipCheckHands: '**KK / QQ / JJ / TT–99 夹心口袋对**（打不动任何 Ax/8x 又无需保护，过牌抓鸡 EV 远高于下注！）',
-    ipCoreCut: '**所有 Ax / 8x / 带后门高张空气** 优先极小注；**KK–99 中大口袋对** 是最标准的过牌控池主力！',
+    ipCheckHands: '**KK / QQ / JJ 夹心大口袋对**（实测对手已有 28.7% 的 Ax/8x 直接领先你，且落后牌反杀率仅 6.3%——高撞墙 + 低保护需求，过牌抓鸡 EV 远高于下注！）与 **无后门垃圾**',
+    ipCoreCut: '**所有 Ax / 8x 明三条 / 带后门高张空气** 优先极小注；**KK / QQ / JJ 夹心大口袋对** 是最标准的过牌控池主力！',
     ipBoardTrap: '拿 **KK / QQ / JJ** 在 A♦8♣8♠ 上习惯性下注（尤其半池以上）是高频漏水——77–22 全弃、Ax/8x 全跟或反加，过牌 EV 明显更高！',
     ip4bpCore: '**AA / AK / AQ / A5s–A4s** 与几乎全范围 **20%–25% 极小注**压制，对手范围里的 QQ/JJ/KK 极度煎熬。',
     ip4bpCheck: '**KK / QQ / JJ** 可混入 30%–40% 过牌控池，防止撞上对手 AK/AQ 主动送两条街。',
@@ -469,9 +469,37 @@ export function getContextHandGuide(mc, ctx) {
   if (!a) return null;
 
   const cid = ctx.id;
+  const isTrips = a.style === 'trips';
+  const isPaired = a.style === 'paired_hi' || a.style === 'paired_lo';
+  const isMonotone = a.style === 'mono_hi' || a.style === 'mono_lo';
   const isRainbow = new Set([mc.flop[1], mc.flop[3], mc.flop[5]]).size === 3;
-  const drawPhrase = isRainbow ? '强两头顺/双后门听牌' : '坚果同花听牌/顺花组合听牌';
-  const weakDrawPhrase = isRainbow ? '弱卡顺（4 Outs）' : '非坚果小听花与弱卡顺';
+
+  // Board-accurate terminology (zero impossible "暗三/听牌/顺听" leaks on Trips or Rainbow Paired boards!)
+  const monsterPhrase = isTrips
+    ? '含 J 四条 / 顶级葫芦'
+    : isPaired
+      ? '明三条 / 葫芦 / 四条'
+      : isMonotone
+        ? '已成同花 / 暗三 / 两对'
+        : '暗三 / 两对 / 坚果牌';
+  const drawPhrase = isTrips
+    ? '高张补葫芦牌（AK/AQ）'
+    : isPaired && isRainbow
+      ? '强高张与双后门牌（AK/AQ/后门花顺）'
+      : isMonotone
+        ? '已成同花 / 单张大花坚果听牌'
+        : isRainbow
+          ? '强两头顺/双后门听牌'
+          : '坚果同花听牌/顺花组合听牌';
+  const weakDrawPhrase = isTrips
+    ? '无对弱高张'
+    : isPaired && isRainbow
+      ? '无后门弱高张'
+      : isMonotone
+        ? '无花弱单对与纯空气'
+        : isRainbow
+          ? '弱卡顺（4 Outs）'
+          : '非坚果小听花与弱卡顺';
   const ctxBig = isBigSizingCtx(ctx.sizing);
 
   const utgCtx = mc.contexts.find((c) => c.id === 'utg_bb_srp');
@@ -480,6 +508,13 @@ export function getContextHandGuide(mc, ctx) {
   const btnMid = btnCtx ? parsePctMid(btnCtx.cbetFreq) : 50;
 
   if (cid === 'utg_bb_srp') {
+    const oopCut = isTrips
+      ? `面对 UTG **${ctx.sizing}** 极小注：底池赔率极好，**所有 22+ 口袋对（全是葫芦！）与强 A 高**全部轻松跟注，仅用含 J 四条与极少阻断牌慢打/轻加注。`
+      : isPaired
+        ? `面对 UTG **${ctx.sizing}** 小注：底池赔率极好，除无后门垃圾外几乎全部对子${isRainbow ? '与高张' : '、高张与同花听牌'}先防守，并用 **${monsterPhrase}** 积极 X/R 惩罚过度小注。`
+        : ctxBig
+          ? `面对 UTG **${ctx.sizing}** 重注：无听牌弱对与纯高张冷血弃牌，只用坚果+强听牌 X/R，绝不帮大注买单。`
+          : `面对 UTG **${ctx.sizing}** 小注：底池赔率极好，除无后门垃圾外几乎全部对子与听牌先防守，并用隐藏 **${monsterPhrase}** 积极 X/R 惩罚过度小注。`;
     return {
       ipTitle: '⚔️ 进攻方（UTG）手牌分工与 EV 红线',
       oopTitle: '🛡️ 防守方（BB）跟注 / 加注 / 弃牌临界线',
@@ -488,9 +523,7 @@ export function getContextHandGuide(mc, ctx) {
       ipBluff: a.ipBluffHands,
       ipCheck: a.ipCheckHands,
       ipRedline: a.ipBoardTrap,
-      oopCutLine: ctxBig
-        ? `面对 UTG **${ctx.sizing}** 重注：无听牌弱对与纯高张冷血弃牌，只用坚果+强听牌 X/R，绝不帮大注买单。`
-        : `面对 UTG **${ctx.sizing}** 小注：底池赔率极好，除无后门垃圾外几乎全部对子与听牌先防守，并用隐藏暗三/两对/三条积极 X/R 惩罚过度小注。`,
+      oopCutLine: oopCut,
       oopRaiseVal: a.oopRaiseValHands,
       oopRaiseBlf: a.oopRaiseBlfHands,
       oopCall: a.oopCallHands,
@@ -500,65 +533,106 @@ export function getContextHandGuide(mc, ctx) {
 
   if (cid === 'btn_bb_srp') {
     let btnCompareIntro = '';
+    const btnHitLabel = isTrips
+      ? '口袋对葫芦与高张'
+      : isPaired
+        ? `明三条/葫芦${isRainbow ? '' : '/听花'}`
+        : `中低连接/暗三两对${isRainbow ? '' : '/小同花'}`;
     if (btnMid > utgMid + 2) {
-      btnCompareIntro = `本面 BTN 自己带齐了中低连接/暗三两对${isRainbow ? '' : '/小同花'}，进攻频率（**${ctx.cbetFreq}**）反而**高于 UTG**、过牌池更小！推荐尺度 **${ctx.sizing}**。分界线：${a.ipCoreCut}`;
+      btnCompareIntro = `本面 BTN 自己带齐了${btnHitLabel}，进攻频率（**${ctx.cbetFreq}**）反而**高于 UTG**、过牌池更小！推荐尺度 **${ctx.sizing}**。分界线：${a.ipCoreCut}`;
     } else if (btnMid < utgMid - 2) {
       btnCompareIntro = `本面 BTN 范围更宽、夹杂大量弱牌与空气，进攻频率（**${ctx.cbetFreq}**）比 UTG 回落、过牌池扩大；推荐尺度 **${ctx.sizing}**。分界线：${a.ipCoreCut}`;
     } else {
       btnCompareIntro = `本面 BTN 进攻频率（**${ctx.cbetFreq}**）与 UTG 基本持平，但手牌更宽需严格剔除无后门垃圾；推荐尺度 **${ctx.sizing}**。分界线：${a.ipCoreCut}`;
     }
 
+    const btnOopCut = isTrips
+      ? `BTN 宽范围打 **${ctx.sizing}** 极小注含大量空气，**BB 防守拉满**：全部 22+ 口袋对葫芦与所有 A/K 高张轻松防守，仅弃最差无高张垃圾！`
+      : isPaired
+        ? `BTN 宽范围打 **${ctx.sizing}** 小注含大量空气，**BB 防守频率拉满**：除无后门纯垃圾外全部跟注，并用 **${monsterPhrase}${isRainbow ? '' : '/听花'}** 积极 X/R 夺权！`
+        : ctxBig
+          ? `BTN 宽范围打 **${ctx.sizing}** 大注时诈唬略多，**顶对与强听牌绝不乱弃**；但无听牌小对与纯空气仍按红线冷血止损。`
+          : `BTN 宽范围打 **${ctx.sizing}** 小注含大量空气，**BB 防守频率拉满**：除无后门纯垃圾外全部跟注，并用 **${monsterPhrase}/强听牌** 积极 X/R 夺权！`;
+
     return {
       ipTitle: '⚔️ 进攻方（BTN 宽范围）手牌分工与 EV 红线',
       oopTitle: '🛡️ 防守方（BB 单挑宽范围）临界线',
       ipThreshold: btnCompareIntro,
       ipCore: a.ipCoreHands,
-      ipBluff: `${a.ipBluffHands}（BTN 宽范围里**优先挑带双后门/阻断的听牌**，别把全部无后门垃圾塞进 C-Bet！）`,
-      ipCheck: `${a.ipCheckHands}；此外 BTN 多出的**大量无后门纯垃圾与极弱底对**优先直接过牌放弃。`,
+      ipBluff: isTrips
+        ? `${a.ipBluffHands}（BTN 宽范围里优先用强高张与小口袋对推进，纯低垃圾无对牌直接过牌放弃！）`
+        : `${a.ipBluffHands}（BTN 宽范围里**优先挑带高张/后门${isRainbow ? '' : '/听花'}的牌**，别把全部无后门垃圾塞进 C-Bet！）`,
+      ipCheck: `${a.ipCheckHands}；此外 BTN 多出的**大量无后门纯垃圾${isTrips ? '' : '与极弱底对'}**优先直接过牌放弃。`,
       ipRedline: a.ipBoardTrap,
-      oopCutLine: ctxBig
-        ? `BTN 宽范围打 **${ctx.sizing}** 大注时诈唬略多，**顶对与强听牌绝不乱弃**；但无听牌小对与纯空气仍按红线冷血止损。`
-        : `BTN 宽范围打 **${ctx.sizing}** 小注含大量空气，**BB 防守频率拉满**：除无后门纯垃圾外全部跟注，并用暗三/两对/强听牌积极 X/R 夺权！`,
+      oopCutLine: btnOopCut,
       oopRaiseVal: a.oopRaiseValHands,
-      oopRaiseBlf: `${a.oopRaiseBlfHands}（面对 BTN 宽范围可比打 UTG 多加 1–2 档高后门诈唬）`,
+      oopRaiseBlf: `${a.oopRaiseBlfHands}（面对 BTN 宽范围可比打 UTG 多加 1–2 档高阻断诈唬）`,
       oopCall: a.oopCallHands,
       oopFoldRedline: a.oopFoldHands,
     };
   }
 
   if (cid === 'co_btn_3bp') {
+    const oop3bpCut = isTrips
+      ? `CO 面对 BTN **${ctx.sizing}** 极小注：3BP 里 CO 握有全部 66–QQ 口袋对葫芦与强 Ax，几乎全范围轻松先跟一条街，用偶发含 J 四条/AA 诱捕！`
+      : isPaired
+        ? `CO 面对 BTN **${ctx.sizing}** 小注：底池赔率极佳，所有对子与强高张先稳健防守，用 **${monsterPhrase}** 积极 X/R 夺权！`
+        : ctxBig
+          ? `CO 面对 BTN **${ctx.sizing}** 中大注：守住全部强顶对、两对+与强听牌，果断扔掉无补牌夹心高张，不拿边缘单对死扛到底！`
+          : `CO 面对 BTN **${ctx.sizing}** 小注：底池赔率极佳，所有对子、强高张带后门与听牌先稳健防守，用 **${monsterPhrase}** 积极 X/R 夺权！`;
+    const oop3bpRaiseNote = isTrips
+      ? '（CO 在 3BP 中同样保有强葫芦与极少四条，面对 BTN 持续小注以跟注控池/诱捕为主）'
+      : isPaired
+        ? '（CO 在 3BP 中保有明三条与葫芦，面对 BTN 持续 C-Bet 择机 X/R 建池）'
+        : '（CO 在 3BP 中独有中低暗三与同花两对，面对 BTN 持续 C-Bet 直接 X/R 锁死套池）';
+
     return {
       ipTitle: '⚔️ 进攻方（BTN 3-Bet 方 · SPR≈6.3）手牌分工',
       oopTitle: '🛡️ 防守方（CO 跟注 3-Bet · OOP）临界线',
-      ipThreshold: `3-Bet 池双方范围高度浓缩（SPR≈6.3），进攻频率 **${ctx.cbetFreq}**、尺度收敛至 **${ctx.sizing}**。**顶对好踢脚/强超对价值门槛下移**，分界线：${a.ipCoreCut}`,
+      ipThreshold: `3-Bet 池双方范围高度浓缩（SPR≈6.3），进攻频率 **${ctx.cbetFreq}**、尺度收敛至 **${ctx.sizing}**。**强成牌价值门槛下移**，分界线：${a.ipCoreCut}`,
       ipCore: `${a.ipCoreHands}（3-Bet 池 SPR 仅 6.3，强价值牌用 **${ctx.sizing}** 稳步扩池、切忌无意义慢打）`,
-      ipBluff: `${a.ipBluffHands}（3BP 优先选**高张阻断 + 强听牌/后门**，无补牌弱连张直接放弃）`,
-      ipCheck: `${a.ipCheckHands}（CO 跟注 3-Bet 范围浓缩、高牌/中对密度极高，**夹心对子过牌抓鸡 EV 远大于硬打**）`,
-      ipRedline: `3-Bet 池两大红线：① **拿中等夹心对子硬打被 CO 过牌加注还头铁硬跟**；② ${a.ipBoardTrap}`,
-      oopCutLine: ctxBig
-        ? `CO 面对 BTN **${ctx.sizing}** 中大注：守住全部强顶对、两对+与强听牌，果断扔掉无补牌夹心高张，不拿边缘单对死扛到底！`
-        : `CO 面对 BTN **${ctx.sizing}** 小注：底池赔率极佳，所有对子、强高张带后门与听牌先稳健防守，用中低暗三与两对积极 X/R 夺权！`,
-      oopRaiseVal: `${a.oopRaiseValHands}（CO 在 3BP 中独有中低暗三与同花两对，面对 BTN 持续 C-Bet 直接 X/R 锁死套池）`,
+      ipBluff: isTrips
+        ? `${a.ipBluffHands}（3BP 优先选强 A 高与小口袋对推进，无对弱高张直接放弃）`
+        : `${a.ipBluffHands}（3BP 优先选**高张阻断 + ${isPaired && isRainbow ? '双后门' : '强听牌/后门'}**，无补牌弱连张直接放弃）`,
+      ipCheck: `${a.ipCheckHands}（CO 跟注 3-Bet 范围浓缩、高牌/口袋对密度极高，**过牌诱捕与控池抓鸡同样关键**）`,
+      ipRedline: `3-Bet 池两大红线：① **${isTrips ? '拿无对弱高张乱打被跟注还硬开多枪' : '拿中等夹心对子硬打被 CO 过牌加注还头铁硬跟'}**；② ${a.ipBoardTrap}`,
+      oopCutLine: oop3bpCut,
+      oopRaiseVal: `${a.oopRaiseValHands}${oop3bpRaiseNote}`,
       oopRaiseBlf: `${a.oopRaiseBlfHands}（3BP 诈唬 X/R 必须带强权益或坚果阻断，绝不用纯空气硬推）`,
-      oopCall: `${a.oopCallHands}（CO 范围里的中大口袋对与强顶对以稳健跟注控池为主）`,
-      oopFoldRedline: `${a.oopFoldHands} 特别警告：3BP 里 **被踢脚主导的弱顶对/无听牌中对** 遇转牌重锤必须舍得扔！`,
+      oopCall: `${a.oopCallHands}（CO 范围里的中大口袋对与强牌以稳健跟注控池为主）`,
+      oopFoldRedline: `${a.oopFoldHands} 特别警告：3BP 里 **${isTrips ? '无对高张与小口袋对' : '被踢脚主导的弱顶对/无后门中对'}** 遇转牌重锤必须舍得扔！`,
     };
   }
 
   if (cid === 'four_bet_pot') {
+    const redline4bp2 = isTrips
+      ? '拿任意大口袋对葫芦在这么浅的底池里被吓弃'
+      : isPaired && isRainbow
+        ? '拿明三条/葫芦/大超对在这么浅的底池里被吓弃'
+        : `拿顶对/超对/${isMonotone ? '大花听牌' : isRainbow ? '强顺听' : '坚果听花'}在这么浅的底池里被吓弃`;
     return {
       ipTitle: '⚔️ 进攻方（4-Bet 方 · SPR≈2.2 浅筹）手牌分工',
       oopTitle: '🛡️ 防守方（跟注 4-Bet 方 · SPR≈2.2）临界线',
       ipThreshold: `4-Bet 池 **SPR 仅 ≈2.2**，进攻频率 **${ctx.cbetFreq}**、仅用 **${ctx.sizing}** 就能在转牌轻松全下——临界点不在“打多大”，而在**哪些强牌顺势套池、哪些无补牌高张过牌保命**！`,
       ipCore: a.ip4bpCore,
-      ipBluff: `4BP 范围几乎无垃圾——未中对子的 **AK / AQ / A5s–A4s（带后门或卡顺）** 用 **${ctx.sizing}** 极小注逼弃对手同款未中高张，EV 极高！`,
+      ipBluff: isTrips
+        ? `4BP 范围几乎无垃圾——未成葫芦的 **AK / AQ** 用 **${ctx.sizing}** 极小注逼弃对手未中 KQ/AQ，EV 极高！`
+        : `4BP 范围几乎无垃圾——未中对子的 **AK / AQ / A5s–A4s（带高张或后门）** 用 **${ctx.sizing}** 极小注逼弃对手同款未中高张，EV 极高！`,
       ipCheck: a.ip4bpCheck,
-      ipRedline: `4-Bet 池最大 EV 损红线：① **在 SPR 2.2 乱打 75% 大注**（把差牌全吓跑、只留下比你大的怪兽）；② **拿顶对/超对/${isRainbow ? '强顺听' : '坚果听花'}在这么浅的底池里被吓弃**！`,
-      oopCutLine: `SPR ≈ 2.2 时底池赔率极度宽松：**任意顶对、超对、暗三与${drawPhrase}都是纯套池牌（永不弃牌）**；仅无后门纯未中高张可果断止损。`,
-      oopRaiseVal: '4BP 里 **暗三 / 顶两对 / AA–KK 超对** 多以跟注诱导为主，仅在高度动态牌面用强牌直接小加注全下防免费牌。',
-      oopRaiseBlf: `极少量 **带${isRainbow ? '强顺听+双高张' : '坚果花听牌或强顺听'}的 AKs / AQs / KQs** 可直接全下夺取弃牌率（纯空气 0 诈唬推）。`,
-      oopCall: `**全部顶对、全部超对、所有${drawPhrase}** 以及面对极小注的 **中等口袋对（QQ–99）** 必须先跟一条街。`,
-      oopFoldRedline: '**完全没中且无听牌无后门的纯高张（如无听牌的 AQ/KQ 面对持续套池压力）** 立刻止损；千万别在 4BP 拿无补牌高张英雄抓鸡！',
+      ipRedline: `4-Bet 池最大 EV 损红线：① **在 SPR 2.2 乱打 75% 大注**（把差牌全吓跑、只留下比你大的怪兽）；② **${redline4bp2}**！`,
+      oopCutLine: isTrips
+        ? `SPR ≈ 2.2 时底池赔率极度宽松：**全部 QQ–AA 大葫芦都是纯套池牌（永不弃牌）**；面对极小注 AK/AQ 先跟一条街看转牌是否成大葫芦。`
+        : `SPR ≈ 2.2 时底池赔率极度宽松：**${monsterPhrase}、顶对/超对与 ${drawPhrase} 都是纯套池牌（永不弃牌）**；仅无后门纯未中高张可果断止损。`,
+      oopRaiseVal: `4BP 里 **${monsterPhrase} / AA–KK 顶级大牌** 多以跟注诱导为主，仅在高度动态牌面用强牌直接小加注全下防免费牌。`,
+      oopRaiseBlf: isTrips || (isPaired && isRainbow)
+        ? '4BP 干燥公对/公三条面几乎 **0 诈唬加注**——用高张直接平跟实现补牌权益远胜瞎推。'
+        : `极少量 **带${isMonotone ? '大花单张' : isRainbow ? '强顺听+双高张' : '坚果花听牌或强顺听'}的 AKs / AQs / KQs** 可直接全下夺取弃牌率（纯空气 0 诈唬推）。`,
+      oopCall: isTrips
+        ? '**全部口袋对葫芦（TT–AA）** 以及面对极小注的 **AK / AQ** 必须先跟一条街。'
+        : `**全部顶对、全部超对、${drawPhrase}** 以及面对极小注的 **中等口袋对（QQ–99）** 必须先跟一条街。`,
+      oopFoldRedline: isTrips
+        ? '**完全无对的 KQ / A5s 面对转牌全下压力** 立刻止损；千万别在 4BP 拿无对高张跟到底！'
+        : '**完全没中且无补牌的纯高张（如无后门的 AQ/KQ 面对持续套池压力）** 立刻止损；千万别在 4BP 拿无补牌高张英雄抓鸡！',
     };
   }
 
@@ -566,16 +640,26 @@ export function getContextHandGuide(mc, ctx) {
     return {
       ipTitle: '⚔️ 进攻方（面对澳门 50BB 短码游客 · SPR≈4）手牌分工',
       oopTitle: '🛡️ 防守/反击视角（50BB 浅筹 · 无隐含赔率）临界线',
-      ipThreshold: `面对 50BB 短码游客（翻后仅剩 ~40BB），推荐尺度 **${ctx.sizing}**。**价值套池门槛大幅下移、纯空气诈唬归零！强顶对/大超对直接两街打光**，拒绝慢打与多街诈唬！`,
+      ipThreshold: `面对 50BB 短码游客（翻后仅剩 ~40BB），推荐尺度 **${ctx.sizing}**。**价值套池门槛大幅下移、纯空气诈唬归零！强成牌直接两街打光**，拒绝多街纯空气诈唬！`,
       ipCore: a.ip50Core,
-      ipBluff: `**仅用高权益强听牌（${drawPhrase}）半诈唬推进**；**彻底砍掉所有无补牌纯空气诈唬**（短码游客翻牌极爱跟注甚至全下抓鸡，纯诈唬严重负 EV！）。`,
-      ipCheck: `${a.ipCheckHands}；特别注意：**所有无听牌纯空气在 50BB 池 100% 过牌放弃**，省下筹码专打直白价值！`,
-      ipRedline: '打 50BB 短码游客两大高 EV 损红线：① **拿纯空气试图连续两枪吓跑短码**（根本唬不走！）；② **拿大超对/强顶对慢打过牌**，错过两街轻松清台短码的印钞机会！',
-      oopCutLine: `50BB 短筹没有隐含赔率：**顶对好踢脚 / 超对 / ${drawPhrase}** 直接准备打光；**弱小对子/${weakDrawPhrase}** 缺少翻倍赔率，遇重注冷血秒弃！`,
-      oopRaiseVal: '**所有暗三、两对、大超对、强顶对好踢脚** 面对短码直接加注/推全下套池，不给任何免费看牌机会。',
-      oopRaiseBlf: `**只用强组合听牌（${isRainbow ? '两头顺+双高张/顶对+顺听' : '花顺双抽/顶对+听花'}）** 直接推全下打满权益；**0 纯空气过牌加注**！`,
-      oopCall: `**所有顶对、大超对、${drawPhrase}** 在 SPR≈4 下直接跟注或跟光；绝不被短码瞎推吓跑强单对。`,
-      oopFoldRedline: '**弱卡顺（4 Outs）、底对、无后门高张与小口袋对** 面对 50BB 重注立刻秒弃——浅筹追弱听牌数学上铁亏！',
+      ipBluff: isTrips || (isPaired && isRainbow)
+        ? `**仅用强高张（AK/AQ）小注试探**；**彻底砍掉所有无对纯空气诈唬**（短码游客翻牌极爱跟注甚至全下抓鸡，纯诈唬严重负 EV！）。`
+        : `**仅用高权益强听牌（${drawPhrase}）半诈唬推进**；**彻底砍掉所有无补牌纯空气诈唬**（短码游客翻牌极爱跟注甚至全下抓鸡，纯诈唬严重负 EV！）。`,
+      ipCheck: `${a.ipCheckHands}；特别注意：**所有无补牌纯空气在 50BB 池 100% 过牌放弃**，省下筹码专打直白价值！`,
+      ipRedline: '打 50BB 短码游客两大高 EV 损红线：① **拿纯空气试图连续两枪吓跑短码**（根本唬不走！）；② **拿大超对/强顶对/大葫芦过度慢打**，错过两街轻松清台短码的印钞机会！',
+      oopCutLine: isTrips
+        ? '50BB 短筹没有隐含赔率：**TT–AA 大葫芦与四条 J** 直接准备打光；**无对弱高张** 遇重注冷血秒弃！'
+        : `50BB 短筹没有隐含赔率：**${monsterPhrase} / 顶对好踢脚 / 超对 / ${drawPhrase}** 直接准备打光；**弱小对子 / ${weakDrawPhrase}** 缺少翻倍赔率，遇重注冷血秒弃！`,
+      oopRaiseVal: `**所有 ${monsterPhrase}、大超对、强顶对好踢脚** 面对短码直接加注/推全下套池，不给任何免费看牌机会。`,
+      oopRaiseBlf: isTrips || (isPaired && isRainbow)
+        ? '**0 纯空气过牌加注**！干燥公对/公三条面打短码只打直白价值，不花里胡哨瞎推。'
+        : `**只用强组合听牌（${isMonotone ? '大花单张+对子/两高' : isRainbow ? '两头顺+双高张/顶对+顺听' : '花顺双抽/顶对+听花'}）** 直接推全下打满权益；**0 纯空气过牌加注**！`,
+      oopCall: isTrips
+        ? '**全部中大口袋对葫芦（88+）** 在 SPR≈4 下直接跟注或跟光；无对 A 高仅跟极小注。'
+        : `**所有顶对、大超对、${drawPhrase}** 在 SPR≈4 下直接跟注或跟光；绝不被短码瞎推吓跑强单对。`,
+      oopFoldRedline: isTrips
+        ? '**无对弱高张（KQ/QJ/KT）与 55 以下极小葫芦** 面对 50BB 连续重锤立刻止损！'
+        : `**${weakDrawPhrase}、弱底对、无后门高张与小口袋对** 面对 50BB 重注立刻秒弃——浅筹追弱牌数学上铁亏！`,
     };
   }
 
@@ -583,15 +667,25 @@ export function getContextHandGuide(mc, ctx) {
   return {
     ipTitle: '⚔️ 进攻方（澳门 4 人多人池）手牌分工与 EV 红线',
     oopTitle: '🛡️ 防守方（4 人多人池 · 防守压力分摊）临界线',
-    ipThreshold: `澳门 4 人池进攻频率骤降至 **${ctx.cbetFreq}**、尺度 **${ctx.sizing}**，**价值门槛暴涨、纯空气归零**！三家共同分摊防守责任，未达核心强牌/顶级强听牌一律直接过牌！`,
+    ipThreshold: `澳门 4 人池进攻频率骤降至 **${ctx.cbetFreq}**、尺度 **${ctx.sizing}**，**价值门槛暴涨、纯空气归零**！三家共同分摊防守责任，未达核心强牌${isTrips || (isPaired && isRainbow) ? '' : '/顶级强听牌'}一律直接过牌！`,
     ipCore: a.ipMwCore,
-    ipBluff: `**严禁单挑式纯空气诈唬！** 仅允许用 **${drawPhrase}** 半诈唬扩池（成牌直接收割三家深筹），其余弱听牌全部免费看转牌！`,
-    ipCheck: '**全部中等对子、弱踢脚顶对、无听牌高张与纯空气**，以及动态湿面上的 **裸超对**——在 4 人池直接无条件过牌，这是全澳门最省钱的动作！',
-    ipRedline: '澳门 4 人池头号高 EV 损红线：**沿用单挑肌肉记忆拿弱顶对/中对/裸空气连打三家**！场上 3 个对手时，暗三/两对/强顶对的撞车概率翻倍暴涨！',
-    oopCutLine: `4 人池防守门槛比单挑高一整档：**边缘单对、弱踢脚顶对、${weakDrawPhrase}** 面对下注（尤其前面还有人跟注时）果断冷血秒弃！`,
-    oopRaiseVal: `${a.oopRaiseValHands}（多人池里暗三/顺子/顶两对直接加注做大底池，收割其余两家的顶对与听牌！）`,
-    oopRaiseBlf: `**仅限 ${drawPhrase}** 偶发 X/R 建池；**0 弱卡顺/纯空气 X/R**（多人池几乎唬不走三家！）。`,
-    oopCall: `**强顶对好踢脚（单注控池）、暗三/两对、${drawPhrase}**（避免追被主导的低顺${isRainbow ? '' : '/小花'}）。`,
-    oopFoldRedline: `**所有弱底对/中对、被主导的弱踢脚顶对、${weakDrawPhrase}与纯高张** 必须秒弃——多人池里“赔率好跟一手”的弱牌正是长期最大漏水口！`,
+    ipBluff: isTrips || (isPaired && isRainbow)
+      ? '**严禁单挑式纯空气诈唬！** 4 人池只打直白价值，其余未中牌全部免费看转牌！'
+      : `**严禁单挑式纯空气诈唬！** 仅允许用 **${drawPhrase}** 半诈唬扩池（成牌直接收割三家深筹），其余弱听牌全部免费看转牌！`,
+    ipCheck: isTrips
+      ? '**所有 TT 以下中小葫芦与无对高张**——在 4 人公三条池直接过牌控池，三家里藏着大口袋对或 J♥ 的概率大幅上升！'
+      : '**全部中等对子、弱踢脚顶对、无补牌高张与纯空气**，以及动态湿面上的 **裸超对**——在 4 人池直接无条件过牌，这是全澳门最省钱的动作！',
+    ipRedline: `澳门 4 人池头号高 EV 损红线：**沿用单挑肌肉记忆拿弱牌/裸空气连打三家**！场上 3 个对手时，**${monsterPhrase}** 撞车概率翻倍暴涨！`,
+    oopCutLine: `4 人池防守门槛比单挑高一整档：**边缘弱对、${weakDrawPhrase}** 面对下注（尤其前面还有人跟注时）果断冷血秒弃！`,
+    oopRaiseVal: `${a.oopRaiseValHands}（多人池里 **${monsterPhrase}** 直接加注做大底池，收割其余两家的支付！）`,
+    oopRaiseBlf: isTrips || (isPaired && isRainbow)
+      ? '**多人池 0 诈唬 X/R**（公对/公三条面几乎唬不走三家，纯打价值即可！）。'
+      : `**仅限 ${drawPhrase}** 偶发 X/R 建池；**0 弱听牌/纯空气 X/R**（多人池几乎唬不走三家！）。`,
+    oopCall: isTrips
+      ? '**中大口袋对葫芦（99+）与含 J 四条** 稳健防守；无对高张与极小口袋对遇多方下注果断弃牌。'
+      : `**强顶对好踢脚（单注控池）、${monsterPhrase}、${drawPhrase}**（避免追被主导的弱牌）。`,
+    oopFoldRedline: isTrips
+      ? '**所有无对高张与 66 以下小口袋对** 面对多人池连续施压果断秒弃！'
+      : `**所有弱底对/中对、被主导的弱踢脚顶对、${weakDrawPhrase}与纯高张** 必须秒弃——多人池里“赔率好跟一手”的弱牌正是长期最大漏水口！`,
   };
 }

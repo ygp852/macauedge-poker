@@ -253,6 +253,32 @@ for (const b of BOARD_MASTERCLASSES) {
   }
 }
 
+// Structural poker-theory guardrails on Hand Guides (zero impossible sets/draws on Trips & Paired boards!)
+for (const b of BOARD_MASTERCLASSES) {
+  const isTrips = b.id === 'flop_jjj';
+  const isPaired = b.drawer === 2;
+  const isRainbow = new Set([b.flop[1], b.flop[3], b.flop[5]]).size === 3;
+  for (const c of b.contexts) {
+    const gTxt = JSON.stringify(getContextHandGuide(b, c));
+    if (/无需急着保护/.test(gTxt)) fail(`Sloppy protection claim in ${b.dayLabel}/${c.id}`);
+    if (isTrips) {
+      for (const kw of ['暗三', '两对', '顺听', '听顺', '卡顺', '两头顺', '听花']) {
+        if (new RegExp(`(?<!无|零|0\\s*|没有|不含)${kw}`).test(gTxt)) {
+          fail(`Impossible hand type "${kw}" on Trips ${b.dayLabel}/${c.id}`);
+        }
+      }
+    }
+    if (isPaired) {
+      if (/(?<!无|零|0\s*|没有|不含)暗三/.test(gTxt)) {
+        fail(`Impossible "暗三" on Paired board ${b.dayLabel}/${c.id}`);
+      }
+      if (isRainbow && /(两头顺|强顺听|弱卡顺|坚果同花听牌)/.test(gTxt)) {
+        fail(`Impossible draw on Rainbow Paired board ${b.dayLabel}/${c.id}`);
+      }
+    }
+  }
+}
+
 // Check zero stale "24 类 / 24 大 / 24 母版 / 24 个" in UI views
 for (const uiFile of ['js/ui/boardStudyView.js', 'js/ui/bbDefenseView.js', 'js/ui/flopClassifierView.js', 'manifest.webmanifest']) {
   const uiTxt = fs.readFileSync(uiFile, 'utf8');
