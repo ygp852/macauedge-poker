@@ -2,7 +2,7 @@
   "name": "macauedge-poker-trainer",
   "version": "1.0.0",
   "private": true,
-  "description": "MacauEdge 50/100 澳门线下德州扑克牌理与剥削训练系统（Web + PWA + Android Capacitor APK）",
+  "description": "老杨练牌 · 澳门 50/100 线下德州扑克牌理与剥削训练系统（Web + PWA + Android Capacitor APK）",
   "scripts": {
     "build:web": "node scripts/prepare-web.mjs",
     "cap:sync": "npm run build:web && npx cap sync android",

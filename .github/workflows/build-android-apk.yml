@@ -141,7 +141,7 @@ jobs:
             echo "No release keystore secret configured; building installable Debug-signed APKs."
           fi
 
-      - name: Build 1 - MacauEdge-Offline.apk (100% standalone offline)
+      - name: Build 1 - LaoYangLianPai-Offline.apk (100% standalone offline)
         env:
           CAP_MODE: offline
           CAP_LIVE_URL: ''
@@ -168,10 +168,10 @@ jobs:
 
           mkdir -p release-apks
           APK_FILE=$(ls ${{ steps.signing.outputs.apk_glob }} | head -n 1)
-          cp "$APK_FILE" release-apks/MacauEdge-Offline.apk
-          ls -lh release-apks/MacauEdge-Offline.apk
+          cp "$APK_FILE" release-apks/LaoYangLianPai-Offline.apk
+          ls -lh release-apks/LaoYangLianPai-Offline.apk
 
-      - name: Build 2 - MacauEdge-AutoUpdate.apk (hot-updates automatically on every push)
+      - name: Build 2 - LaoYangLianPai-AutoUpdate.apk (hot-updates automatically on every push)
         env:
           CAP_MODE: live
           CAP_LIVE_URL: ${{ steps.meta.outputs.live_url }}
@@ -192,13 +192,13 @@ jobs:
           cd ..
 
           APK_FILE=$(ls ${{ steps.signing.outputs.apk_glob }} | head -n 1)
-          cp "$APK_FILE" release-apks/MacauEdge-AutoUpdate.apk
-          ls -lh release-apks/MacauEdge-AutoUpdate.apk
+          cp "$APK_FILE" release-apks/LaoYangLianPai-AutoUpdate.apk
+          ls -lh release-apks/LaoYangLianPai-AutoUpdate.apk
 
       - name: Upload APKs to Workflow Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: MacauEdge-Android-APKs-${{ steps.meta.outputs.release_tag }}
+          name: LaoYangLianPai-Android-APKs-${{ steps.meta.outputs.release_tag }}
           path: release-apks/*.apk
           retention-days: 30
 
@@ -211,24 +211,24 @@ jobs:
           SIGN_MODE: ${{ steps.signing.outputs.sign_mode }}
         run: |
           NOTES=$(cat <<EOF
-          ## MacauEdge 50/100 Android APK（${RELEASE_TAG}）
+          ## 老杨练牌（50/100）Android APK（${RELEASE_TAG}）
 
           本版本自动编译了两个安卓安装包，按需二选一安装即可：
 
-          1. **MacauEdge-AutoUpdate.apk（强烈推荐 · 装一次永久自动更新）**
-             - 桌面真实安卓 App，连接在线源：${LIVE_URL}
+          1. **LaoYangLianPai-AutoUpdate.apk（强烈推荐 · 装一次永久自动更新）**
+             - 桌面真实安卓 App（图标名称：**老杨练牌**），连接在线源：${LIVE_URL}
              - 以后你修改牌面/题库/算法并 \`git push\` 后，手机打开 App 自动同步最新版，无需重新安装 APK。
              - 内置离线缓存：有网过一次后，在澳门赌场地下层无信号也能照常打开。
 
-          2. **MacauEdge-Offline.apk（100% 纯离线独立包）**
-             - 全部 24 天牌面、120 道考题与实时 DCFR 引擎打包进安装包，断网秒开零白屏。
+          2. **LaoYangLianPai-Offline.apk（100% 纯离线独立包）**
+             - 全部 25 类母版牌面、1,755 翻牌归类考题与实时 DCFR 引擎打包进安装包，断网秒开零白屏。
              - App 内置版本查新横幅：以后发新版时，顶部会提醒你点一下下载最新 APK。
 
           > 签名模式：\`${SIGN_MODE}\` | 构建号：\`#${GITHUB_RUN_NUMBER}\`
           EOF
           )
           gh release create "$RELEASE_TAG" \
-            release-apks/MacauEdge-AutoUpdate.apk \
-            release-apks/MacauEdge-Offline.apk \
-            --title "MacauEdge ${RELEASE_TAG}" \
+            release-apks/LaoYangLianPai-AutoUpdate.apk \
+            release-apks/LaoYangLianPai-Offline.apk \
+            --title "老杨练牌 ${RELEASE_TAG}" \
             --notes "$NOTES"

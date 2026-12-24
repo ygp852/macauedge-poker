@@ -1,8 +1,8 @@
-// MacauEdge 50/100 Auto-Updating PWA Service Worker
+// 老杨练牌 (50/100) Auto-Updating PWA Service Worker
 // Network-First (with HTTP ETag/Last-Modified revalidation) for HTML/JS/CSS so ANY code update
 // automatically arrives on next App open without needing manual reinstalls, while keeping 100% offline support!
 
-const CACHE_NAME = 'macauedge-offline-v28';
+const CACHE_NAME = 'macauedge-offline-v29';
 
 const CORE_ASSETS = [
   './',
