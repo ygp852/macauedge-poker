@@ -2,7 +2,7 @@
 // Network-First (with HTTP ETag/Last-Modified revalidation) for HTML/JS/CSS so ANY code update
 // automatically arrives on next App open without needing manual reinstalls, while keeping 100% offline support!
 
-const CACHE_NAME = 'macauedge-offline-v29';
+const CACHE_NAME = 'macauedge-offline-v30';
 
 const CORE_ASSETS = [
   './',
@@ -38,7 +38,6 @@ const CORE_ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/icon.svg',
 ];
 
 self.addEventListener('install', (event) => {
