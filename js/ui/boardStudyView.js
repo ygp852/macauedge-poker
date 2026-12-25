@@ -393,28 +393,64 @@ export function createBoardStudyController() {
     const turn = mc.turnRunouts[state.turnIdx] || mc.turnRunouts[0];
     const analysis = getTurnAnalysis(mc, turn);
 
+    const trendItems = mc.turnRunouts
+      .map((t, idx) => ({ t, idx }))
+      .filter(({ t }) => t.turnGroup !== 'paired');
+    const pairedItems = mc.turnRunouts
+      .map((t, idx) => ({ t, idx }))
+      .filter(({ t }) => t.turnGroup === 'paired');
+
+    const pairedGroupLabel =
+      mc.id === 'flop_jjj'
+        ? '🎰 四条叠牌（公金刚落地）'
+        : mc.isPairedDrawer
+          ? '👯 叠牌家族（公对变公三条 · 叠单变双公对）'
+          : '👯 叠牌家族（按「叠顶 → 叠中 → 叠底」顺序，一键对比范围反转！）';
+
+    const renderTurnBtn = ({ t, idx }) => `
+      <button class="turn-card-btn ${t.turnGroup === 'paired' ? 'turn-card-paired' : ''} ${idx === state.turnIdx ? 'active' : ''}" data-turn-idx="${idx}">
+        <div class="tc-top">
+          ${renderCards(t.card, 'md')}
+          <div>
+            <div class="tc-tag">${escapeHtml(t.tag)}</div>
+            <div class="tc-name">${escapeHtml(t.title.split('：')[0])}</div>
+          </div>
+        </div>
+      </button>
+    `;
+
     return `
       <section class="bs-stage-card">
         <div class="teacher-banner">
           <div class="tb-avatar">👨‍🏫</div>
           <div>
             <div class="tb-role">牌理私教 · 第四课：转牌分叉罗盘 — 出不同性质的转牌，逻辑如何瞬间切换？</div>
-            <h3 class="tb-headline">点击下面 ${mc.turnRunouts.length} 张代表性转牌，掌握「砖头 / 高张 / 成花成顺 / 顶·中·底叠牌」的通用推导能力</h3>
+            <h3 class="tb-headline">本牌面共配置 ${mc.turnRunouts.length} 张代表性转牌（分「牌面走势」与「叠牌家族」两区），系统掌握双方牌力分布切换</h3>
           </div>
         </div>
 
-        <div class="turn-compass-grid ${mc.turnRunouts.length >= 5 ? 'cols-5' : ''}">
-          ${mc.turnRunouts.map((t, idx) => `
-            <button class="turn-card-btn ${idx === state.turnIdx ? 'active' : ''}" data-turn-idx="${idx}">
-              <div class="tc-top">
-                ${renderCards(t.card, 'md')}
-                <div>
-                  <div class="tc-tag">${escapeHtml(t.tag)}</div>
-                  <div class="tc-name">${escapeHtml(t.title.split('：')[0])}</div>
-                </div>
-              </div>
-            </button>
-          `).join('')}
+        <div class="turn-compass-groups">
+          <div class="turn-group-block">
+            <div class="turn-group-head">
+              <span class="tg-title">🌊 牌面走势张（砖头 / 高张 / 成花 / 成顺）</span>
+              <span class="tg-count">${trendItems.length} 张</span>
+            </div>
+            <div class="turn-compass-grid cols-${Math.min(4, Math.max(2, trendItems.length))}">
+              ${trendItems.map(renderTurnBtn).join('')}
+            </div>
+          </div>
+
+          ${pairedItems.length ? `
+          <div class="turn-group-block turn-group-paired">
+            <div class="turn-group-head">
+              <span class="tg-title">${pairedGroupLabel}</span>
+              <span class="tg-count">${pairedItems.length} 张</span>
+            </div>
+            <div class="turn-compass-grid cols-${Math.min(3, Math.max(1, pairedItems.length))}">
+              ${pairedItems.map(renderTurnBtn).join('')}
+            </div>
+          </div>
+          ` : ''}
         </div>
 
         <div class="turn-detail-box">

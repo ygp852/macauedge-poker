@@ -6,6 +6,7 @@
 //   Drawer 4 (11): Unpaired Two-Tone (All 3 A-highs grouped together + Pure Low symmetric with Rainbow!)
 
 import { SHORT_50BB_BY_BOARD_ID } from './short50bbContexts.js';
+import { EXTRA_TURN_RUNOUTS_BY_BOARD_ID } from './extraTurnRunouts.js';
 
 export const PAIRED_FLUSH_FILTER_NOTE = {
   title: '💧 公对子·双色听花统一微调滤镜（不按花色拆类，只需记 3 句！）',
@@ -363,6 +364,50 @@ export function sortAndLabelBoards(items, idKey = 'id') {
         ...c,
         short: UNIFORM_CONTEXT_SHORTS[idx] || c.short,
       }));
+    }
+
+    // Merge 25-board turn runout expansion & tag each turn into 'trend' vs 'paired' (ordered Top -> Mid -> Bottom)
+    if (Array.isArray(item.turnRunouts) && typeof item.flop === 'string' && item.flop.length === 6) {
+      const flopRanks = [item.flop[0], item.flop[2], item.flop[4]];
+      const rankFreq = {};
+      for (const r of flopRanks) rankFreq[r] = (rankFreq[r] || 0) + 1;
+      const isTripsFlop = Object.keys(rankFreq).length === 1;
+      const isPairedFlop = Object.keys(rankFreq).length === 2;
+
+      const existingIds = new Set(item.turnRunouts.map((t) => t.id));
+      const extras = (EXTRA_TURN_RUNOUTS_BY_BOARD_ID[tax.id] || []).filter((t) => !existingIds.has(t.id));
+      const merged = [...item.turnRunouts, ...extras].map((t) => {
+        const r = t.card?.[0];
+        let turnGroup = 'trend';
+        let pairRankOrder = 99;
+        if (isTripsFlop) {
+          if (r === flopRanks[0]) {
+            turnGroup = 'paired';
+            pairRankOrder = 0;
+          }
+        } else if (isPairedFlop) {
+          if (rankFreq[r] === 2) {
+            turnGroup = 'paired';
+            pairRankOrder = 0; // 公对再叠变公三条
+          } else if (rankFreq[r] === 1) {
+            turnGroup = 'paired';
+            pairRankOrder = 1; // 叠单张变双公对
+          }
+        } else {
+          const idx = flopRanks.indexOf(r);
+          if (idx !== -1) {
+            turnGroup = 'paired';
+            pairRankOrder = idx; // 0=叠顶, 1=叠中, 2=叠底
+          }
+        }
+        return { ...t, turnGroup, pairRankOrder };
+      });
+
+      const trendTurns = merged.filter((t) => t.turnGroup === 'trend');
+      const pairedTurns = merged
+        .filter((t) => t.turnGroup === 'paired')
+        .sort((a, b) => a.pairRankOrder - b.pairRankOrder);
+      base.turnRunouts = [...trendTurns, ...pairedTurns];
     }
 
     return base;

@@ -149,6 +149,36 @@ for (const mc of BOARD_MASTERCLASSES) {
     fail(`Redundant offsuit A+K overcard turns on ${mc.id}`);
   }
 
+  // Paired-turn completeness gate:
+  // - All 20 unpaired flops must cover Top + Mid + Bottom paired turns
+  // - All 4 paired flops (drawer 2) must cover Trips-on-Board + Double-Paired turns
+  // - Trips flop (1-1 flop_jjj) must cover Quads turn + >=4 kicker turns
+  const fRanks = [mc.flop[0], mc.flop[2], mc.flop[4]];
+  const fRankCounts = {};
+  for (const r of fRanks) fRankCounts[r] = (fRankCounts[r] || 0) + 1;
+  const turnRanks = new Set(mc.turnRunouts.map((t) => t.card[0]));
+  if (Object.keys(fRankCounts).length === 3) {
+    for (const [label, rank] of [['top', fRanks[0]], ['mid', fRanks[1]], ['bottom', fRanks[2]]]) {
+      if (!turnRanks.has(rank)) {
+        fail(`Missing ${label} paired turn (${rank}) on unpaired board ${mc.id}`);
+      }
+    }
+    if (mc.turnRunouts.length < 6) {
+      fail(`Unpaired board ${mc.id} has only ${mc.turnRunouts.length} turns (expected >= 6)`);
+    }
+  } else if (Object.keys(fRankCounts).length === 2) {
+    const pairRank = Object.keys(fRankCounts).find((r) => fRankCounts[r] === 2);
+    const singleRank = Object.keys(fRankCounts).find((r) => fRankCounts[r] === 1);
+    if (!turnRanks.has(pairRank)) fail(`Missing trips-on-board turn (${pairRank}) on paired board ${mc.id}`);
+    if (!turnRanks.has(singleRank)) fail(`Missing double-paired turn (${singleRank}) on paired board ${mc.id}`);
+    if (mc.turnRunouts.length < 6) {
+      fail(`Paired board ${mc.id} has only ${mc.turnRunouts.length} turns (expected >= 6)`);
+    }
+  } else {
+    if (!turnRanks.has(fRanks[0])) fail(`Missing quads turn (${fRanks[0]}) on trips board ${mc.id}`);
+    if (mc.turnRunouts.length < 5) fail(`Trips board ${mc.id} has only ${mc.turnRunouts.length} turns (expected >= 5)`);
+  }
+
   for (let qi = 0; qi < mc.quiz.length; qi++) {
     const q = mc.quiz[qi];
     if (q.options.filter((o) => o.correct).length !== 1) fail(`Quiz correct count ${mc.id} Q${qi + 1}`);
