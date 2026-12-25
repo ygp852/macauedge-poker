@@ -32,7 +32,7 @@ jobs:
 
       - name: Prepare static web files
         env:
-          CAP_MODE: offline
+          CAP_MODE: web
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/prepare-web.mjs
 
@@ -76,7 +76,7 @@ jobs:
 
       - name: Prepare static web files
         env:
-          CAP_MODE: offline
+          CAP_MODE: web
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/prepare-web.mjs
 

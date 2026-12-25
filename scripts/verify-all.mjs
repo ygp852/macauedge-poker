@@ -318,7 +318,11 @@ for (const uiFile of ['js/ui/boardStudyView.js', 'js/ui/bbDefenseView.js', 'js/u
   if (/24\s*[类大个母]|\/\s*24/.test(uiTxt)) fail(`Stale 24-class copy in ${uiFile}`);
 }
 
-// 7. SW assets & UTF-8 integrity check
+// 7. SW assets, app.js live-APK refresh safety & UTF-8 integrity check
+const appTxt = fs.readFileSync('./js/app.js', 'utf8');
+if (/meta\?\.mode\s*===\s*'offline'|buildMeta\?\.mode\s*===\s*'offline'/.test(appTxt)) {
+  fail('js/app.js must gate offline APK update check by isBundledNativeLocal, not buildMeta.mode');
+}
 const swTxt = fs.readFileSync('./sw.js', 'utf8');
 const swAssets = [...swTxt.matchAll(/'\.\/([^']+)'/g)].map((m) => m[1]);
 for (const p of swAssets) {

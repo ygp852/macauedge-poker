@@ -52,6 +52,9 @@ function showToast(msg, durationMs = 3600) {
 
 let deferredPrompt = null;
 const isNativeCapacitor = Boolean(window.Capacitor?.isNativePlatform?.());
+const isBundledNativeLocal =
+  isNativeCapacitor &&
+  (window.location.hostname === 'localhost' || window.location.protocol === 'capacitor:');
 const isStandalone =
   isNativeCapacitor ||
   window.matchMedia('(display-mode: standalone)').matches ||
@@ -153,9 +156,9 @@ async function checkGithubReleaseUpdate({ manual = false } = {}) {
   }
 }
 
-loadBuildMeta().then((meta) => {
-  // Only run Release APK check inside offline native builds; live-URL APK & PWA auto-update via web + SW
-  if (meta?.mode === 'offline' && isNativeCapacitor) {
+loadBuildMeta().then(() => {
+  // Only run Release APK check inside bundled offline APK (localhost/capacitor:); live-URL APK & web auto-update directly from server
+  if (isBundledNativeLocal) {
     checkGithubReleaseUpdate({ manual: false });
   }
 });
@@ -191,9 +194,6 @@ if (installBtn) {
 }
 
 let swRegistration = null;
-const isBundledNativeLocal =
-  isNativeCapacitor &&
-  (window.location.hostname === 'localhost' || window.location.protocol === 'capacitor:');
 
 if ('serviceWorker' in navigator && !isBundledNativeLocal) {
   window.addEventListener('load', async () => {
@@ -237,7 +237,7 @@ if (syncBtn) {
       return;
     }
     syncBtn.classList.add('spinning');
-    if (isNativeCapacitor && buildMeta?.mode === 'offline') {
+    if (isBundledNativeLocal) {
       showToast('🔄 正在检查 GitHub 最新安装包...', 2500);
       await checkGithubReleaseUpdate({ manual: true });
       syncBtn.classList.remove('spinning');
@@ -250,7 +250,16 @@ if (syncBtn) {
     if (navigator.serviceWorker?.controller) {
       navigator.serviceWorker.controller.postMessage({ type: 'FORCE_SYNC' });
     } else {
-      window.location.reload();
+      try {
+        const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const info = await res.json();
+          showToast(`✅ 已同步最新 v${info.version || ''}，正在刷新...`, 1800);
+        }
+      } catch {
+        // Fallback to normal reload
+      }
+      setTimeout(() => window.location.reload(), 450);
     }
   });
 }
