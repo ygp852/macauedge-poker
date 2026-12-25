@@ -61,6 +61,45 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+  deploy-tencent:
+    name: Auto-Deploy Web to Tencent Cloud
+    needs: build-pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Prepare static web files
+        env:
+          CAP_MODE: offline
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/prepare-web.mjs
+
+      - name: Sync www/ to Tencent Cloud via SSH
+        env:
+          SSH_KEY: ${{ secrets.TENCENT_SSH_KEY }}
+          SSH_HOST: ${{ secrets.TENCENT_HOST }}
+          SSH_USER: ${{ secrets.TENCENT_USER }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$SSH_HOST" ]; then
+            echo "Tencent Cloud secrets not configured; skipping."
+            exit 0
+          fi
+          USER_NAME="${SSH_USER:-ubuntu}"
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/tencent_deploy_key
+          chmod 600 ~/.ssh/tencent_deploy_key
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+          rsync -az --delete --exclude 'downloads/' \
+            -e "ssh -i ~/.ssh/tencent_deploy_key -o StrictHostKeyChecking=accept-new" \
+            www/ "${USER_NAME}@${SSH_HOST}:/var/www/laoyang-poker/"
+          echo "Synced www/ cleanly to ${SSH_HOST}:/var/www/laoyang-poker/"
+
   build-apk:
     name: Build Android APKs (AutoUpdate + Offline)
     needs: deploy-pages
@@ -185,6 +224,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           node scripts/prepare-web.mjs
+          node scripts/apply-android-icons.mjs
           npx cap sync android
 
           cd android
@@ -194,6 +234,29 @@ jobs:
           APK_FILE=$(ls ${{ steps.signing.outputs.apk_glob }} | head -n 1)
           cp "$APK_FILE" release-apks/LaoYangLianPai-AutoUpdate.apk
           ls -lh release-apks/LaoYangLianPai-AutoUpdate.apk
+
+      - name: Publish APKs to Tencent Cloud direct download folder
+        env:
+          SSH_KEY: ${{ secrets.TENCENT_SSH_KEY }}
+          SSH_HOST: ${{ secrets.TENCENT_HOST }}
+          SSH_USER: ${{ secrets.TENCENT_USER }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$SSH_HOST" ]; then
+            echo "Tencent Cloud secrets not configured; skipping APK upload."
+            exit 0
+          fi
+          USER_NAME="${SSH_USER:-ubuntu}"
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/tencent_deploy_key
+          chmod 600 ~/.ssh/tencent_deploy_key
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+          ssh -i ~/.ssh/tencent_deploy_key -o StrictHostKeyChecking=accept-new "${USER_NAME}@${SSH_HOST}" \
+            'mkdir -p /var/www/laoyang-poker/downloads'
+          scp -i ~/.ssh/tencent_deploy_key -o StrictHostKeyChecking=accept-new \
+            release-apks/LaoYangLianPai-AutoUpdate.apk \
+            release-apks/LaoYangLianPai-Offline.apk \
+            "${USER_NAME}@${SSH_HOST}:/var/www/laoyang-poker/downloads/"
+          echo "Uploaded APKs to http://${SSH_HOST}/downloads/"
 
       - name: Upload APKs to Workflow Artifacts
         uses: actions/upload-artifact@v4

@@ -143,8 +143,25 @@ function ensureInternetPermission() {
       '<application',
       '    <uses-permission android:name="android.permission.INTERNET" />\n\n    <application',
     );
-    fs.writeFileSync(MANIFEST_PATH, manifest);
   }
+  // Allow HTTP cleartext live URL (e.g. IP-based domestic cloud server before HTTPS domain is bound)
+  const capConfigPath = path.join(ROOT, 'capacitor.config.json');
+  let allowCleartext = (process.env.CAP_LIVE_URL || '').trim().startsWith('http://');
+  if (!allowCleartext && fs.existsSync(capConfigPath)) {
+    try {
+      const capCfg = JSON.parse(fs.readFileSync(capConfigPath, 'utf8'));
+      allowCleartext = Boolean(capCfg?.server?.cleartext);
+    } catch {
+      // ignore
+    }
+  }
+  if (allowCleartext && !manifest.includes('android:usesCleartextTraffic')) {
+    manifest = manifest.replace(
+      '<application',
+      '<application\n        android:usesCleartextTraffic="true"',
+    );
+  }
+  fs.writeFileSync(MANIFEST_PATH, manifest);
 }
 
 function main() {
