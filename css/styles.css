@@ -1193,6 +1193,9 @@ button {
   gap: 10px;
   margin-bottom: 16px;
 }
+.turn-compass-grid.cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
 .turn-card-btn {
   text-align: left;
   background: var(--surface-2);
@@ -2610,7 +2613,7 @@ button {
   .dna-points, .line-flow-grid, .rv-felt-grid, .rv-funnel-list, .rv-whatif-sliders, .bb-matrix-layout, .hg-dual-grid {
     grid-template-columns: 1fr !important;
   }
-  .turn-compass-grid { grid-template-columns: 1fr 1fr; }
+  .turn-compass-grid, .turn-compass-grid.cols-5 { grid-template-columns: 1fr 1fr; }
   .dna-hero-strip { grid-template-columns: 1fr; }
 }
 
@@ -2634,7 +2637,7 @@ button {
   .sb-top-actions { align-items: flex-start; width: 100%; }
   .stage-stepper { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
   .st-btn { flex-direction: column; gap: 3px; padding: 7px 3px; font-size: 10.5px; }
-  .turn-compass-grid { grid-template-columns: 1fr; }
+  .turn-compass-grid, .turn-compass-grid.cols-5 { grid-template-columns: 1fr; }
   .rv-variant-btns, .fc-choices4-grid { grid-template-columns: 1fr; }
   .rv-chart-svg { min-height: 175px; }
 }

@@ -108,12 +108,38 @@ for (const mc of BOARD_MASTERCLASSES) {
     }
   }
 
+  const turnCardSet = new Set();
+  const flopSuits = [mc.flop[1], mc.flop[3], mc.flop[5]];
+  const twoToneSuit = flopSuits.find((s, i) => flopSuits.indexOf(s) !== i) || null;
+  let offsuitAOver = false;
+  let offsuitKOver = false;
   for (const t of mc.turnRunouts) {
     const b4 = parseCards(t.board4).map(formatCard);
     const tc = parseCards(t.card).map(formatCard);
     if (b4.length !== 4 || new Set(b4).size !== 4 || b4[3] !== tc[0] || flopSet.has(tc[0])) {
       fail(`Turn collision ${mc.id}/${t.id}`);
     }
+    if (turnCardSet.has(tc[0])) fail(`Duplicate turn card ${mc.id}/${t.id}`);
+    turnCardSet.add(tc[0]);
+    const tr = analyzeMultiwaySpot(
+      [{ id: 'oop', name: 'OOP', range: t.oopRange }, { id: 'ip', name: 'IP', range: t.ipRange }],
+      t.board4,
+      { samples: 80 },
+    );
+    if (tr.validTrials < 30) fail(`Turn MC low trials ${mc.id}/${t.id}: ${tr.validTrials}`);
+    const isFlushCompleting = twoToneSuit && t.card[1] === twoToneSuit;
+    const flopHasA = mc.flop.includes('A');
+    const flopHasK = mc.flop.includes('K');
+    const flopHasQ = mc.flop.includes('Q');
+    const flopHasJ = mc.flop.includes('J');
+    const flopHas54 = mc.flop.includes('5') && mc.flop.includes('4');
+    if (!isFlushCompleting && !flopHasA && !flopHasK && !flopHasQ && !flopHas54 && !(flopHasJ && t.card[0] === 'K' && mc.flop.includes('T'))) {
+      if (t.card[0] === 'A') offsuitAOver = true;
+      if (t.card[0] === 'K') offsuitKOver = true;
+    }
+  }
+  if (offsuitAOver && offsuitKOver) {
+    fail(`Redundant offsuit A+K overcard turns on ${mc.id}`);
   }
 
   for (let qi = 0; qi < mc.quiz.length; qi++) {

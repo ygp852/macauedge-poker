@@ -399,11 +399,11 @@ export function createBoardStudyController() {
           <div class="tb-avatar">👨‍🏫</div>
           <div>
             <div class="tb-role">牌理私教 · 第四课：转牌分叉罗盘 — 出不同性质的转牌，逻辑如何瞬间切换？</div>
-            <h3 class="tb-headline">点击下面 4 张代表性转牌，掌握「砖头 / 高张 / 成花成顺 / 公对」的通用推导能力</h3>
+            <h3 class="tb-headline">点击下面 ${mc.turnRunouts.length} 张代表性转牌，掌握「砖头 / 高张 / 成花成顺 / 顶·中·底叠牌」的通用推导能力</h3>
           </div>
         </div>
 
-        <div class="turn-compass-grid">
+        <div class="turn-compass-grid ${mc.turnRunouts.length >= 5 ? 'cols-5' : ''}">
           ${mc.turnRunouts.map((t, idx) => `
             <button class="turn-card-btn ${idx === state.turnIdx ? 'active' : ''}" data-turn-idx="${idx}">
               <div class="tc-top">
