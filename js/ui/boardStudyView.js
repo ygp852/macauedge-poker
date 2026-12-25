@@ -1,5 +1,5 @@
 // "One Flop A Day" Reserve-Style Masterclass View
-// 5-Stage Guided Teacher Flow: Board DNA -> 6 Position/Pot Cross-Sections -> 3 Flop Lines -> 4 Turn Runouts -> 5 Mastery Quiz Questions.
+// 5-Stage Guided Teacher Flow: Board DNA -> 6 Position/Pot Cross-Sections -> 3 Flop Lines -> 5-7 Turn Runouts -> 5 Mastery Quiz Questions.
 
 import { analyzeBoardTexture, analyzeMultiwaySpot } from '../engine/rangeAnalyzer.js';
 import { BOARD_MASTERCLASSES } from '../data/boardMasterclasses.js';
@@ -601,6 +601,9 @@ export function createBoardStudyController() {
   }
 
   function render(container) {
+    const prevDayStrip = container.querySelector('.day-cards-strip');
+    const prevDayScrollLeft = prevDayStrip ? prevDayStrip.scrollLeft : 0;
+
     const mc = BOARD_MASTERCLASSES[state.boardIdx] || BOARD_MASTERCLASSES[0];
     const progress = loadBoardProgress();
     const masteredCount = BOARD_MASTERCLASSES.filter((b) => progress[b.id]?.mastered).length;
@@ -676,6 +679,12 @@ export function createBoardStudyController() {
       </div>
     `;
 
+    // Restore horizontal scroll position on the top board selector strip
+    const nextDayStrip = container.querySelector('.day-cards-strip');
+    if (nextDayStrip && prevDayScrollLeft > 0) {
+      nextDayStrip.scrollLeft = prevDayScrollLeft;
+    }
+
     // Bind Batch switcher
     container.querySelectorAll('[data-batch]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -737,6 +746,12 @@ export function createBoardStudyController() {
       btn.addEventListener('click', () => {
         state.turnIdx = Number(btn.dataset.turnIdx);
         render(container);
+        if (typeof window !== 'undefined' && window.innerWidth <= 680) {
+          const detailBox = container.querySelector('.turn-detail-box');
+          if (detailBox && typeof detailBox.scrollIntoView === 'function') {
+            detailBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
       });
     });
 

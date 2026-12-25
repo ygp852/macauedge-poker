@@ -2,7 +2,7 @@
 // Network-First (with HTTP ETag/Last-Modified revalidation) for HTML/JS/CSS so ANY code update
 // automatically arrives on next App open without needing manual reinstalls, while keeping 100% offline support!
 
-const CACHE_NAME = 'macauedge-offline-v35';
+const CACHE_NAME = 'macauedge-offline-v36';
 
 const CORE_ASSETS = [
   './',
@@ -133,10 +133,16 @@ self.addEventListener('message', (event) => {
       let okCount = 0;
       await Promise.allSettled(
         CORE_ASSETS.map(async (url) => {
-          const res = await fetch(new Request(url, { cache: 'reload' }));
-          if (res && res.ok) {
-            await cache.put(url, res);
-            okCount++;
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 6000);
+          try {
+            const res = await fetch(new Request(url, { cache: 'reload' }), { signal: controller.signal });
+            if (res && res.ok) {
+              await cache.put(url, res);
+              okCount++;
+            }
+          } finally {
+            clearTimeout(timer);
           }
         })
       );

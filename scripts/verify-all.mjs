@@ -128,8 +128,22 @@ for (const mc of BOARD_MASTERCLASSES) {
     );
     if (tr.validTrials < 30) fail(`Turn MC low trials ${mc.id}/${t.id}: ${tr.validTrials}`);
     const tAll = [t.tag, t.title, t.impact, t.ipPlan, t.oopPlan, t.macauTip].join(' ');
-    if (/沙盒|刚聊过|我们聊/.test(tAll)) fail(`Dead/conversational leak ${mc.id}/${t.id}`);
+    if (/沙盒|刚聊过|我们聊|截图/.test(tAll)) fail(`Dead/conversational leak ${mc.id}/${t.id}`);
     if (!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(t.tag || '')) fail(`Turn tag missing emoji ${mc.id}/${t.id}`);
+    if ((t.tag || '').length > 34) fail(`Turn tag too long (${t.tag.length} chars) ${mc.id}/${t.id}`);
+    const b4Pretty = parseCards(t.board4).map(formatCardPretty);
+    const b4PrettySet = new Set(b4Pretty);
+    const strippedTurn = tAll
+      .replaceAll(b4Pretty.join(''), '')
+      .replaceAll(flopPrettyStr, '')
+      .replaceAll(t.board4, '')
+      .replaceAll(mc.flop, '');
+    for (const m of strippedTurn.matchAll(/(?:最后\s*1\s*张|唯一(?:一张)?)\s*\*?\*?([AKQJT98765432][♠♥♦♣])/g)) {
+      if (b4PrettySet.has(m[1])) fail(`Impossible last/only card ${m[1]} on board ${b4Pretty.join('')} in ${mc.id}/${t.id}`);
+    }
+    for (const m of strippedTurn.matchAll(/([AKQJT98765432][♠♥♦♣])x/g)) {
+      if (b4PrettySet.has(m[1])) fail(`Turn card+x suit collision ${m[0]} on ${mc.id}/${t.id}`);
+    }
     const ipEq = tr.players[1].equity;
     if (ipEq < 42 && /大超对.*(猛榨|横推|大步领先|重注收割|稳如泰山)/.test(t.title + t.impact)) {
       fail(`Turn equity-vs-text contradiction ${mc.id}/${t.id}: IP=${ipEq.toFixed(1)}%`);

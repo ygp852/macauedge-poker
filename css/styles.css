@@ -1244,6 +1244,8 @@ button {
 .turn-compass-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .turn-compass-grid.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .turn-card-btn {
+  display: flex;
+  align-items: flex-start;
   text-align: left;
   background: var(--surface-2);
   border: 1.5px solid var(--border);
@@ -1256,9 +1258,11 @@ button {
 }
 .turn-card-btn:hover { border-color: rgba(148, 163, 184, 0.45); }
 .turn-card-btn.active { border-color: var(--gold); background: rgba(245, 158, 11, 0.13); }
-.tc-top { display: flex; align-items: center; gap: 10px; }
-.tc-tag { font-size: 11px; font-weight: 700; color: #fcd34d; }
-.tc-name { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+.tc-top { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; }
+.tc-top .pcard-row { flex-shrink: 0; }
+.tc-top > div { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.tc-tag { font-size: 11.5px; font-weight: 700; color: #fcd34d; line-height: 1.35; }
+.tc-name { font-size: 12.5px; font-weight: 700; margin-top: 3px; line-height: 1.35; }
 
 .turn-detail-box {
   background: rgba(15, 23, 42, 0.45);
@@ -2664,7 +2668,7 @@ button {
     grid-template-columns: 1fr !important;
   }
   .turn-compass-grid, .turn-compass-grid.cols-4, .turn-compass-grid.cols-5 { grid-template-columns: 1fr 1fr; }
-  .turn-compass-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .turn-compass-grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); }
   .turn-compass-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .turn-compass-grid.cols-1 { grid-template-columns: 1fr; }
   .dna-hero-strip { grid-template-columns: 1fr; }
