@@ -124,9 +124,16 @@ for (const mc of BOARD_MASTERCLASSES) {
     const tr = analyzeMultiwaySpot(
       [{ id: 'oop', name: 'OOP', range: t.oopRange }, { id: 'ip', name: 'IP', range: t.ipRange }],
       t.board4,
-      { samples: 80 },
+      { samples: 120 },
     );
     if (tr.validTrials < 30) fail(`Turn MC low trials ${mc.id}/${t.id}: ${tr.validTrials}`);
+    const tAll = [t.tag, t.title, t.impact, t.ipPlan, t.oopPlan, t.macauTip].join(' ');
+    if (/沙盒|刚聊过|我们聊/.test(tAll)) fail(`Dead/conversational leak ${mc.id}/${t.id}`);
+    if (!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(t.tag || '')) fail(`Turn tag missing emoji ${mc.id}/${t.id}`);
+    const ipEq = tr.players[1].equity;
+    if (ipEq < 42 && /大超对.*(猛榨|横推|大步领先|重注收割|稳如泰山)/.test(t.title + t.impact)) {
+      fail(`Turn equity-vs-text contradiction ${mc.id}/${t.id}: IP=${ipEq.toFixed(1)}%`);
+    }
     const isFlushCompleting = twoToneSuit && t.card[1] === twoToneSuit;
     const flopHasA = mc.flop.includes('A');
     const flopHasK = mc.flop.includes('K');

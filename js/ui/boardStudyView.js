@@ -583,7 +583,7 @@ export function createBoardStudyController() {
           <div class="bs-cur-top">
             <div>
               <h2 class="bs-cur-title">📚 ${BOARD_MASTERCLASSES.length} 类母版精讲：4 大抽屉系统吃透全部翻牌面</h2>
-              <p class="bs-cur-sub">从 1,755 种同构翻牌中提炼 ${BOARD_MASTERCLASSES.length} 大独立结构象限（精准对标 PioSOLVER 25 子集完备度），串起「牌面基因 → 6种构型横切 → 翻牌线 → 4类转牌 → 半职业魔鬼验收」</p>
+              <p class="bs-cur-sub">从 1,755 种同构翻牌中提炼 ${BOARD_MASTERCLASSES.length} 大独立结构象限（精准对标 PioSOLVER 25 子集完备度），串起「牌面基因 → 6种构型横切 → 翻牌线 → 代表性转牌 → 半职业魔鬼验收」</p>
             </div>
             <div class="bs-progress-pill">
               已吃透牌面 <b>${masteredCount} / ${BOARD_MASTERCLASSES.length}</b>

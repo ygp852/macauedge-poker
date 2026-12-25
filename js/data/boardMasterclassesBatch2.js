@@ -1344,7 +1344,7 @@ export const BOARD_MASTERCLASSES_BATCH2 = [
         title: '转牌 3♣（几乎白板）：超对继续大步向前榨干 9x 与中对！',
         board4: '9d5c2s3c',
         oopRange: '55,22,99:0.4,64s,A9s,K9s,Q9s,J9s,T9s,98s,A5s,65s,54s,88-66,44-33,A9o,QJs,JTs',
-        ipRange: 'AA-TT,99,55,AKs-A9s,A5s-A4s,KQs-K9s,QJs-Q9s,JTs,T9s,98s,AKo-ATo,KQo',
+        ipRange: 'AA-TT,99,55,A9s,K9s,Q9s,J9s,T9s,98s,A5s-A4s,AKs,AQs,KQs',
         pot: 14,
         effStack: 138,
         heroRole: 'IP',

@@ -765,7 +765,12 @@ export function createFlopClassifierController({ onJumpBoard, onJumpBbBoard } = 
                               : `❌ 判错了！你选了「${escapeHtml(ARCHETYPE_MAP[state.pickedId]?.dayLabel || '')} ${escapeHtml(ARCHETYPE_MAP[state.pickedId]?.title || '')}」，正确归属是：<b>${escapeHtml(deal.archetype.dayLabel)} · ${escapeHtml(deal.archetype.title)}</b>${isMarathon ? '（已自动记入错题池，最后再练一遍！）' : ''}`
                           }
                         </div>
-                        <button class="btn btn-primary" id="fcNextDealBtn">⚡ 下一手发牌 →</button>
+                        <button class="btn btn-primary" id="fcNextDealBtn">${
+                          (isWrongTrack && marathon.wrongReview && marathon.wrongReview.cursor >= marathon.wrongReview.order.length) ||
+                          (isMarathon && !isWrongTrack && marathon.cursor >= marathon.order.length)
+                            ? '🏆 查看本轮战绩 →'
+                            : '⚡ 下一手发牌 →'
+                        }</button>
                       </div>
 
                       <div class="fc-fb-compare">
